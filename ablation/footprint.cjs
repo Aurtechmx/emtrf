@@ -9,6 +9,10 @@
  * a second split test, U (no unsupported block crossed) or S (no block outside the source blocks).
  * A single source edge can itself break the condition (the line-joining step snaps end points closer
  * than 1e-3 cell together); such an edge cannot be split, is counted, and is reported (amendment to D22).
+ * Extension (amendment to D22 and D29): a chord along a line through cell centres, or a segment of zero
+ * length, crosses no block interior; the cells under it are tested against the cells of its source blocks.
+ * Operators U' and S' are U and S with the extended tests. Every value of the original definitions is
+ * written as before; the extension is written under "extended".
  * Output: results/footprint_r1.json
  */
 const fs=require('node:fs');
@@ -16,6 +20,11 @@ const path=require('node:path');
 const S=require('./second_set.cjs');
 const {A}=S;
 const THR=[66,33];
+/** Chords along a grid line and segments of zero length per set, fixed in the correction to the amendment before this code was written. */
+const KNOWN={fourCrops:[67,59],sample:[1035,850],fourCropsChain:[8,65],sampleChain:[299,931]};
+/** Counts of D22 under its original definitions, as published before the amendment: segments, segments breaking the
+ *  footprint condition, segments whose footprint-closed record differs. They must be reproduced unchanged. */
+const ORIGINAL={fourCrops:[494,181,8],sample:[14058,5680,359],fourCropsChain:[484,210,10],sampleChain:[13572,5933,366]};
 
 /** Meet of two block-level records {M, I, prov}; a channel one side lacks is taken from the other. */
 function meet2(a,b){const mn=(x,y)=>x==null?y:y==null?x:Math.min(x,y);return {M:mn(a.M,b.M),I:mn(a.I,b.I),prov:new Set([...a.prov,...b.prov])};}
@@ -46,6 +55,18 @@ function chordFootprint(R,line,a,b,sourceBlocks){
   for(const blk of S.footprint(R.grid,line.vertices[a],line.vertices[b])){if(sourceBlocks.has(blk))continue;const rec=S.blockRecord(R.dtm,R.grid,blk);if(rec==null)unsupported=true;else off.push(rec);}
   return {off,unsupported,breaks:unsupported||off.length>0};
 }
+/** Extension: the cells under a chord along a grid line, or under a segment of zero length, against the cells of its source
+ *  blocks. off: records of the supported cells that are not covered; uncovered: a cell is not covered (the segment then
+ *  breaks the extended condition); unsupported: a cell has no supported elevation. */
+function underChord(R,line,a,b,sourceBlocks){
+  const u=S.underLine(R.grid,line.vertices[a],line.vertices[b]);
+  if(!u)return {kind:null,off:[],unsupported:false,uncovered:false,breaks:false};
+  const cols=R.grid.cols,src=new Set();
+  for(const blk of sourceBlocks){const c=blk%cols;for(const i of S.blockIds(R.grid,(blk-c)/cols,c))src.add(i);}
+  const off=[];let unsupported=false,uncovered=false;
+  for(const i of u.cells){const rec=S.cellRecord(R.dtm,i),cov=src.has(i);if(!cov)uncovered=true;if(rec==null)unsupported=true;else if(!cov)off.push(rec);}
+  return {kind:u.kind,off,unsupported,uncovered,breaks:uncovered};
+}
 /** DP with a second split test: a chord within tolerance is still split at its farthest vertex when test(a, b) is true. */
 function dpGuarded(v,tol,test){
   const keep=[0];
@@ -59,7 +80,9 @@ function dpGuarded(v,tol,test){
 
 function emptyAcc(){return {lines:0,sourceVertices:0,segments:0,multiEdge:0,breaks:0,crossUnsupported:0,recordDiffers:0,lowerSupport:0,addedProvenance:0,addedChannel:0,dropsM:[],
   cellBasedOverUnsupported:0,query:Object.fromEntries(THR.map(t=>[t,{scored:0,qualifying:0,csAccepted:0,csCa:0,fcCa:0,acceptedThenRejected:0}])),
-  variants:Object.fromEntries(['DP','U','S'].map(k=>[k,{retainedVertices:0,segments:0,stillBreaking:0,singleEdgeBreaking:0,query:Object.fromEntries(THR.map(t=>[t,{qualifying:0,ca:0}]))}]))};}
+  variants:Object.fromEntries(['DP','U','S',"U'","S'"].map(k=>[k,{retainedVertices:0,segments:0,stillBreaking:0,singleEdgeBreaking:0,query:Object.fromEntries(THR.map(t=>[t,{qualifying:0,ca:0}]))}])),
+  ext:{line:kindAcc(),zero:kindAcc(),breaks:0,unsupported:0,recordDiffers:0,lowerSupport:0,addedProvenance:0,addedChannel:0,query:Object.fromEntries(THR.map(t=>[t,{acceptedThenRejected:0,fxCa:0}]))}};}
+function kindAcc(){return {segments:0,multiEdge:0,uncovered:0,unsupported:0,recordDiffers:0,lowerSupport:0,addedProvenance:0,addedChannel:0};}
 
 /** line: {vertices, edges (records with typed, provenance), blocks: per edge the Set of its source blocks}. */
 function scoreLine(R,line,acc,withVariants){
@@ -74,11 +97,20 @@ function scoreLine(R,line,acc,withVariants){
     let fc=cs;for(const r of fp.off)fc=meet2(fc,r);
     if(fp.breaks){acc.breaks++;if(fp.unsupported)acc.crossUnsupported++;const d=differs(cs,fc);
       if(d.any)acc.recordDiffers++;if(d.lower)acc.lowerSupport++;if(d.prov)acc.addedProvenance++;if(d.channel)acc.addedChannel++;if(d.dropM!=null)acc.dropsM.push(d.dropM);}
-    for(const t of THR){const q=acc.query[t],pc=S.passes(cs,t),pf=!fp.unsupported&&S.passes(fc,t);
-      for(let k=a;k<b;k++){const ok=S.passes(own[k],t);q.scored+=len[k];if(ok)q.qualifying+=len[k];if(pc){q.csAccepted+=len[k];if(ok)q.csCa+=len[k];if(!pf)q.acceptedThenRejected+=len[k];}if(pf&&ok)q.fcCa+=len[k];}}
+    // extension: the cells under a chord along a grid line or a segment of zero length
+    const ex=underChord(R,line,a,b,srcBlocks(a,b)),E=acc.ext;let fx=fc;for(const r of ex.off)fx=meet2(fx,r);
+    const dx=differs(cs,fx);
+    if(ex.kind){const K=E[ex.kind];K.segments++;if(b-a>1)K.multiEdge++;if(ex.uncovered)K.uncovered++;if(ex.unsupported)K.unsupported++;
+      if(dx.any)K.recordDiffers++;if(dx.lower)K.lowerSupport++;if(dx.prov)K.addedProvenance++;if(dx.channel)K.addedChannel++;}
+    if(fp.breaks||ex.breaks)E.breaks++;if(fp.unsupported||ex.unsupported)E.unsupported++;
+    if(dx.any)E.recordDiffers++;if(dx.lower)E.lowerSupport++;if(dx.prov)E.addedProvenance++;if(dx.channel)E.addedChannel++;
+    for(const t of THR){const q=acc.query[t],pc=S.passes(cs,t),pf=!fp.unsupported&&S.passes(fc,t),pfx=!fp.unsupported&&!ex.unsupported&&S.passes(fx,t),qe=E.query[t];
+      for(let k=a;k<b;k++){const ok=S.passes(own[k],t);q.scored+=len[k];if(ok)q.qualifying+=len[k];if(pc){q.csAccepted+=len[k];if(ok)q.csCa+=len[k];if(!pf)q.acceptedThenRejected+=len[k];if(!pfx)qe.acceptedThenRejected+=len[k];}if(pf&&ok)q.fcCa+=len[k];if(pfx&&ok)qe.fxCa+=len[k];}}
   }
   if(!withVariants)return;
-  const tests={DP:null,U:(a,b)=>chordFootprint(R,line,a,b,srcBlocks(a,b)).unsupported,S:(a,b)=>chordFootprint(R,line,a,b,srcBlocks(a,b)).breaks};
+  const tests={DP:null,U:(a,b)=>chordFootprint(R,line,a,b,srcBlocks(a,b)).unsupported,S:(a,b)=>chordFootprint(R,line,a,b,srcBlocks(a,b)).breaks,
+    "U'":(a,b)=>chordFootprint(R,line,a,b,srcBlocks(a,b)).unsupported||underChord(R,line,a,b,srcBlocks(a,b)).unsupported,
+    "S'":(a,b)=>chordFootprint(R,line,a,b,srcBlocks(a,b)).breaks||underChord(R,line,a,b,srcBlocks(a,b)).breaks};
   for(const [name,test] of Object.entries(tests)){
     const kp=test?dpGuarded(line.vertices,R.tol,test):A.dpIndices(line.vertices,R.tol),v=acc.variants[name];
     v.retainedVertices+=kp.length;
@@ -98,8 +130,17 @@ function finish(acc,withVariants){
     query:Object.fromEntries(THR.map(t=>{const q=acc.query[t];return [t,{scoredKm:S.round(q.scored/1000,3),qualifyingKm:S.round(q.qualifying/1000,3),acceptedCompleteSourceKm:S.round(q.csAccepted/1000,3),
       acceptedThenRejectedM:S.round(q.acceptedThenRejected,2),acceptedThenRejectedPerKm:S.round(1000*q.acceptedThenRejected/q.scored,2),
       retentionCompleteSourcePct:pct(q.csCa,q.qualifying),retentionFootprintClosedPct:pct(q.fcCa,q.qualifying)}];}))};
-  if(withVariants)o.operators=Object.fromEntries(Object.entries(acc.variants).map(([k,v])=>[k,{retainedVertices:v.retainedVertices,segments:v.segments,multiEdgeSegmentsStillBreakingOwnCondition:v.stillBreaking,singleSourceEdgesBreakingIt:v.singleEdgeBreaking,
-    retention66Pct:pct(v.query[66].ca,v.query[66].qualifying),retention33Pct:pct(v.query[33].ca,v.query[33].qualifying)}]));
+  const op=names=>Object.fromEntries(names.map(k=>{const v=acc.variants[k];return [k,{retainedVertices:v.retainedVertices,segments:v.segments,multiEdgeSegmentsStillBreakingOwnCondition:v.stillBreaking,singleSourceEdgesBreakingIt:v.singleEdgeBreaking,
+    retention66Pct:pct(v.query[66].ca,v.query[66].qualifying),retention33Pct:pct(v.query[33].ca,v.query[33].qualifying)}];}));
+  if(withVariants)o.operators=op(['DP','U','S']);
+  const E=acc.ext,kind=K=>({segments:K.segments,replacingMoreThanOneEdge:K.multiEdge,withCellNotCovered:K.uncovered,withUnsupportedCell:K.unsupported,
+    extendedClosedRecordDiffers:K.recordDiffers,lowerSupport:K.lowerSupport,addedProvenanceType:K.addedProvenance,addedChannel:K.addedChannel});
+  o.extended={chordsAlongGridLine:kind(E.line),segmentsOfZeroLength:kind(E.zero),
+    breakingExtendedCondition:E.breaks,breakingExtendedPctOfSegments:pct(E.breaks,acc.segments),crossingUnsupportedBlockOrCell:E.unsupported,
+    extendedClosedRecordDiffers:E.recordDiffers,differsPctOfSegments:pct(E.recordDiffers,acc.segments),lowerSupport:E.lowerSupport,addedProvenanceType:E.addedProvenance,addedChannel:E.addedChannel,
+    query:Object.fromEntries(THR.map(t=>{const q=acc.query[t],qe=E.query[t];return [t,{acceptedThenRejectedM:S.round(qe.acceptedThenRejected,2),acceptedThenRejectedPerKm:S.round(1000*qe.acceptedThenRejected/q.scored,2),
+      retentionExtendedClosedPct:pct(qe.fxCa,q.qualifying)}];}))};
+  if(withVariants)o.extended.operators=op(["U'","S'"]);
   return o;
 }
 function linesOf(R){return R.runs.map(run=>({vertices:run.vertices,edges:run.edges,blocks:run.edges.map(e=>new Set([S.blockOfEdge(R.grid,e)]))}));}
@@ -140,20 +181,31 @@ function main(){
   out.sets.fourCropsChain=runSites(A.DATASETS,chainLinesOf,false);
   const specs=S.sampleSpecs();
   if(specs){const a=runSites(specs,linesOf,true),b=runSites(specs,chainLinesOf,false);out.sets.sample={crops:a.perSite.length,pooled:a.pooled,cropsBreaking:a.perSite.filter(s=>s.breakingFootprintCondition>0).length,
-    cropsWhereRecordDiffers:a.perSite.filter(s=>s.footprintClosedRecordDiffers>0).length};out.sets.sampleChain={crops:b.perSite.length,pooled:b.pooled};}
+    cropsWhereRecordDiffers:a.perSite.filter(s=>s.footprintClosedRecordDiffers>0).length,
+    cropsBreakingExtended:a.perSite.filter(s=>s.extended.breakingExtendedCondition>0).length,cropsWhereExtendedRecordDiffers:a.perSite.filter(s=>s.extended.extendedClosedRecordDiffers>0).length,
+    cropsWithChordAlongGridLine:a.perSite.filter(s=>s.extended.chordsAlongGridLine.segments>0).length,cropsWithSegmentOfZeroLength:a.perSite.filter(s=>s.extended.segmentsOfZeroLength.segments>0).length};
+    out.sets.sampleChain={crops:b.perSite.length,pooled:b.pooled};}
+  out.amendment='docs/RULES_ADDITIONAL_TESTS.md, amendment to D22 and D29 (chords along a grid line; segments of zero length), written under "extended"';
   const ops=Object.values(out.sets).filter(s=>s.pooled.operators).map(s=>s.pooled.operators);
   out.fixture=fixture();
   out.checks={operatorsMeetTheirOwnCondition:ops.every(o=>o.U.multiEdgeSegmentsStillBreakingOwnCondition===0&&o.S.multiEdgeSegmentsStillBreakingOwnCondition===0),
     fixtureDetectedAndSplit:out.fixture.dpSegmentsOverUnsupportedBlock===1&&out.fixture.uSegmentsOverUnsupportedBlock===0&&out.fixture.uSegments===2&&out.fixture.sSegmentsBreaking===0,
-    publishedCellBasedCountReproduced:out.sets.fourCrops.pooled.cellBasedChordsOverUnsupportedCell===0};
+    publishedCellBasedCountReproduced:out.sets.fourCrops.pooled.cellBasedChordsOverUnsupportedCell===0,
+    extendedOperatorsMeetTheirOwnCondition:Object.values(out.sets).filter(s=>s.pooled.extended.operators).every(s=>{const o=s.pooled.extended.operators;return o["U'"].multiEdgeSegmentsStillBreakingOwnCondition===0&&o["S'"].multiEdgeSegmentsStillBreakingOwnCondition===0;}),
+    gridLineAndZeroLengthCountsAsFixed:Object.entries(KNOWN).every(([n,[l,z]])=>!out.sets[n]||(out.sets[n].pooled.extended.chordsAlongGridLine.segments===l&&out.sets[n].pooled.extended.segmentsOfZeroLength.segments===z)),
+    originalCountsReproduced:Object.entries(ORIGINAL).every(([n,[s,b,d]])=>{if(!out.sets[n])return true;const p=out.sets[n].pooled;
+      return p.segments===s&&p.breakingFootprintCondition===b&&p.footprintClosedRecordDiffers===d&&p.crossingUnsupportedBlock===0&&p.cellBasedChordsOverUnsupportedCell===0;})};
   fs.writeFileSync(path.join(S.ROOT,'results','footprint_r1.json'),JSON.stringify(out,null,1)+'\n');
   const show=(n,p)=>{console.log(`${n}: segments ${p.segments} (multi-edge ${p.segmentsReplacingMoreThanOneEdge}); break footprint ${p.breakingFootprintCondition} (${p.breakingPctOfSegments}% of segments, ${p.breakingPctOfMultiEdge}% of multi-edge); cross unsupported block ${p.crossingUnsupportedBlock}; record differs ${p.footprintClosedRecordDiffers} (lower ${p.lowerSupport}, +prov ${p.addedProvenanceType}, +channel ${p.addedChannel}; median M drop ${p.medianDropInMeasuredSupport}); cell-based ${p.cellBasedChordsOverUnsupportedCell}`);
     for(const t of THR){const q=p.query[t];console.log(`   t=${t}: accepted then rejected ${q.acceptedThenRejectedM} m (${q.acceptedThenRejectedPerKm} m/km); retention ${q.retentionCompleteSourcePct} -> ${q.retentionFootprintClosedPct}`);}
-    if(p.operators)console.log('   operators',JSON.stringify(p.operators));};
+    if(p.operators)console.log('   operators',JSON.stringify(p.operators));
+    const e=p.extended;console.log(`   extended: along a grid line ${JSON.stringify(e.chordsAlongGridLine)}; zero length ${JSON.stringify(e.segmentsOfZeroLength)}`);
+    console.log(`   extended: break ${e.breakingExtendedCondition} (${e.breakingExtendedPctOfSegments}%); unsupported ${e.crossingUnsupportedBlockOrCell}; record differs ${e.extendedClosedRecordDiffers} (${e.differsPctOfSegments}%; lower ${e.lowerSupport}, +prov ${e.addedProvenanceType}, +channel ${e.addedChannel}); t=66 ${JSON.stringify(e.query[66])}; t=33 ${JSON.stringify(e.query[33])}`);
+    if(e.operators)console.log('   extended operators',JSON.stringify(e.operators));};
   for(const [n,s] of Object.entries(out.sets)){if(s.perSite&&n==='fourCrops')for(const x of s.perSite)show('  '+x.site,x);show(n,s.pooled);}
   console.log(JSON.stringify(out.checks),out.sets.sample?`sample crops breaking ${out.sets.sample.cropsBreaking}, record differs in ${out.sets.sample.cropsWhereRecordDiffers}`:'');
   console.log('fixture',JSON.stringify(out.fixture));
-  if(!out.checks.operatorsMeetTheirOwnCondition||!out.checks.fixtureDetectedAndSplit)process.exitCode=1;
+  if(Object.values(out.checks).some(v=>!v))process.exitCode=1;
 }
-module.exports={meet2,differs,linesOf,chainLinesOf};
+module.exports={meet2,differs,linesOf,chainLinesOf,underChord,KNOWN};
 if(require.main===module)main();

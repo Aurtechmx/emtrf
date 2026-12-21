@@ -1,0 +1,572 @@
+{
+ "driver": "output segments of zero length",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D30",
+ "bootstrap": {
+  "replicates": 2000,
+  "generator": "xorshift32",
+  "seed": 20261220,
+  "unit": "whole crops"
+ },
+ "minimumSegmentsForACropRate": 20,
+ "sets": {
+  "fourCrops": {
+   "lines": 237,
+   "closedLines": 103,
+   "perSite": [
+    {
+     "site": "White Sands",
+     "all": {
+      "segments": 82,
+      "promoted": 20,
+      "promotedPct": 24.4,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     },
+     "positive": {
+      "segments": 77,
+      "promoted": 20,
+      "promotedPct": 26,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     },
+     "zero": {
+      "segments": 5,
+      "promoted": 0,
+      "promotedPct": 0,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     }
+    },
+    {
+     "site": "Estonia Tava",
+     "all": {
+      "segments": 172,
+      "promoted": 11,
+      "promotedPct": 6.4,
+      "provenanceLoss": 13,
+      "provenanceLossPct": 7.6,
+      "ecdpPromotions": 0
+     },
+     "positive": {
+      "segments": 147,
+      "promoted": 8,
+      "promotedPct": 5.4,
+      "provenanceLoss": 8,
+      "provenanceLossPct": 5.4,
+      "ecdpPromotions": 0
+     },
+     "zero": {
+      "segments": 25,
+      "promoted": 3,
+      "promotedPct": 12,
+      "provenanceLoss": 5,
+      "provenanceLossPct": 20,
+      "ecdpPromotions": 0
+     }
+    },
+    {
+     "site": "StREAM",
+     "all": {
+      "segments": 54,
+      "promoted": 12,
+      "promotedPct": 22.2,
+      "provenanceLoss": 1,
+      "provenanceLossPct": 1.9,
+      "ecdpPromotions": 0
+     },
+     "positive": {
+      "segments": 51,
+      "promoted": 11,
+      "promotedPct": 21.6,
+      "provenanceLoss": 1,
+      "provenanceLossPct": 2,
+      "ecdpPromotions": 0
+     },
+     "zero": {
+      "segments": 3,
+      "promoted": 1,
+      "promotedPct": 33.3,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     }
+    },
+    {
+     "site": "Marsh Island",
+     "all": {
+      "segments": 186,
+      "promoted": 8,
+      "promotedPct": 4.3,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     },
+     "positive": {
+      "segments": 160,
+      "promoted": 8,
+      "promotedPct": 5,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     },
+     "zero": {
+      "segments": 26,
+      "promoted": 0,
+      "promotedPct": 0,
+      "provenanceLoss": 0,
+      "provenanceLossPct": 0,
+      "ecdpPromotions": 0
+     }
+    }
+   ],
+   "pooled": {
+    "all": {
+     "segments": 494,
+     "promoted": 51,
+     "promotedPct": 10.3,
+     "provenanceLoss": 14,
+     "provenanceLossPct": 2.8,
+     "ecdpPromotions": 0
+    },
+    "positive": {
+     "segments": 435,
+     "promoted": 47,
+     "promotedPct": 10.8,
+     "provenanceLoss": 9,
+     "provenanceLossPct": 2.1,
+     "ecdpPromotions": 0
+    },
+    "zero": {
+     "segments": 59,
+     "promoted": 4,
+     "promotedPct": 6.8,
+     "provenanceLoss": 5,
+     "provenanceLossPct": 8.5,
+     "ecdpPromotions": 0
+    }
+   }
+  },
+  "sample": {
+   "crops": 60,
+   "lines": 8573,
+   "closedLines": 1368,
+   "all": {
+    "cropsWithASegment": 60,
+    "cropsWithPromotion": 59,
+    "cropsWithAtLeast20Segments": 56,
+    "medianPct": 20.6,
+    "q1Pct": 13.5,
+    "q3Pct": 33.1,
+    "median95": {
+     "lo": 17.8,
+     "hi": 26.1,
+     "defined": 2000
+    },
+    "segments": 14058,
+    "promoted": 3935,
+    "pooledPromotionPct": 28,
+    "provenanceLoss": 904,
+    "pooledProvenanceLossPct": 6.4,
+    "ecdpPromotions": 0,
+    "query": {
+     "33": {
+      "scoredKm": 68.729,
+      "qualifyingKm": 18.71,
+      "cropsWithQualifyingLength": 47,
+      "cropsWithFalseAcceptance": 39,
+      "endpointFalseAcceptM": 5506.14,
+      "endpointFalseAcceptPerKm": 80.11,
+      "endpointFalseAccept95": {
+       "lo": 47.3,
+       "hi": 117.02,
+       "defined": 2000
+      },
+      "endpointRetentionPct": 80.44,
+      "endpointRetention95": {
+       "lo": 68.61,
+       "hi": 88.12,
+       "defined": 2000
+      },
+      "ecdpRetentionPct": 63.11,
+      "ecdpRetention95": {
+       "lo": 47.99,
+       "hi": 73.51,
+       "defined": 2000
+      },
+      "ecdpFalseAcceptM": 0
+     },
+     "66": {
+      "scoredKm": 68.729,
+      "qualifyingKm": 3.934,
+      "cropsWithQualifyingLength": 21,
+      "cropsWithFalseAcceptance": 13,
+      "endpointFalseAcceptM": 1438.89,
+      "endpointFalseAcceptPerKm": 20.94,
+      "endpointFalseAccept95": {
+       "lo": 4.69,
+       "hi": 42.85,
+       "defined": 2000
+      },
+      "endpointRetentionPct": 65.12,
+      "endpointRetention95": {
+       "lo": 49.22,
+       "hi": 73.67,
+       "defined": 2000
+      },
+      "ecdpRetentionPct": 44.61,
+      "ecdpRetention95": {
+       "lo": 33.97,
+       "hi": 50.77,
+       "defined": 2000
+      },
+      "ecdpFalseAcceptM": 0
+     }
+    }
+   },
+   "positive": {
+    "cropsWithASegment": 59,
+    "cropsWithPromotion": 59,
+    "cropsWithAtLeast20Segments": 56,
+    "medianPct": 20.6,
+    "q1Pct": 13.4,
+    "q3Pct": 33.5,
+    "median95": {
+     "lo": 16.4,
+     "hi": 26.7,
+     "defined": 2000
+    },
+    "segments": 13208,
+    "promoted": 3758,
+    "pooledPromotionPct": 28.5,
+    "provenanceLoss": 874,
+    "pooledProvenanceLossPct": 6.6,
+    "ecdpPromotions": 0,
+    "query": {
+     "33": {
+      "scoredKm": 67.479,
+      "qualifyingKm": 18.63,
+      "cropsWithQualifyingLength": 47,
+      "cropsWithFalseAcceptance": 39,
+      "endpointFalseAcceptM": 5498.21,
+      "endpointFalseAcceptPerKm": 81.48,
+      "endpointFalseAccept95": {
+       "lo": 48.35,
+       "hi": 118.58,
+       "defined": 2000
+      },
+      "endpointRetentionPct": 80.52,
+      "endpointRetention95": {
+       "lo": 68.65,
+       "hi": 88.23,
+       "defined": 2000
+      },
+      "ecdpRetentionPct": 63.15,
+      "ecdpRetention95": {
+       "lo": 47.99,
+       "hi": 73.6,
+       "defined": 2000
+      },
+      "ecdpFalseAcceptM": 0
+     },
+     "66": {
+      "scoredKm": 67.479,
+      "qualifyingKm": 3.931,
+      "cropsWithQualifyingLength": 21,
+      "cropsWithFalseAcceptance": 13,
+      "endpointFalseAcceptM": 1438.16,
+      "endpointFalseAcceptPerKm": 21.31,
+      "endpointFalseAccept95": {
+       "lo": 4.78,
+       "hi": 43.64,
+       "defined": 2000
+      },
+      "endpointRetentionPct": 65.15,
+      "endpointRetention95": {
+       "lo": 49.25,
+       "hi": 73.71,
+       "defined": 2000
+      },
+      "ecdpRetentionPct": 44.65,
+      "ecdpRetention95": {
+       "lo": 34.1,
+       "hi": 50.78,
+       "defined": 2000
+      },
+      "ecdpFalseAcceptM": 0
+     }
+    }
+   },
+   "zero": {
+    "cropsWithASegment": 54,
+    "cropsWithPromotion": 41,
+    "cropsWithAtLeast20Segments": 12,
+    "medianPct": 21.9,
+    "q1Pct": 17.5,
+    "q3Pct": 27.6,
+    "median95": {
+     "lo": 15.4,
+     "hi": 27.9,
+     "defined": 2000
+    },
+    "segments": 850,
+    "promoted": 177,
+    "pooledPromotionPct": 20.8,
+    "provenanceLoss": 30,
+    "pooledProvenanceLossPct": 3.5,
+    "ecdpPromotions": 0,
+    "query": {
+     "33": {
+      "scoredKm": 1.25,
+      "qualifyingKm": 0.08,
+      "cropsWithQualifyingLength": 31,
+      "cropsWithFalseAcceptance": 7,
+      "endpointFalseAcceptM": 7.93,
+      "endpointFalseAcceptPerKm": 6.34,
+      "endpointFalseAccept95": {
+       "lo": 1.77,
+       "hi": 11.34,
+       "defined": 2000
+      },
+      "endpointRetentionPct": 63.01,
+      "endpointRetention95": {
+       "lo": 43.98,
+       "hi": 77.51,
+       "defined": 2000
+      },
+      "ecdpRetentionPct": 52.43,
+      "ecdpRetention95": {
+       "lo": 34.9,
+       "hi": 66.17,
+       "defined": 2000
+      },
+      "ecdpFalseAcceptM": 0
+     },
+     "66": {
+      "scoredKm": 1.25,
+      "qualifyingKm": 0.003,
+      "cropsWithQualifyingLength": 4,
+      "cropsWithFalseAcceptance": 2,
+      "endpointFalseAcceptM": 0.73,
+      "endpointFalseAcceptPerKm": 0.58,
+      "endpointFalseAccept95": {
+       "lo": 0,
+       "hi": 1.32,
+       "defined": 2000
+      },
+      "endpointRetentionPct": 27.39,
+      "endpointRetention95": {
+       "lo": 0,
+       "hi": 83.92,
+       "defined": 1969
+      },
+      "ecdpRetentionPct": 0,
+      "ecdpRetention95": {
+       "lo": 0,
+       "hi": 0,
+       "defined": 1969
+      },
+      "ecdpFalseAcceptM": 0
+     }
+    }
+   }
+  },
+  "wholeLineAudit": {
+   "source": "real-data-audit/results/table6_full.json",
+   "sites": [
+    {
+     "site": "USGS White Sands 2020",
+     "oneCell": {
+      "lines": 37,
+      "closedLines": 25,
+      "auditSpans": 152,
+      "auditPromotions": 20,
+      "all": {
+       "spans": 152,
+       "promoted": 20,
+       "promotedPct": 13.2
+      },
+      "positive": {
+       "spans": 139,
+       "promoted": 16,
+       "promotedPct": 11.5
+      },
+      "zero": {
+       "spans": 13,
+       "promoted": 4,
+       "promotedPct": 30.8
+      }
+     },
+     "twoCell": {
+      "lines": 37,
+      "closedLines": 25,
+      "auditSpans": 105,
+      "auditPromotions": 25,
+      "all": {
+       "spans": 105,
+       "promoted": 25,
+       "promotedPct": 23.8
+      },
+      "positive": {
+       "spans": 84,
+       "promoted": 19,
+       "promotedPct": 22.6
+      },
+      "zero": {
+       "spans": 21,
+       "promoted": 6,
+       "promotedPct": 28.6
+      }
+     }
+    },
+    {
+     "site": "StREAM 2026",
+     "oneCell": {
+      "lines": 51,
+      "closedLines": 37,
+      "auditSpans": 152,
+      "auditPromotions": 6,
+      "all": {
+       "spans": 152,
+       "promoted": 6,
+       "promotedPct": 3.9
+      },
+      "positive": {
+       "spans": 141,
+       "promoted": 2,
+       "promotedPct": 1.4
+      },
+      "zero": {
+       "spans": 11,
+       "promoted": 4,
+       "promotedPct": 36.4
+      }
+     },
+     "twoCell": {
+      "lines": 51,
+      "closedLines": 37,
+      "auditSpans": 95,
+      "auditPromotions": 9,
+      "all": {
+       "spans": 95,
+       "promoted": 9,
+       "promotedPct": 9.5
+      },
+      "positive": {
+       "spans": 70,
+       "promoted": 3,
+       "promotedPct": 4.3
+      },
+      "zero": {
+       "spans": 25,
+       "promoted": 6,
+       "promotedPct": 24
+      }
+     }
+    },
+    {
+     "site": "Estonia Tava 2020",
+     "oneCell": {
+      "lines": 149,
+      "closedLines": 126,
+      "auditSpans": 344,
+      "auditPromotions": 7,
+      "all": {
+       "spans": 344,
+       "promoted": 7,
+       "promotedPct": 2
+      },
+      "positive": {
+       "spans": 285,
+       "promoted": 2,
+       "promotedPct": 0.7
+      },
+      "zero": {
+       "spans": 59,
+       "promoted": 5,
+       "promotedPct": 8.5
+      }
+     },
+     "twoCell": {
+      "lines": 149,
+      "closedLines": 126,
+      "auditSpans": 225,
+      "auditPromotions": 9,
+      "all": {
+       "spans": 225,
+       "promoted": 9,
+       "promotedPct": 4
+      },
+      "positive": {
+       "spans": 123,
+       "promoted": 2,
+       "promotedPct": 1.6
+      },
+      "zero": {
+       "spans": 102,
+       "promoted": 7,
+       "promotedPct": 6.9
+      }
+     }
+    },
+    {
+     "site": "USGS Marsh Island",
+     "oneCell": {
+      "lines": 52,
+      "closedLines": 33,
+      "auditSpans": 175,
+      "auditPromotions": 9,
+      "all": {
+       "spans": 175,
+       "promoted": 9,
+       "promotedPct": 5.1
+      },
+      "positive": {
+       "spans": 149,
+       "promoted": 5,
+       "promotedPct": 3.4
+      },
+      "zero": {
+       "spans": 26,
+       "promoted": 4,
+       "promotedPct": 15.4
+      }
+     },
+     "twoCell": {
+      "lines": 52,
+      "closedLines": 33,
+      "auditSpans": 124,
+      "auditPromotions": 7,
+      "all": {
+       "spans": 124,
+       "promoted": 7,
+       "promotedPct": 5.6
+      },
+      "positive": {
+       "spans": 98,
+       "promoted": 3,
+       "promotedPct": 3.1
+      },
+      "zero": {
+       "spans": 26,
+       "promoted": 4,
+       "promotedPct": 15.4
+      }
+     }
+    }
+   ]
+  }
+ },
+ "checks": {
+  "fourCropsReproduceTheComparison": true,
+  "fourCropsCountsAddUp": true,
+  "ecdpNoPromotionFourCrops": true,
+  "sampleReproducesD4D5": true,
+  "sampleCountsAddUp": true,
+  "ecdpNoPromotionNoFalseAcceptanceSample": true,
+  "auditTotalsReproduced": true,
+  "auditCountsAddUp": true
+ }
+}

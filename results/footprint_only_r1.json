@@ -43,6 +43,73 @@
        "falseAcceptPerKm": 4.77,
        "retentionPct": 13.35
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 8,
+       "withoutRecord": 0,
+       "segmentsCompared": 8,
+       "identical": 8,
+       "identicalPct": 100,
+       "supportPromotion": 0,
+       "supportPromotionPct": 0,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 5,
+       "withoutRecord": 0,
+       "segmentsCompared": 5,
+       "identical": 2,
+       "identicalPct": 40,
+       "supportPromotion": 3,
+       "supportPromotionPct": 60,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 82,
+       "withoutRecord": 0,
+       "segmentsCompared": 82,
+       "identical": 73,
+       "identicalPct": 89.02,
+       "supportPromotion": 7,
+       "supportPromotionPct": 8.54,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 2,
+       "lowerSupportPct": 2.44,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.21,
+        "falseAcceptM": 1.14,
+        "falseAcceptPerKm": 3.94,
+        "retentionPct": 87.84
+       },
+       "66": {
+        "acceptedKm": 0.009,
+        "falseAcceptM": 1.99,
+        "falseAcceptPerKm": 6.89,
+        "retentionPct": 13.73
+       }
+      }
      }
     },
     {
@@ -83,6 +150,73 @@
        "falseAcceptM": 0,
        "falseAcceptPerKm": 0,
        "retentionPct": null
+      }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 51,
+       "withoutRecord": 0,
+       "segmentsCompared": 51,
+       "identical": 30,
+       "identicalPct": 58.82,
+       "supportPromotion": 8,
+       "supportPromotionPct": 15.69,
+       "provenanceLoss": 15,
+       "provenanceLossPct": 29.41,
+       "channelMissing": 15,
+       "channelMissingPct": 29.41,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 25,
+       "withoutRecord": 0,
+       "segmentsCompared": 25,
+       "identical": 7,
+       "identicalPct": 28,
+       "supportPromotion": 3,
+       "supportPromotionPct": 12,
+       "provenanceLoss": 17,
+       "provenanceLossPct": 68,
+       "channelMissing": 17,
+       "channelMissingPct": 68,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 172,
+       "withoutRecord": 0,
+       "segmentsCompared": 172,
+       "identical": 119,
+       "identicalPct": 69.19,
+       "supportPromotion": 16,
+       "supportPromotionPct": 9.3,
+       "provenanceLoss": 38,
+       "provenanceLossPct": 22.09,
+       "channelMissing": 38,
+       "channelMissingPct": 22.09,
+       "lowerSupport": 1,
+       "lowerSupportPct": 0.58,
+       "addedTypeOrChannel": 3,
+       "addedTypeOrChannelPct": 1.74
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.031,
+        "falseAcceptM": 8.04,
+        "falseAcceptPerKm": 18.06,
+        "retentionPct": 48.49
+       },
+       "66": {
+        "acceptedKm": 0,
+        "falseAcceptM": 0,
+        "falseAcceptPerKm": 0,
+        "retentionPct": null
+       }
       }
      }
     },
@@ -125,6 +259,73 @@
        "falseAcceptPerKm": 0,
        "retentionPct": null
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 4,
+       "withoutRecord": 0,
+       "segmentsCompared": 4,
+       "identical": 2,
+       "identicalPct": 50,
+       "supportPromotion": 2,
+       "supportPromotionPct": 50,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 3,
+       "withoutRecord": 0,
+       "segmentsCompared": 3,
+       "identical": 1,
+       "identicalPct": 33.33,
+       "supportPromotion": 0,
+       "supportPromotionPct": 0,
+       "provenanceLoss": 2,
+       "provenanceLossPct": 66.67,
+       "channelMissing": 2,
+       "channelMissingPct": 66.67,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 54,
+       "withoutRecord": 0,
+       "segmentsCompared": 54,
+       "identical": 41,
+       "identicalPct": 75.93,
+       "supportPromotion": 10,
+       "supportPromotionPct": 18.52,
+       "provenanceLoss": 2,
+       "provenanceLossPct": 3.7,
+       "channelMissing": 2,
+       "channelMissingPct": 3.7,
+       "lowerSupport": 1,
+       "lowerSupportPct": 1.85,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.004,
+        "falseAcceptM": 0.58,
+        "falseAcceptPerKm": 3.61,
+        "retentionPct": 23.63
+       },
+       "66": {
+        "acceptedKm": 0,
+        "falseAcceptM": 0,
+        "falseAcceptPerKm": 0,
+        "retentionPct": null
+       }
+      }
      }
     },
     {
@@ -166,6 +367,73 @@
        "falseAcceptPerKm": 0,
        "retentionPct": 16.63
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 4,
+       "withoutRecord": 0,
+       "segmentsCompared": 4,
+       "identical": 4,
+       "identicalPct": 100,
+       "supportPromotion": 0,
+       "supportPromotionPct": 0,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 26,
+       "withoutRecord": 0,
+       "segmentsCompared": 26,
+       "identical": 16,
+       "identicalPct": 61.54,
+       "supportPromotion": 7,
+       "supportPromotionPct": 26.92,
+       "provenanceLoss": 3,
+       "provenanceLossPct": 11.54,
+       "channelMissing": 3,
+       "channelMissingPct": 11.54,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 186,
+       "withoutRecord": 0,
+       "segmentsCompared": 186,
+       "identical": 173,
+       "identicalPct": 93.01,
+       "supportPromotion": 9,
+       "supportPromotionPct": 4.84,
+       "provenanceLoss": 3,
+       "provenanceLossPct": 1.61,
+       "channelMissing": 3,
+       "channelMissingPct": 1.61,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 1,
+       "addedTypeOrChannelPct": 0.54
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.002,
+        "falseAcceptM": 0.1,
+        "falseAcceptPerKm": 0.14,
+        "retentionPct": 17.04
+       },
+       "66": {
+        "acceptedKm": 0.001,
+        "falseAcceptM": 0,
+        "falseAcceptPerKm": 0,
+        "retentionPct": 16.63
+       }
+      }
      }
     }
    ],
@@ -206,6 +474,73 @@
       "falseAcceptM": 1.38,
       "falseAcceptPerKm": 0.85,
       "retentionPct": 13.76
+     }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 67,
+      "withoutRecord": 0,
+      "segmentsCompared": 67,
+      "identical": 44,
+      "identicalPct": 65.67,
+      "supportPromotion": 10,
+      "supportPromotionPct": 14.93,
+      "provenanceLoss": 15,
+      "provenanceLossPct": 22.39,
+      "channelMissing": 15,
+      "channelMissingPct": 22.39,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 59,
+      "withoutRecord": 0,
+      "segmentsCompared": 59,
+      "identical": 26,
+      "identicalPct": 44.07,
+      "supportPromotion": 13,
+      "supportPromotionPct": 22.03,
+      "provenanceLoss": 22,
+      "provenanceLossPct": 37.29,
+      "channelMissing": 22,
+      "channelMissingPct": 37.29,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "allSegments": {
+      "segments": 494,
+      "withoutRecord": 0,
+      "segmentsCompared": 494,
+      "identical": 406,
+      "identicalPct": 82.19,
+      "supportPromotion": 42,
+      "supportPromotionPct": 8.5,
+      "provenanceLoss": 43,
+      "provenanceLossPct": 8.7,
+      "channelMissing": 43,
+      "channelMissingPct": 8.7,
+      "lowerSupport": 4,
+      "lowerSupportPct": 0.81,
+      "addedTypeOrChannel": 4,
+      "addedTypeOrChannelPct": 0.81
+     },
+     "query": {
+      "33": {
+       "acceptedKm": 0.247,
+       "falseAcceptM": 9.86,
+       "falseAcceptPerKm": 6.04,
+       "retentionPct": 76.26
+      },
+      "66": {
+       "acceptedKm": 0.01,
+       "falseAcceptM": 1.99,
+       "falseAcceptPerKm": 1.22,
+       "retentionPct": 14.09
+      }
      }
     }
    }
@@ -251,6 +586,73 @@
        "falseAcceptPerKm": 0.09,
        "retentionPct": 13.98
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 1,
+       "withoutRecord": 0,
+       "segmentsCompared": 1,
+       "identical": 1,
+       "identicalPct": 100,
+       "supportPromotion": 0,
+       "supportPromotionPct": 0,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 6,
+       "withoutRecord": 0,
+       "segmentsCompared": 6,
+       "identical": 3,
+       "identicalPct": 50,
+       "supportPromotion": 3,
+       "supportPromotionPct": 50,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 79,
+       "withoutRecord": 0,
+       "segmentsCompared": 79,
+       "identical": 70,
+       "identicalPct": 88.61,
+       "supportPromotion": 8,
+       "supportPromotionPct": 10.13,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 1,
+       "lowerSupportPct": 1.27,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.2,
+        "falseAcceptM": 1.27,
+        "falseAcceptPerKm": 4.5,
+        "retentionPct": 87.25
+       },
+       "66": {
+        "acceptedKm": 0.006,
+        "falseAcceptM": 0.6,
+        "falseAcceptPerKm": 2.14,
+        "retentionPct": 14.39
+       }
+      }
      }
     },
     {
@@ -291,6 +693,73 @@
        "falseAcceptM": 0,
        "falseAcceptPerKm": 0,
        "retentionPct": null
+      }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 5,
+       "withoutRecord": 0,
+       "segmentsCompared": 5,
+       "identical": 1,
+       "identicalPct": 20,
+       "supportPromotion": 2,
+       "supportPromotionPct": 40,
+       "provenanceLoss": 2,
+       "provenanceLossPct": 40,
+       "channelMissing": 2,
+       "channelMissingPct": 40,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 30,
+       "withoutRecord": 0,
+       "segmentsCompared": 30,
+       "identical": 10,
+       "identicalPct": 33.33,
+       "supportPromotion": 4,
+       "supportPromotionPct": 13.33,
+       "provenanceLoss": 19,
+       "provenanceLossPct": 63.33,
+       "channelMissing": 19,
+       "channelMissingPct": 63.33,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 170,
+       "withoutRecord": 0,
+       "segmentsCompared": 170,
+       "identical": 130,
+       "identicalPct": 76.47,
+       "supportPromotion": 13,
+       "supportPromotionPct": 7.65,
+       "provenanceLoss": 25,
+       "provenanceLossPct": 14.71,
+       "channelMissing": 25,
+       "channelMissingPct": 14.71,
+       "lowerSupport": 2,
+       "lowerSupportPct": 1.18,
+       "addedTypeOrChannel": 4,
+       "addedTypeOrChannelPct": 2.35
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.029,
+        "falseAcceptM": 7.06,
+        "falseAcceptPerKm": 16.88,
+        "retentionPct": 56.65
+       },
+       "66": {
+        "acceptedKm": 0,
+        "falseAcceptM": 0,
+        "falseAcceptPerKm": 0,
+        "retentionPct": null
+       }
       }
      }
     },
@@ -333,6 +802,73 @@
        "falseAcceptPerKm": 0,
        "retentionPct": null
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 2,
+       "withoutRecord": 0,
+       "segmentsCompared": 2,
+       "identical": 2,
+       "identicalPct": 100,
+       "supportPromotion": 0,
+       "supportPromotionPct": 0,
+       "provenanceLoss": 0,
+       "provenanceLossPct": 0,
+       "channelMissing": 0,
+       "channelMissingPct": 0,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 3,
+       "withoutRecord": 0,
+       "segmentsCompared": 3,
+       "identical": 1,
+       "identicalPct": 33.33,
+       "supportPromotion": 0,
+       "supportPromotionPct": 0,
+       "provenanceLoss": 2,
+       "provenanceLossPct": 66.67,
+       "channelMissing": 2,
+       "channelMissingPct": 66.67,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 54,
+       "withoutRecord": 0,
+       "segmentsCompared": 54,
+       "identical": 45,
+       "identicalPct": 83.33,
+       "supportPromotion": 5,
+       "supportPromotionPct": 9.26,
+       "provenanceLoss": 2,
+       "provenanceLossPct": 3.7,
+       "channelMissing": 2,
+       "channelMissingPct": 3.7,
+       "lowerSupport": 2,
+       "lowerSupportPct": 3.7,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.004,
+        "falseAcceptM": 1.01,
+        "falseAcceptPerKm": 6.45,
+        "retentionPct": 27.61
+       },
+       "66": {
+        "acceptedKm": 0,
+        "falseAcceptM": 0,
+        "falseAcceptPerKm": 0,
+        "retentionPct": null
+       }
+      }
      }
     },
     {
@@ -374,6 +910,73 @@
        "falseAcceptPerKm": 0,
        "retentionPct": 21.58
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 0,
+       "withoutRecord": 0,
+       "segmentsCompared": 0,
+       "identical": 0,
+       "identicalPct": null,
+       "supportPromotion": 0,
+       "supportPromotionPct": null,
+       "provenanceLoss": 0,
+       "provenanceLossPct": null,
+       "channelMissing": 0,
+       "channelMissingPct": null,
+       "lowerSupport": 0,
+       "lowerSupportPct": null,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": null
+      },
+      "segmentsOfZeroLength": {
+       "segments": 26,
+       "withoutRecord": 0,
+       "segmentsCompared": 26,
+       "identical": 16,
+       "identicalPct": 61.54,
+       "supportPromotion": 7,
+       "supportPromotionPct": 26.92,
+       "provenanceLoss": 3,
+       "provenanceLossPct": 11.54,
+       "channelMissing": 3,
+       "channelMissingPct": 11.54,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 0,
+       "addedTypeOrChannelPct": 0
+      },
+      "allSegments": {
+       "segments": 181,
+       "withoutRecord": 0,
+       "segmentsCompared": 181,
+       "identical": 167,
+       "identicalPct": 92.27,
+       "supportPromotion": 10,
+       "supportPromotionPct": 5.52,
+       "provenanceLoss": 3,
+       "provenanceLossPct": 1.66,
+       "channelMissing": 3,
+       "channelMissingPct": 1.66,
+       "lowerSupport": 0,
+       "lowerSupportPct": 0,
+       "addedTypeOrChannel": 1,
+       "addedTypeOrChannelPct": 0.55
+      },
+      "query": {
+       "33": {
+        "acceptedKm": 0.002,
+        "falseAcceptM": 0.09,
+        "falseAcceptPerKm": 0.13,
+        "retentionPct": 20.92
+       },
+       "66": {
+        "acceptedKm": 0.001,
+        "falseAcceptM": 0,
+        "falseAcceptPerKm": 0,
+        "retentionPct": 21.58
+       }
+      }
      }
     }
    ],
@@ -414,6 +1017,73 @@
       "falseAcceptM": 0.02,
       "falseAcceptPerKm": 0.02,
       "retentionPct": 15.02
+     }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 8,
+      "withoutRecord": 0,
+      "segmentsCompared": 8,
+      "identical": 4,
+      "identicalPct": 50,
+      "supportPromotion": 2,
+      "supportPromotionPct": 25,
+      "provenanceLoss": 2,
+      "provenanceLossPct": 25,
+      "channelMissing": 2,
+      "channelMissingPct": 25,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 65,
+      "withoutRecord": 0,
+      "segmentsCompared": 65,
+      "identical": 30,
+      "identicalPct": 46.15,
+      "supportPromotion": 14,
+      "supportPromotionPct": 21.54,
+      "provenanceLoss": 24,
+      "provenanceLossPct": 36.92,
+      "channelMissing": 24,
+      "channelMissingPct": 36.92,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "allSegments": {
+      "segments": 484,
+      "withoutRecord": 0,
+      "segmentsCompared": 484,
+      "identical": 412,
+      "identicalPct": 85.12,
+      "supportPromotion": 36,
+      "supportPromotionPct": 7.44,
+      "provenanceLoss": 30,
+      "provenanceLossPct": 6.2,
+      "channelMissing": 30,
+      "channelMissingPct": 6.2,
+      "lowerSupport": 5,
+      "lowerSupportPct": 1.03,
+      "addedTypeOrChannel": 5,
+      "addedTypeOrChannelPct": 1.03
+     },
+     "query": {
+      "33": {
+       "acceptedKm": 0.235,
+       "falseAcceptM": 9.43,
+       "falseAcceptPerKm": 5.93,
+       "retentionPct": 78.89
+      },
+      "66": {
+       "acceptedKm": 0.007,
+       "falseAcceptM": 0.6,
+       "falseAcceptPerKm": 0.38,
+       "retentionPct": 15.38
+      }
      }
     }
    }
@@ -458,10 +1128,79 @@
       "falseAcceptPerKm": 0.42,
       "retentionPct": 43.56
      }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 1035,
+      "withoutRecord": 0,
+      "segmentsCompared": 1035,
+      "identical": 603,
+      "identicalPct": 58.26,
+      "supportPromotion": 270,
+      "supportPromotionPct": 26.09,
+      "provenanceLoss": 174,
+      "provenanceLossPct": 16.81,
+      "channelMissing": 174,
+      "channelMissingPct": 16.81,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 850,
+      "withoutRecord": 0,
+      "segmentsCompared": 850,
+      "identical": 275,
+      "identicalPct": 32.35,
+      "supportPromotion": 353,
+      "supportPromotionPct": 41.53,
+      "provenanceLoss": 246,
+      "provenanceLossPct": 28.94,
+      "channelMissing": 246,
+      "channelMissingPct": 28.94,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "allSegments": {
+      "segments": 14058,
+      "withoutRecord": 0,
+      "segmentsCompared": 14058,
+      "identical": 11865,
+      "identicalPct": 84.4,
+      "supportPromotion": 1319,
+      "supportPromotionPct": 9.38,
+      "provenanceLoss": 580,
+      "provenanceLossPct": 4.13,
+      "channelMissing": 580,
+      "channelMissingPct": 4.13,
+      "lowerSupport": 279,
+      "lowerSupportPct": 1.98,
+      "addedTypeOrChannel": 81,
+      "addedTypeOrChannelPct": 0.58
+     },
+     "query": {
+      "33": {
+       "acceptedKm": 11.758,
+       "falseAcceptM": 291.14,
+       "falseAcceptPerKm": 4.24,
+       "retentionPct": 61.29
+      },
+      "66": {
+       "acceptedKm": 1.793,
+       "falseAcceptM": 59.65,
+       "falseAcceptPerKm": 0.87,
+       "retentionPct": 44.07
+      }
+     }
     }
    },
    "cropsWithPromotion": 55,
-   "cropsWithProvenanceLoss": 39
+   "cropsWithProvenanceLoss": 39,
+   "cropsWithPromotionExtended": 58,
+   "cropsWithProvenanceLossExtended": 54
   },
   "sampleChain": {
    "crops": 60,
@@ -503,13 +1242,86 @@
       "falseAcceptPerKm": 0.47,
       "retentionPct": 51.45
      }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 299,
+      "withoutRecord": 0,
+      "segmentsCompared": 299,
+      "identical": 170,
+      "identicalPct": 56.86,
+      "supportPromotion": 105,
+      "supportPromotionPct": 35.12,
+      "provenanceLoss": 30,
+      "provenanceLossPct": 10.03,
+      "channelMissing": 30,
+      "channelMissingPct": 10.03,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 931,
+      "withoutRecord": 0,
+      "segmentsCompared": 931,
+      "identical": 305,
+      "identicalPct": 32.76,
+      "supportPromotion": 380,
+      "supportPromotionPct": 40.82,
+      "provenanceLoss": 273,
+      "provenanceLossPct": 29.32,
+      "channelMissing": 273,
+      "channelMissingPct": 29.32,
+      "lowerSupport": 0,
+      "lowerSupportPct": 0,
+      "addedTypeOrChannel": 0,
+      "addedTypeOrChannelPct": 0
+     },
+     "allSegments": {
+      "segments": 13572,
+      "withoutRecord": 0,
+      "segmentsCompared": 13572,
+      "identical": 11653,
+      "identicalPct": 85.86,
+      "supportPromotion": 1163,
+      "supportPromotionPct": 8.57,
+      "provenanceLoss": 445,
+      "provenanceLossPct": 3.28,
+      "channelMissing": 445,
+      "channelMissingPct": 3.28,
+      "lowerSupport": 290,
+      "lowerSupportPct": 2.14,
+      "addedTypeOrChannel": 77,
+      "addedTypeOrChannelPct": 0.57
+     },
+     "query": {
+      "33": {
+       "acceptedKm": 11.517,
+       "falseAcceptM": 288.07,
+       "falseAcceptPerKm": 4.26,
+       "retentionPct": 67.8
+      },
+      "66": {
+       "acceptedKm": 1.758,
+       "falseAcceptM": 56.03,
+       "falseAcceptPerKm": 0.83,
+       "retentionPct": 51.81
+      }
+     }
     }
    },
    "cropsWithPromotion": 56,
-   "cropsWithProvenanceLoss": 33
+   "cropsWithProvenanceLoss": 33,
+   "cropsWithPromotionExtended": 58,
+   "cropsWithProvenanceLossExtended": 50
   }
  },
+ "amendment": "docs/RULES_ADDITIONAL_TESTS.md, amendment to D22 and D29 (chords along a grid line; segments of zero length), written under \"extended\"",
  "checks": {
-  "reproducesD22": true
+  "reproducesD22": true,
+  "gridLineAndZeroLengthCountsAsFixed": true,
+  "extendedCountsAddUp": true,
+  "originalCountsReproduced": true
  }
 }

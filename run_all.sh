@@ -579,7 +579,7 @@ else
   echo "  toolchain audit: skipped (needs the gdal CLI >= 3.11; other chains optional); core checks are independent of it"
 fi
 
-echo "== 22/23 second set of additional tests (rules D16-D29; ~7 min) =="
+echo "== 22/23 second set of additional tests (rules D16-D30; ~9 min) =="
 node ablation/rule_ablation.cjs >/dev/null || fail "rule ablation (D16: the full contract must show no violation)"
 node js-study/fixture_sweep.cjs >/dev/null || fail "fixture sweep (D19)"
 python3 ablation/ecdp_ecwrap_agreement.py >/dev/null || fail "EC-DP / EC-wrap agreement (D20)"
@@ -589,7 +589,8 @@ node ablation/audit_to_comparison.cjs >/dev/null || fail "audit to comparison (D
 node ablation/comparison_intervals.cjs >/dev/null || fail "comparison intervals (D27)"
 python3 ablation/learned_selector.py >/dev/null || fail "learned vertex selector (D28)"
 node ablation/footprint_only.cjs >/dev/null || fail "record from the cells under the line (D29)"
-python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D29 values)"
+node prevalence/zero_length.cjs >/dev/null || fail "segments of zero length (D30)"
+python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D30 values)"
 import json,sys
 L=lambda n: json.load(open("results/%s_r1.json"%n)); bad=[]
 def want(name,got,exp):
@@ -619,6 +620,10 @@ want("D22 four crops",(P["segments"],P["breakingFootprintCondition"],P["crossing
 if "sample" in d["sets"]:
     P=d["sets"]["sample"]["pooled"]; q=P["query"]
     want("D22 sample",(P["breakingFootprintCondition"],P["crossingUnsupportedBlock"],P["footprintClosedRecordDiffers"],P["medianDropInMeasuredSupport"],q["66"]["acceptedThenRejectedM"],q["66"]["retentionFootprintClosedPct"],q["33"]["acceptedThenRejectedPerKm"],P["operators"]["S"]["retainedVertices"],P["operators"]["S"]["singleSourceEdgesBreakingIt"]),(5680,0,359,19,67.26,42.9,9.29,36057,1))
+ext=lambda P:(lambda E,g,z:(g["segments"],z["segments"],g["withCellNotCovered"]+z["withCellNotCovered"],g["withUnsupportedCell"]+z["withUnsupportedCell"],E["breakingExtendedCondition"],E["extendedClosedRecordDiffers"]))(P["extended"],P["extended"]["chordsAlongGridLine"],P["extended"]["segmentsOfZeroLength"])
+want("D22 extension",[ext(d["sets"][n]["pooled"]) for n in ("fourCrops","fourCropsChain")],[(67,59,0,0,181,8),(8,65,0,0,210,10)])
+if "sample" in d["sets"]:
+    want("D22 extension, sample",[ext(d["sets"][n]["pooled"]) for n in ("sample","sampleChain")]+[d["sets"]["sample"]["pooled"]["extended"]["operators"]["S'"]["retainedVertices"]],[(1035,850,0,0,5680,359),(299,931,0,0,5933,366),36057])
 d=L("audit_to_comparison"); want("D26 checks",all(d["checks"].values()),True)
 want("D26 paths",[[p["promotedPct"] for p in s["path"]] for s in d["sites"]],[[13.2,19.7,19.7,24.6,24.4],[2.0,7.3,7.3,7.9,6.4],[3.9,19.7,19.9,18.6,22.2],[5.1,8.6,8.6,8.6,4.3]])
 d=L("comparison_intervals"); R={r["method"]:r for r in d["pooled"]}
@@ -636,6 +641,21 @@ if "sample" in d["sets"]:
     P=d["sets"]["sample"]["pooled"]; C=d["sets"]["sampleChain"]["pooled"]
     want("D29 sample",tuple(P[k] for k in K)+(P["query"]["66"]["falseAcceptPerKm"],P["query"]["66"]["retentionPct"],P["query"]["33"]["falseAcceptPerKm"],P["query"]["33"]["retentionPct"],d["sets"]["sample"]["cropsWithPromotion"]),(14058,12173,1885,0,6012,10987,696,160,279,81,359,0.42,43.56,1.8,59.77,55))
     want("D29 sample, chain",tuple(C[k] for k in K)+(C["query"]["66"]["falseAcceptPerKm"],C["query"]["33"]["falseAcceptPerKm"]),(13572,12342,1230,0,6319,11178,678,142,290,77,366,0.47,2.44))
+X=lambda n:(lambda e:[(e[k]["segments"],e[k]["withoutRecord"],e[k]["segmentsCompared"],e[k]["supportPromotion"],e[k]["provenanceLoss"]) for k in ("chordsAlongGridLine","segmentsOfZeroLength","allSegments")])(d["sets"][n]["pooled"]["extended"])
+want("D29 extension",[X("fourCrops"),X("fourCropsChain")],[[(67,0,67,10,15),(59,0,59,13,22),(494,0,494,42,43)],[(8,0,8,2,2),(65,0,65,14,24),(484,0,484,36,30)]])
+if "sample" in d["sets"]:
+    q=d["sets"]["sample"]["pooled"]["extended"]["query"]
+    want("D29 extension, sample",[X("sample"),X("sampleChain"),(q["66"]["falseAcceptPerKm"],q["66"]["retentionPct"],q["33"]["falseAcceptPerKm"],q["33"]["retentionPct"])],[[(1035,0,1035,270,174),(850,0,850,353,246),(14058,0,14058,1319,580)],[(299,0,299,105,30),(931,0,931,380,273),(13572,0,13572,1163,445)],(0.87,44.07,4.24,61.29)])
+d=L("zero_length"); F=d["sets"]["fourCrops"]["pooled"]
+want("D30 checks",all(d["checks"].values()),True)
+want("D30 four crops",[(F[k]["segments"],F[k]["promoted"],F[k]["provenanceLoss"]) for k in ("all","positive","zero")],[(494,51,14),(435,47,9),(59,4,5)])
+want("D30 four crops, sites",[(r["positive"]["promoted"],r["positive"]["segments"],r["zero"]["promoted"],r["zero"]["segments"]) for r in d["sets"]["fourCrops"]["perSite"]],[(20,77,0,5),(8,147,3,25),(11,51,1,3),(8,160,0,26)])
+want("D30 whole-line audit",[tuple((r[t][k]["promoted"],r[t][k]["spans"]) for t in ("oneCell","twoCell") for k in ("all","positive","zero")) for r in d["sets"]["wholeLineAudit"]["sites"]],
+     [((20,152),(16,139),(4,13),(25,105),(19,84),(6,21)),((6,152),(2,141),(4,11),(9,95),(3,70),(6,25)),((7,344),(2,285),(5,59),(9,225),(2,123),(7,102)),((9,175),(5,149),(4,26),(7,124),(3,98),(4,26))])
+if "sample" in d["sets"]:
+    s=d["sets"]["sample"]; P=s["positive"]; Z=s["zero"]; q=P["query"]["66"]
+    want("D30 sample",(s["lines"],s["closedLines"],P["segments"],P["cropsWithPromotion"],P["cropsWithASegment"],P["cropsWithAtLeast20Segments"],P["medianPct"],P["median95"]["lo"],P["median95"]["hi"],P["q1Pct"],P["q3Pct"],P["promoted"],P["provenanceLoss"],q["endpointFalseAcceptPerKm"],q["endpointRetentionPct"],q["ecdpRetentionPct"],q["cropsWithFalseAcceptance"],q["cropsWithQualifyingLength"],Z["segments"],Z["promoted"],Z["provenanceLoss"],Z["cropsWithASegment"]),
+         (8573,1368,13208,59,59,56,20.6,16.4,26.7,13.4,33.5,3758,874,21.31,65.15,44.65,13,21,850,177,30,54))
 for b in bad: print("  SECOND SET MISMATCH:",b,file=sys.stderr)
 sys.exit(1 if bad else 0)
 PYCHK
@@ -645,6 +665,8 @@ echo "  real chain: conforming smoothing + simplification equals the direct meet
 echo "  footprint: no chord crosses an unsupported block; the footprint-closed record differs on 8 of 494 and 359 of 14,058 segments"
 echo "  learned selector: at Douglas-Peucker's vertex count endpoint records promote support on 10.3 % of segments, EC-wrap records on none"
 echo "  cells under the line: a record built without the source map promotes support against the sources on 19 of 368 and 696 of 12,173 segments compared"
+echo "  grid lines and points: every cell under a chord along a grid line or a zero-length segment is a source cell; with them the cells-under-the-line record promotes on 42 of 494 and 1,319 of 14,058"
+echo "  zero-length segments: without them the sample median stays at 20.6 %; the whole-line audit of Table 2 gives 0.7-11.5 % instead of 2.0-13.2 %"
 SECOND_SAMPLE_STATUS="NOT RUN (prevalence/crops absent)"
 if [ -f prevalence/crops/index.json ]; then
   node prevalence/parameter_sensitivity.cjs >/dev/null 2>&1 || fail "parameter sensitivity (D17, D18)"
@@ -740,7 +762,7 @@ SYNTHETIC BENCHMARK: PASS
 REAL-CONTOUR BENCHMARK: PASS
 FIGURES: PASS
 SHA256: PASS
-RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR, CELLS UNDER THE LINE (D16, D19-D22, D26-D29): PASS
+RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR, CELLS UNDER THE LINE, ZERO-LENGTH SEGMENTS (D16, D19-D22, D26-D30): PASS
 PARAMETER SENSITIVITY AND SCREENING RULES (D17, D18, D24): ${SECOND_SAMPLE_STATUS}
 CONFORMING RASTER RULE AND SIMPLIFIER TABLE (D23, D25): ${SECOND_TOOLS_STATUS}
 GDAL THIRD-PARTY AUDIT: ${GDAL_STATUS}

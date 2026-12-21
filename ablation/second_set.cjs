@@ -140,5 +140,39 @@ function footprint(grid,p,q){
   return out;
 }
 
+/* ---- chords along a grid line and segments of zero length (amendment to D22 and D29) ---- */
+/** Record of one cell {M, I, prov}; null when the cell has no supported elevation. */
+function cellRecord(dtm,i){
+  if(dtm.coverage[i]===0||!Number.isFinite(dtm.z[i]))return null;
+  const m=dtm.coverage[i]===2;
+  return {M:m?dtm.confidence[i]:null,I:m?null:dtm.confidence[i],prov:new Set([m?'M':'I'])};
+}
+/**
+ * The cells under an output segment p-q that crosses no block interior by construction.
+ *  {kind:'line', cells}: a chord of positive length along a line through a row or a column of cell centres; the cells are
+ *                        the two at the ends of every grid edge with which the chord shares more than 1e-9 cell.
+ *  {kind:'zero', cells}: a segment of zero length; the cells at the ends of the grid edge that holds its point, the one
+ *                        cell whose centre the point is, or the four cells of its block.
+ *  null: any other segment.
+ */
+function underLine(grid,p,q){
+  const L=grid.cellSizeM,ox=grid.originH1+L/2,oy=grid.originH2+L/2,EPS=1e-9;
+  const fx=v=>(v.x-ox)/L,fy=v=>(v.y-oy)/L,near=a=>{const k=Math.round(a);return Math.abs(a-k)<=EPS?k:null;};
+  const inside=(r,c)=>r>=0&&r<grid.rows&&c>=0&&c<grid.cols,id=(r,c)=>r*grid.cols+c;
+  if(p.x===q.x&&p.y===q.y){
+    const kx=near(fx(p)),ky=near(fy(p)),cx=Math.floor(fx(p)),cy=Math.floor(fy(p)),cells=[];
+    for(const r of ky!=null?[ky]:[cy,cy+1])for(const c of kx!=null?[kx]:[cx,cx+1])if(inside(r,c))cells.push(id(r,c));
+    return {kind:'zero',cells};
+  }
+  const cells=new Set();
+  for(const [f,g,cell] of [[fy,fx,(k,c)=>[k,c]],[fx,fy,(k,c)=>[c,k]]]){ // along a row of centres, then along a column
+    const k=near(f(p));if(k==null||k!==near(f(q)))continue;
+    const lo=Math.min(g(p),g(q)),hi=Math.max(g(p),g(q));
+    for(let c=Math.floor(lo);c<=Math.floor(hi);c++)if(Math.min(hi,c+1)-Math.max(lo,c)>EPS)for(const cc of [c,c+1]){const [r,col]=cell(k,cc);if(inside(r,col))cells.add(id(r,col));}
+    return {kind:'line',cells:[...cells]};
+  }
+  return null;
+}
+
 module.exports={ROOT,A,buildRuns,tryRuns,splitRuns,gradeAt,sampleSpecs,edgeLen,provSet,recordOf,passes,promotedOver,
-  xorshift32,mulberry32,dropOneValue,quant,round,bootstrap,blockIds,blockOfEdge,blockRecord,footprint};
+  xorshift32,mulberry32,dropOneValue,quant,round,bootstrap,blockIds,blockOfEdge,blockRecord,footprint,cellRecord,underLine};

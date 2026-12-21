@@ -77,9 +77,9 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   slope floor (36 settings). Output: `results/positional_sensitivity_r1.json`.
 - `../scale/` - the same method comparison on 129 crops cut by a fixed rule from 18 public-agency tiles; rules
   in `scale/README.md`. Output: `results/scale_test_r1.json`.
-- `second_set.cjs` - helpers shared by the JavaScript drivers of rules D16-D27 (`docs/RULES_ADDITIONAL_TESTS.md`): feature runs
+- `second_set.cjs` - helpers shared by the JavaScript drivers of rules D16-D30 (`docs/RULES_ADDITIONAL_TESTS.md`): feature runs
   under any support parameters, contour interval, cut-offs or line unit; the sample crops; record, query and
-  footprint functions; the bootstrap.
+  footprint functions; the cells under a chord along a grid line or under a segment of zero length; the bootstrap.
 - `rule_ablation.cjs` - the six rules switched off one at a time (D16). Each variant replaces one rule by a shortcut
   and keeps the other five; unsupported edges, missing values and scope declarations are injected at fixed rates
   with fixed seeds because field lines contain none. Reports promotion, provenance loss, the failure each rule
@@ -95,7 +95,10 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
 - `footprint.cjs` - blocks crossed by each simplified segment against the blocks of the edges it replaces (D22):
   how often the two differ, how often an unsupported block is crossed, what the record becomes when the crossed
   blocks are added to its sources, and two Douglas-Peucker variants with a second split test (U: no unsupported
-  block crossed; S: no block outside the source blocks). Output: `results/footprint_r1.json`.
+  block crossed; S: no block outside the source blocks). An amendment extends the test to chords that run along
+  a line through cell centres and to segments of zero length, which cross no block interior: the cells under them
+  are compared with the cells of the source blocks (variants U' and S'). The original values are written
+  unchanged and the extension under `extended`. Output: `results/footprint_r1.json`.
 - `resample_conforming.py` - a raster resampling rule that keeps every rule of the contract, built from `gdalwarp`
   alone (D23): no value where the block holds an unsupported cell, per-channel minima elsewhere. Reports the
   coarse cells left empty. Output: `results/resample_conforming_r1.json`.
@@ -112,7 +115,8 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
 - `footprint_only.cjs` - the record a line gets from the cells it crosses when no source map is at hand
   (D29): the meet of the blocks under each output segment, compared with the complete-source record on
   the Douglas-Peucker output and on the smoothed and simplified output of `chain_real.cjs`. It reuses the
-  footprint test of `footprint.cjs` and must reproduce that test's counts. Output:
+  footprint test of `footprint.cjs` and must reproduce that test's counts. Under the amendment a chord along a
+  grid line or a segment of zero length takes the meet of the cells under it (written under `extended`). Output:
   `results/footprint_only_r1.json`.
 - `audit_to_comparison.cjs` - the four settings in which the whole-line audit (Table 2) and the DP row of the
   method comparison (Table 3) differ, in all sixteen combinations and along the path that changes one at a time
@@ -126,6 +130,10 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
 - `../prevalence/screening_rules.cjs` - the attribute query under endpoint, minimum, length-weighted mean and
   90 %-share records and under threshold splitting, for four support profiles, with precision, recall and a
   linear cost model (D24). Output: `results/screening_rules_r1.json`.
+- `../prevalence/zero_length.cjs` - closed lines that Douglas-Peucker reduces to one point give an output segment
+  of zero length (D30). The four-crop comparison, the sample and its query, and the whole-line audit of Table 2
+  are each reported for all segments (the published values), for segments of positive length and for segments of
+  zero length. Output: `results/zero_length_r1.json`.
 - `../js-study/fixture_sweep.cjs` - the adversarial fixtures swept over weak-run length, position and tolerance, and
   the gap fixtures over gap length (D19). Output: `results/fixture_sweep_r1.json`.
 - `../supplementary/gen_methods_s15_s18.py` - writes Supplementary Methods S15-S18 from the four result files.

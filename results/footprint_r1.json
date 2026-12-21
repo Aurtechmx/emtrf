@@ -67,6 +67,66 @@
        "retention66Pct": 28.18,
        "retention33Pct": 94.09
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 8,
+       "replacingMoreThanOneEdge": 8,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 5,
+       "replacingMoreThanOneEdge": 5,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 33,
+      "breakingExtendedPctOfSegments": 40.24,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 2,
+      "differsPctOfSegments": 2.44,
+      "lowerSupport": 2,
+      "addedProvenanceType": 0,
+      "addedChannel": 0,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 7.92,
+        "acceptedThenRejectedPerKm": 27.35,
+        "retentionExtendedClosedPct": 87.57
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 11.82
+       }
+      },
+      "operators": {
+       "U'": {
+        "retainedVertices": 125,
+        "segments": 82,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": 11.82,
+        "retention33Pct": 90.9
+       },
+       "S'": {
+        "retainedVertices": 187,
+        "segments": 144,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": 28.18,
+        "retention33Pct": 94.09
+       }
+      }
      }
     },
     {
@@ -131,6 +191,66 @@
        "singleSourceEdgesBreakingIt": 0,
        "retention66Pct": null,
        "retention33Pct": 54.13
+      }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 51,
+       "replacingMoreThanOneEdge": 51,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 25,
+       "replacingMoreThanOneEdge": 25,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 40,
+      "breakingExtendedPctOfSegments": 23.26,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 4,
+      "differsPctOfSegments": 2.33,
+      "lowerSupport": 1,
+      "addedProvenanceType": 3,
+      "addedChannel": 3,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 46.44
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": null
+       }
+      },
+      "operators": {
+       "U'": {
+        "retainedVertices": 261,
+        "segments": 172,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": null,
+        "retention33Pct": 46.44
+       },
+       "S'": {
+        "retainedVertices": 321,
+        "segments": 232,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": null,
+        "retention33Pct": 54.13
+       }
       }
      }
     },
@@ -197,6 +317,66 @@
        "retention66Pct": null,
        "retention33Pct": 17.97
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 4,
+       "replacingMoreThanOneEdge": 4,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 3,
+       "replacingMoreThanOneEdge": 3,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 24,
+      "breakingExtendedPctOfSegments": 44.44,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 1,
+      "differsPctOfSegments": 1.85,
+      "lowerSupport": 1,
+      "addedProvenanceType": 0,
+      "addedChannel": 0,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 11.22
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": null
+       }
+      },
+      "operators": {
+       "U'": {
+        "retainedVertices": 87,
+        "segments": 54,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": null,
+        "retention33Pct": 11.22
+       },
+       "S'": {
+        "retainedVertices": 129,
+        "segments": 96,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": null,
+        "retention33Pct": 17.97
+       }
+      }
      }
     },
     {
@@ -261,6 +441,66 @@
        "singleSourceEdgesBreakingIt": 0,
        "retention66Pct": 16.63,
        "retention33Pct": 22.23
+      }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 4,
+       "replacingMoreThanOneEdge": 4,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 26,
+       "replacingMoreThanOneEdge": 26,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 84,
+      "breakingExtendedPctOfSegments": 45.16,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 1,
+      "differsPctOfSegments": 0.54,
+      "lowerSupport": 0,
+      "addedProvenanceType": 1,
+      "addedChannel": 1,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 16.47
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 16.63
+       }
+      },
+      "operators": {
+       "U'": {
+        "retainedVertices": 258,
+        "segments": 186,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": 16.63,
+        "retention33Pct": 16.47
+       },
+       "S'": {
+        "retainedVertices": 411,
+        "segments": 339,
+        "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+        "singleSourceEdgesBreakingIt": 0,
+        "retention66Pct": 16.63,
+        "retention33Pct": 22.23
+       }
       }
      }
     }
@@ -327,6 +567,66 @@
       "retention66Pct": 26.74,
       "retention33Pct": 81.81
      }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 67,
+      "replacingMoreThanOneEdge": 67,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 59,
+      "replacingMoreThanOneEdge": 59,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "breakingExtendedCondition": 181,
+     "breakingExtendedPctOfSegments": 36.64,
+     "crossingUnsupportedBlockOrCell": 0,
+     "extendedClosedRecordDiffers": 8,
+     "differsPctOfSegments": 1.62,
+     "lowerSupport": 4,
+     "addedProvenanceType": 4,
+     "addedChannel": 4,
+     "query": {
+      "33": {
+       "acceptedThenRejectedM": 7.92,
+       "acceptedThenRejectedPerKm": 4.84,
+       "retentionExtendedClosedPct": 75.11
+      },
+      "66": {
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionExtendedClosedPct": 12.42
+      }
+     },
+     "operators": {
+      "U'": {
+       "retainedVertices": 731,
+       "segments": 494,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 12.42,
+       "retention33Pct": 77.66
+      },
+      "S'": {
+       "retainedVertices": 1048,
+       "segments": 811,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 26.74,
+       "retention33Pct": 81.81
+      }
+     }
     }
    }
   },
@@ -369,6 +669,48 @@
        "retentionCompleteSourcePct": 13.89,
        "retentionFootprintClosedPct": 13.89
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 1,
+       "replacingMoreThanOneEdge": 1,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 6,
+       "replacingMoreThanOneEdge": 6,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 36,
+      "breakingExtendedPctOfSegments": 45.57,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 1,
+      "differsPctOfSegments": 1.27,
+      "lowerSupport": 1,
+      "addedProvenanceType": 0,
+      "addedChannel": 0,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 7.75,
+        "acceptedThenRejectedPerKm": 27.45,
+        "retentionExtendedClosedPct": 87.04
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 13.89
+       }
+      }
      }
     },
     {
@@ -407,6 +749,48 @@
        "acceptedThenRejectedPerKm": 0,
        "retentionCompleteSourcePct": null,
        "retentionFootprintClosedPct": null
+      }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 5,
+       "replacingMoreThanOneEdge": 5,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 30,
+       "replacingMoreThanOneEdge": 30,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 63,
+      "breakingExtendedPctOfSegments": 37.06,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 6,
+      "differsPctOfSegments": 3.53,
+      "lowerSupport": 2,
+      "addedProvenanceType": 4,
+      "addedChannel": 4,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 54.7
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": null
+       }
       }
      }
     },
@@ -447,6 +831,48 @@
        "retentionCompleteSourcePct": null,
        "retentionFootprintClosedPct": null
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 2,
+       "replacingMoreThanOneEdge": 2,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 3,
+       "replacingMoreThanOneEdge": 3,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 26,
+      "breakingExtendedPctOfSegments": 48.15,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 2,
+      "differsPctOfSegments": 3.7,
+      "lowerSupport": 2,
+      "addedProvenanceType": 0,
+      "addedChannel": 0,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 15.09
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": null
+       }
+      }
      }
     },
     {
@@ -486,6 +912,48 @@
        "retentionCompleteSourcePct": 21.58,
        "retentionFootprintClosedPct": 21.58
       }
+     },
+     "extended": {
+      "chordsAlongGridLine": {
+       "segments": 0,
+       "replacingMoreThanOneEdge": 0,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "segmentsOfZeroLength": {
+       "segments": 26,
+       "replacingMoreThanOneEdge": 26,
+       "withCellNotCovered": 0,
+       "withUnsupportedCell": 0,
+       "extendedClosedRecordDiffers": 0,
+       "lowerSupport": 0,
+       "addedProvenanceType": 0,
+       "addedChannel": 0
+      },
+      "breakingExtendedCondition": 85,
+      "breakingExtendedPctOfSegments": 46.96,
+      "crossingUnsupportedBlockOrCell": 0,
+      "extendedClosedRecordDiffers": 1,
+      "differsPctOfSegments": 0.55,
+      "lowerSupport": 0,
+      "addedProvenanceType": 1,
+      "addedChannel": 1,
+      "query": {
+       "33": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 20.4
+       },
+       "66": {
+        "acceptedThenRejectedM": 0,
+        "acceptedThenRejectedPerKm": 0,
+        "retentionExtendedClosedPct": 21.58
+       }
+      }
      }
     }
    ],
@@ -524,6 +992,48 @@
       "acceptedThenRejectedPerKm": 0,
       "retentionCompleteSourcePct": 14.95,
       "retentionFootprintClosedPct": 14.95
+     }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 8,
+      "replacingMoreThanOneEdge": 8,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 65,
+      "replacingMoreThanOneEdge": 65,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "breakingExtendedCondition": 210,
+     "breakingExtendedPctOfSegments": 43.39,
+     "crossingUnsupportedBlockOrCell": 0,
+     "extendedClosedRecordDiffers": 10,
+     "differsPctOfSegments": 2.07,
+     "lowerSupport": 5,
+     "addedProvenanceType": 5,
+     "addedChannel": 5,
+     "query": {
+      "33": {
+       "acceptedThenRejectedM": 7.75,
+       "acceptedThenRejectedPerKm": 4.88,
+       "retentionExtendedClosedPct": 77.96
+      },
+      "66": {
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionExtendedClosedPct": 14.95
+      }
      }
     }
    }
@@ -592,10 +1102,74 @@
       "retention66Pct": 48.72,
       "retention33Pct": 67.37
      }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 1035,
+      "replacingMoreThanOneEdge": 1035,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 850,
+      "replacingMoreThanOneEdge": 850,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "breakingExtendedCondition": 5680,
+     "breakingExtendedPctOfSegments": 40.4,
+     "crossingUnsupportedBlockOrCell": 0,
+     "extendedClosedRecordDiffers": 359,
+     "differsPctOfSegments": 2.55,
+     "lowerSupport": 279,
+     "addedProvenanceType": 81,
+     "addedChannel": 81,
+     "query": {
+      "33": {
+       "acceptedThenRejectedM": 638.39,
+       "acceptedThenRejectedPerKm": 9.29,
+       "retentionExtendedClosedPct": 59.69
+      },
+      "66": {
+       "acceptedThenRejectedM": 67.26,
+       "acceptedThenRejectedPerKm": 0.98,
+       "retentionExtendedClosedPct": 42.9
+      }
+     },
+     "operators": {
+      "U'": {
+       "retainedVertices": 22631,
+       "segments": 14058,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 44.61,
+       "retention33Pct": 63.11
+      },
+      "S'": {
+       "retainedVertices": 36057,
+       "segments": 27484,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 1,
+       "retention66Pct": 48.72,
+       "retention33Pct": 67.37
+      }
+     }
     }
    },
    "cropsBreaking": 59,
-   "cropsWhereRecordDiffers": 52
+   "cropsWhereRecordDiffers": 52,
+   "cropsBreakingExtended": 59,
+   "cropsWhereExtendedRecordDiffers": 52,
+   "cropsWithChordAlongGridLine": 57,
+   "cropsWithSegmentOfZeroLength": 54
   },
   "sampleChain": {
    "crops": 60,
@@ -635,10 +1209,53 @@
       "retentionCompleteSourcePct": 53.19,
       "retentionFootprintClosedPct": 50.89
      }
+    },
+    "extended": {
+     "chordsAlongGridLine": {
+      "segments": 299,
+      "replacingMoreThanOneEdge": 299,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "segmentsOfZeroLength": {
+      "segments": 931,
+      "replacingMoreThanOneEdge": 931,
+      "withCellNotCovered": 0,
+      "withUnsupportedCell": 0,
+      "extendedClosedRecordDiffers": 0,
+      "lowerSupport": 0,
+      "addedProvenanceType": 0,
+      "addedChannel": 0
+     },
+     "breakingExtendedCondition": 5933,
+     "breakingExtendedPctOfSegments": 43.72,
+     "crossingUnsupportedBlockOrCell": 0,
+     "extendedClosedRecordDiffers": 366,
+     "differsPctOfSegments": 2.7,
+     "lowerSupport": 290,
+     "addedProvenanceType": 77,
+     "addedChannel": 77,
+     "query": {
+      "33": {
+       "acceptedThenRejectedM": 650.37,
+       "acceptedThenRejectedPerKm": 9.63,
+       "retentionExtendedClosedPct": 66.57
+      },
+      "66": {
+       "acceptedThenRejectedM": 75.75,
+       "acceptedThenRejectedPerKm": 1.12,
+       "retentionExtendedClosedPct": 50.89
+      }
+     }
     }
    }
   }
  },
+ "amendment": "docs/RULES_ADDITIONAL_TESTS.md, amendment to D22 and D29 (chords along a grid line; segments of zero length), written under \"extended\"",
  "fixture": {
   "sourceEdgesOverUnsupportedBlock": 0,
   "dpSegments": 1,
@@ -651,6 +1268,9 @@
  "checks": {
   "operatorsMeetTheirOwnCondition": true,
   "fixtureDetectedAndSplit": true,
-  "publishedCellBasedCountReproduced": true
+  "publishedCellBasedCountReproduced": true,
+  "extendedOperatorsMeetTheirOwnCondition": true,
+  "gridLineAndZeroLengthCountsAsFixed": true,
+  "originalCountsReproduced": true
  }
 }
