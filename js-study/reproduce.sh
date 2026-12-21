@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the adversarial source-arc stress + gap results (Section 4.2, Table 4).
+# Reproduce the adversarial source-arc stress + gap results (Sections 4.3 and 5.2; Figure 4).
 # Node >= 22 (uses --experimental-strip-types). Deterministic mulberry32 seeds.
 # The fresh run is asserted field-by-field against expected/stress_results.json;
 # any deviation in a segment count, promotion count, promotion rate, or gap-bridge

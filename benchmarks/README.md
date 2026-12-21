@@ -1,6 +1,6 @@
 # benchmarks/
 
-EC-DP overhead timing (Section 4.3).
+EC-DP overhead timing (Section 5.4; Supplementary Methods S4).
 
 - `reproduce.sh` runs the synthetic microbenchmark (`performanceBenchmark.ts`): 640,000 source
   vertices (10,000 x 64-vertex polylines and other sizes), 30 paired repetitions. Writes

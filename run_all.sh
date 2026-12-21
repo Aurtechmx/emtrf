@@ -6,14 +6,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 fail() { echo "FAILED: $1" >&2; exit 1; }
 
-echo "== 1/23 exact-truth conformance checks (Section 4.1, Table 2 finite-state rows) =="
+echo "== 1/23 exact-truth conformance checks (Sections 4.2 and 5.1; Supplementary Table S10) =="
 node js-study/conformance_checks.cjs | tail -1 || fail "conformance checks"
 
-echo "== 2/23 adversarial source-arc study + unsupported-gap (Section 4.2, Table 2) =="
+echo "== 2/23 adversarial source-arc study + unsupported-gap (Sections 4.3 and 5.2; Figure 4) =="
 bash js-study/reproduce.sh | tail -8 || fail "js-study"
 npx --yes tsx js-study/gap_regression.ts || fail "unsupported-gap regression"
 
-echo "== 3/23 independent oracles: semantic algebra + JS<->Python DP/EC-DP differential (Section 4.1) =="
+echo "== 3/23 independent oracles: semantic algebra + JS<->Python DP/EC-DP differential (Sections 4.2 and 5.1) =="
 python3 oracles/semantic_oracle.py | tail -1 || fail "semantic oracle"
 bash oracles/differential.sh | tail -6 || fail "js<->py differential"
 python3 oracles/composition_property.py > /tmp/emtrf_composition.json || fail "composition on random chains (D11)"
@@ -66,7 +66,7 @@ if (u["n"],u["median"],u["q1"],u["q3"],u["p95"])!=(22220,0.157,0.055,0.331,0.717
 PYCHK
 echo "  producer evidence layers (Copernicus DEM GLO-90): endpoint records understate the producer's height error on 23.2-34.7 % of spans at five sites; complete-source records on none"
 
-echo "== 5/23 P0-P3 ablation (reconstructed driver; Table 4 / S2) =="
+echo "== 5/23 P0-P3 ablation (reconstructed driver; Table 3 / S2) =="
 # The paper reports STRICT mode: every eligible span retained, no result-defined exclusion.
 node ablation/reconstruct_ablation.cjs --strict > /tmp/emtrf_ablation_strict.json || fail "ablation (strict)"
 python3 - <<'PYCHK' || fail "ablation (strict values)"
@@ -545,7 +545,7 @@ echo "== 19/23 real-contour benchmark (289 polylines / 5,305 vertices; reconstru
 node benchmarks/reconstruct_real_contour_timing.cjs | grep -q '"polylines": 289' || fail "real-contour benchmark"
 echo "  real-contour benchmark: exact corpus identity; timing machine-dependent"
 
-echo "== 20/23 third-party GDAL audit (Section 4.6; needs GDAL 3.13.1) =="
+echo "== 20/23 third-party GDAL audit (Supplementary Note N3; needs GDAL 3.13.1) =="
 GDAL_STATUS="NOT RUN (GDAL 3.13.1 unavailable)"
 if command -v gdal_contour >/dev/null && command -v ogrinfo >/dev/null && command -v ogr2ogr >/dev/null; then
   python3 gdal-audit/thirdparty_gdal_audit.py >/dev/null 2>&1 && GDAL_STATUS="PASS" || fail "GDAL audit"

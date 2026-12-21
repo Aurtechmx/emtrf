@@ -9,9 +9,10 @@ One command runs everything:
 ./run_all.sh
 ```
 
-It runs, in order: the operator-contract study, the two Python oracles, the real-data audit
-(with SHA-256 check), figure regeneration (including the StREAM DTM input rebuilt from the
-crop), the synthetic timing benchmark, and a root manifest check.
+It runs 23 steps, listed in the README: the operator-contract study, the two Python oracles, the
+real-data audit (with SHA-256 check), the alternative-method, sensitivity and additional-test
+drivers (rules D1-D30 in `RULES_ADDITIONAL_TESTS.md`), figure regeneration (including the StREAM
+DTM input rebuilt from the crop), the timing benchmarks, and a root manifest check.
 
 Expected key outputs:
 
@@ -21,7 +22,7 @@ Expected key outputs:
   JS<->Python DP/EC-DP differential 2500/2500 exact, max support difference 0.
 - Table 2 real-data counts reproduce exactly; `real-data-audit/SHA256SUMS` all pass.
 
-`run_all.sh` attempts the GDAL third-party audit automatically as stage 10/11 when the GDAL
+`run_all.sh` attempts the GDAL third-party audit automatically as step 20 of 23 when the GDAL
 3.13.1 tools are on `PATH`, and reports it as skipped otherwise; the core checks do not depend
 on it. To run it alone: `python gdal-audit/thirdparty_gdal_audit.py`. The ablation and benchmark reported values are in `ablation/` and
 `benchmarks/`; timing is machine-dependent.

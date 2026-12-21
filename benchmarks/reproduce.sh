@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runnable EC-DP metadata-overhead microbenchmark (Section 4.3, synthetic leg).
+# Runnable EC-DP metadata-overhead microbenchmark (Section 5.4 and Supplementary Methods S4, synthetic leg).
 # Node >= 22. Timing is machine-dependent; the committed results/performance.json is a
 # representative single-machine record, not a cross-platform performance claim.
 set -euo pipefail

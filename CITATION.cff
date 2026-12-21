@@ -7,8 +7,8 @@ authors:
     orcid: "https://orcid.org/0009-0007-3147-323X"
 license: MIT
 repository-code: "https://github.com/Aurtechmx/emtrf"
-version: "v1.2.9"
-date-released: 2026-11-11
+version: "v1.3.0"
+date-released: 2026-12-21
 doi: "10.5281/zenodo.21992294"
 identifiers:
   - type: doi
@@ -16,7 +16,7 @@ identifiers:
     description: "Concept DOI, resolves to the latest version"
 preferred-citation:
   type: article
-  title: "Evidence-Monotone Terrain Representation Framework (EMTRF): A provenance-conserving operator contract for derived terrain geometry"
+  title: "Evidence-Monotone Terrain Representation Framework (EMTRF): A provenance-conserving, support-bounding operator contract for derived terrain geometry"
   authors:
     - family-names: Urias
       given-names: A.

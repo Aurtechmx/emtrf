@@ -1,12 +1,12 @@
 name: reproduce
-# Runs the one-command check (run_all.sh) on a clean runner at a tagged release.
+# Runs the one-command check (run_all.sh) on a clean runner: at the pushed commit, or at the tag or commit given when dispatched.
 # Third-party GIS toolchains are not installed here; run_all.sh reports those steps as skipped.
 on:
   workflow_dispatch:
     inputs:
       ref:
         description: "Tag or commit to check"
-        default: "v1.2.9"
+        default: "v1.3.0"
   push:
     branches: [main]
 jobs:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.ref || 'v1.2.9' }}
+          ref: ${{ github.event.inputs.ref || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

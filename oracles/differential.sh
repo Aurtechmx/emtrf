@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cross-language DP/EC-DP differential oracle (Section 4.1, Table 3).
+# Cross-language DP/EC-DP differential oracle (Sections 4.2 and 5.1).
 # 1) regenerate the shared corpus and assert byte-identity with the committed frozen file;
 # 2) run the shipped JavaScript EC-DP and an independent Python reimplementation on it;
 # 3) assert their ordinary-DP indices, EC-DP indices, source intervals, and complete-arc
