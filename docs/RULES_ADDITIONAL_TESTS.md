@@ -816,3 +816,61 @@ Checks: for every segment, the meet of the footprint-only and the complete-sourc
 differ from the complete-source record exactly where the footprint-closed record of D22 does, so
 the four counts of D22 (8, 359, 10 and 366 segments) must be reproduced; the run fails otherwise.
 No direction or size is required of any reported value.
+
+## Amendment to D22 and D29: chords along a grid line
+
+Written on 21 December 2026, after D22 and D29 were run and before any code for this amendment was
+written or run. The texts of D22 and D29 and their results are unchanged.
+
+What was known when this was written: under D29, 126 of 494 output segments on the four crops,
+1,885 of 14,058 in the sample, and 73 of 484 and 1,230 of 13,572 on the two chain outputs cross no
+block interior. A check of their geometry alone (no evidence value was read) showed that in the two
+DP sets every such segment has both end points on one grid line, the line through a row or a column
+of cell centres, and that each replaces more than one edge. Contour vertices lie on grid lines, so a
+chord between two vertices on the same line runs along it and only touches the blocks on either
+side. Under D22 such a chord has an empty footprint and meets the footprint condition, and under D29
+it has no record. The ground under it is nevertheless that of the cells whose centres it runs
+between. The cell-based count of Methods S11, recomputed in D22, already covers cells with no
+supported elevation under any chord (none found); what D22 and D29 leave untested is whether the
+supported cells under such a chord are cells of the edges it replaces.
+
+Definitions. A chord lies along a grid line when both its end points are within 10^-9 cell of the
+same line through a row or a column of cell centres and it has positive length. A grid edge is the
+part of that line between two neighbouring cell centres. The cells under such a chord are the two
+cells at the ends of every grid edge with which the chord shares more than 10^-9 cell of length. A
+cell's record is its provenance type and its support in its own channel; a cell with no supported
+elevation is unsupported. A cell is covered when it is one of the four cells of a source block of the
+segment.
+
+Extended footprint condition: the condition of D22 holds and, for a chord along a grid line, every
+cell under it is covered. Extended footprint-closed record: the footprint-closed record of D22 met
+with the records of the supported cells under the chord that are not covered. Extended
+footprint-only record (D29): for a chord along a grid line, the meet of the records of the cells
+under it; a chord with an unsupported cell under it has no record. For every other chord the
+extended and the original definitions are the same.
+
+Operators. U' and S' are U and S of D22 with the extended tests: a chord is also split when it lies
+along a grid line and (U') has an unsupported cell under it, or (S') has a cell under it that is not
+covered.
+
+Reported, for the four sets of D22 (`ablation/footprint.cjs`): chords along a grid line; of these,
+chords with a cell under them that is not covered, chords with an unsupported cell under them, and
+chords whose extended footprint-closed record differs from the complete-source record (lower
+support in a channel, an added provenance type or an added channel); segments breaking the extended
+condition and segments whose extended footprint-closed record differs, over all segments; the query
+at 66 and 33 under the extended footprint-closed record (length accepted under complete-source
+records and rejected under it, per kilometre; retention). For the two DP sets: retained vertices of
+U' and S', segments replacing more than one edge that still break the variant's own condition
+(which must be zero), single source edges that break it, and retention at 66 and 33 with
+complete-source records on each geometry.
+
+Reported, for the four sets of D29 (`ablation/footprint_only.cjs`), with the extended
+footprint-only record: segments without a record; segments compared; and every count of D29 over
+the segments compared (identical, support promotion, provenance loss, a channel missing, lower
+support, a type or channel added), with the query at 66 and 33. The counts restricted to chords
+along a grid line are reported separately.
+
+Checks. The number of chords along a grid line must equal the D29 count of segments crossing no
+block interior in each set (126, 1,885, 73 and 1,230). Every count of D22 and D29 under their
+original definitions must be reproduced unchanged. The run fails otherwise. No direction or size is
+required of any new value.
