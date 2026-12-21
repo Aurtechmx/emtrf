@@ -384,3 +384,328 @@ before this amendment: -0.353, 95% interval -0.568 to -0.102). Marsh Island meas
 specified in D10; it is computed by the same procedure after this amendment, and its status as a
 post hoc choice of principal measure is stated in the paper. The pooled correlations of D10 (-0.024)
 and D12 (-0.343) remain reported as originally specified. No direction is required of the result.
+
+## D16-D27. Second set of additional tests
+
+Added on 20 December 2026, before any code for D16-D27 was written or run; the commit that adds
+this text carries the time. D1-D15 are unchanged. The published results of D1-D15 and their code
+had been read; nothing below had been computed. Every result named under "Reported" is reported
+whatever it is. Unless a check is named, no direction or size is required of any result. Where a
+rule below proves unworkable, the change is recorded as a dated amendment and the original text
+stays.
+
+Shared definitions. "Four crops": the strict feature runs of White Sands, Estonia Tava, StREAM and
+Marsh Island (contours at a one-cell interval, joined, split at display-grade changes; 237 lines,
+3,215 edges), the input of the alternative-method comparison. "Sample": the 60 valid crops of D4,
+processed the same way. "DP": Douglas-Peucker with the production distance rule at a one-cell
+tolerance. "Query at t": measured support >= t and provenance measured only, applied to an output
+record and, as reference, to each source edge on its own (D5). Bootstrap intervals: 2,000
+replicates resampling whole crops, xorshift32 seeded 20261220, 2.5th and 97.5th percentiles.
+
+## D16. One rule switched off at a time (`ablation/rule_ablation.cjs`)
+
+Question: what does each of the six rules prevent on field lines while the other five stay in
+force?
+
+Input: the four crops and, as a second set, the sample. Each source edge carries its provenance
+(M, I or X), measured support where the provenance includes M, interpolation support where it
+includes I (scaled to 0-1 for the reference meet), and a lineage entry of its own.
+
+Injected conditions. Field lines hold no unsupported edge, no missing value and no scope
+declaration: the extractor emits no segment in a block with an unsupported cell, and the support
+functions always return a value. These three conditions are therefore injected at fixed rates, and
+the results for rules (ii), (iv) and (v) depend on those rates, not on field frequency:
+- unsupported: each edge that is neither first nor last of its line, with probability 0.02;
+- missing value: each remaining edge loses the value of one channel that applies to it (chosen at
+  random when both apply), with probability 0.05;
+- scope: each line with at least four edges is, with probability 0.5, cut at an interior vertex
+  chosen uniformly; with equal probability the edges before the cut declare scope {a, b} and those
+  after {b} (nested), or {a} and {b} (disjoint), on every channel that applies. Other lines declare
+  no scope.
+Generator mulberry32, seeds 20261220 + s for s = 1..5; lines and edges are visited in the order
+the pipeline produces them. Counts are summed over the five seeds.
+
+Operators. FULL applies all six rules: a line is split at unsupported edges, each supported piece
+is simplified by DP, and each output segment takes the reference meet (`typedMeet`,
+`js-study/reference`) of every source edge it replaces. Six variants each replace one rule by a
+shortcut and keep the other five:
+- no (i): provenance is the union over the first and last replaced edge only;
+- no (ii): the line is not split; DP runs over the whole line, and a segment that replaces
+  unsupported edges is emitted with the meet of its supported sources (with no record when it has
+  none);
+- no (iii): support in each channel is the minimum over the first and last replaced edge that carry
+  it; a channel neither carries is left out;
+- no (iv): a source with a missing value in a channel that applies to it is skipped, and the
+  minimum is taken over the rest;
+- no (v): scopes are not intersected; the output carries the scope of its first replaced edge, and
+  no channel is withheld for an empty scope;
+- no (vi): lineage lists the first and last replaced edge only.
+
+Reported per variant, as counts and shares of output segments: output segments and retained
+vertices; support promotion (a reported value exceeds the minimum over the replaced edges that
+carry the channel); provenance loss (a type present among the replaced edges is missing); segments
+replacing an unsupported edge; a value reported although a replaced edge to which the channel
+applies has none; scope widened (the reported scope holds a term that a replaced edge declaring a
+scope for that channel lacks, or a value is reported although those scopes share no term); lineage
+incomplete (a supported replaced edge is not listed), and the share of such edges not listed; and the query "measured support >= 66,
+provenance measured only, valid for scope a": false acceptance per kilometre of source line and
+retention. An unsupported edge, an edge whose measured value is missing, and an edge whose
+declared scope lacks a fail the reference; an undeclared scope is unrestricted.
+
+FULL, no (i), no (iii) and no (vi) are also scored on the lines as recorded, without injection.
+
+Checks: FULL must show zero in every violation column and no false acceptance, with and without
+injection; the run fails otherwise. A variant that shows no violation of its own kind is reported
+as not exercised; the run does not fail on it.
+
+## D17. Sensitivity of the sample results to parameters (`prevalence/parameter_sensitivity.cjs`)
+
+Question: how far do the sample results of D4 and D5 depend on each parameter of the reference
+support functions and on the cut-offs, cell size, contour interval and tolerance?
+
+Input: the sample. Baseline as D4 and D5: 1 m cells and contour interval; target count n_t = the
+crop's median count of ground returns over measured cells; h = 3; rho* = 1.0; beta = 0.8; no
+directional guard (gamma = 1 in every cell); cut-offs 33 and 66; one-cell tolerance.
+
+One setting changes at a time and the whole chain is rerun (support field, display grades, feature
+runs, DP, records, query):
+- n_t: half and twice the crop median;
+- h: 0, 1 and 6;
+- rho*: 0.5 and 2.0;
+- beta: 0.4 and 1.0, with interpolation support recomputed as
+  round(100 / (1 + d) * (1 - beta * min(1, rho / rho*))) from the grid's distance to data d and its
+  Horn slope rho; the run first checks that beta = 0.8 reproduces the module's value in every
+  interpolated cell;
+- directional guard on with the module defaults (radius 8 cells; gamma = 0.5 where data lie on one
+  side only);
+- cut-offs 25 and 75, and 40 and 60: display grades move with them, and the query is asked at the
+  upper cut-off;
+- contour interval 0.5 m;
+- cell matched to point spacing (C1 of D8) and two-cell tolerance (C2 of D8), recomputed here.
+
+Reported per setting: crops scored; crops with a promoted span; crops with at least 20 spans, the
+median and quartiles of their promotion rate, and a bootstrap interval for the median (each
+replicate takes the median over its resampled crops with at least 20 spans); pooled promotion and
+provenance-loss rates; for the query at the upper cut-off, false acceptance per kilometre with
+endpoint records, retention with endpoint and with EC-DP records, and crops with qualifying
+length; EC-DP promotions and EC-DP false acceptance.
+
+Checks: the baseline must reproduce D4, D5 and D8 (59 of 60 crops; 56 crops with at least 20
+spans; median 20.6 %, quartiles 13.5 and 33.1 %; 20.9 m per km; retention 65.1 % and 44.6 %); the
+C1 and C2 rows must reproduce D8; EC-DP must show no promotion and no false acceptance in any
+setting. The run fails otherwise.
+
+## D18. The sample under one fixed evidence standard (same driver as D17)
+
+Question: n_t is each crop's own median count, so measured support is relative to the crop. What
+do the sample results become when every crop is held to the same target count?
+
+Settings: n_t fixed for every crop at 1, 2, 4 and 8 ground returns per 1 m cell, and at the median
+over the 60 crops of the crop medians (one value, fixed by this rule). Everything else as the D17
+baseline. Reported: as D17, and per setting the number of crops whose median count is below the
+fixed n_t. No setting is described as an agency quality level.
+
+## D19. Adversarial fixtures swept over run length, position and tolerance (`js-study/fixture_sweep.cjs`)
+
+Question: the fixtures of Methods S1 place one to four weak vertices at random. How does endpoint
+attribution behave as the length and position of the weak run change?
+
+Fixtures: the base line of S1 (64 vertices over 10 units, measured support 0.78-0.98 at every
+vertex), generated as in S1 from seed 0xC0FFEE + s without the random weak vertices, s = 1..500.
+One weak run is then written: r consecutive vertices, r in {1, 2, 4, 8, 16, 32}, centred at
+fraction p in {0.1, 0.3, 0.5, 0.7, 0.9} of the vertex range and shifted where needed to stay
+strictly between the two ends; weak support uniform in 0.08-0.50 from a second mulberry32
+generator (seed 0xFEED00 + 1000 * cell + s, cells numbered in the order r, p). Tolerances 0.02,
+0.05, 0.10, 0.20 and 0.40, as S1. Ordinary DP and the reference EC-DP run on every line.
+
+Reported per (r, p, tolerance): output segments; segments with support promotion under endpoint
+attribution; weak vertices hidden (lying strictly inside a segment whose endpoint minimum exceeds
+that vertex's support) as a share of weak vertices; lines in which every weak vertex is hidden; the
+largest promotion; EC-DP promotions and EC-DP geometry differences from DP.
+
+Gap sweep: the 48-vertex lines of the gap test of S1 (seed 0xBAD5EED + s, s = 1..500) with g
+consecutive unsupported vertices, g in {1, 2, 4, 8}, centred at the same five positions;
+tolerances 0.05, 0.10 and 0.25. Reported per (g, p, tolerance): lines in which a DP segment has an
+unsupported vertex strictly inside it; the same for EC-DP.
+
+Checks: EC-DP promotions, EC-DP geometry differences and EC-DP segments over an unsupported vertex
+must all be zero; the run fails otherwise. As a check of the generator, the S1 fixtures with their
+random weak vertices are regenerated and must give the published counts at tolerance 0.10 (7,678
+promoted of 9,469 segments).
+
+## D20. Agreement of EC-DP and EC-wrap on identical geometry (`ablation/ecdp_ecwrap_agreement.py`)
+
+Question: EC-DP (JavaScript, source intervals known) and EC-wrap (Python, intervals recovered from
+coordinates) should write the same record for the same simplified line. Do they?
+
+Input: the four crops and the sample, as recorded and again with missing values injected as in D16
+(probability 0.05, seed 20261221). JavaScript side (`ablation/export_ecdp_records.cjs`): DP; for
+each output segment the source interval, the provenance union, and per channel its state (value,
+unavailable or not applicable), its minimum from the reference `typedMeet`, the shares of the
+applicable length at or above 66 and 33, and the share of the segment's length to which the channel
+applies. Python side: `ecwrap.wrap` receives the source vertices, the source edge records and the
+simplified coordinates only, recovers the intervals by matching and computes the same fields.
+
+Reported: lines; lines EC-wrap declines (ambiguous match or not a vertex subsequence), which are
+listed and not compared; output segments compared; differences per field. Minima and intervals
+must be identical and shares must agree within 1e-12. The run fails on any difference.
+
+## D21. A real smoothing and simplification chain (`ablation/chain_real.cjs`)
+
+Question: Theorem 1 was checked on random records. Does it hold on field lines through two real
+operators, and does a shortcut at either step show at the end?
+
+Input: the four crops and the sample.
+Step 1, smoothing: one pass of Chaikin corner cutting (ratio 1/4), end vertices kept. A new edge
+that lies on one source edge has that edge as its source; a new edge that cuts a corner has the two
+source edges meeting there.
+Step 2, simplification: DP on the smoothed line.
+Record rules, in all four combinations: smoothing takes the meet of its sources (conforming) or the
+record of its first source only (shortcut); simplification takes the meet of every smoothed edge
+it replaces (conforming) or of the first and last only (shortcut).
+Truth for an output segment: the reference meet of every original edge among the sources of the
+smoothed edges it replaces.
+
+Reported per combination: vertices of the source, smoothed and simplified lines; the largest
+distance from a source vertex to the output line, in cells; output segments; support promotion,
+provenance loss and incomplete lineage against the truth; the query at 66 and 33 (false acceptance
+per kilometre and retention, lengths taken on the smoothed edges, each judged by the meet of its
+own sources).
+
+Composition check: with both steps conforming, every output record must equal the truth in each
+channel (value or unavailable), in provenance and in lineage; the run fails on any difference and
+reports the number of records compared. The conforming chain is run again with missing values
+injected as in D16 (seed 20261221) so that the unavailable state passes through both steps; the
+same equality is required.
+
+Per-step audit: each step's output records are compared with the meet of the records that step
+received. A record with more support in a channel, a missing provenance type or a missing lineage
+entry fails. Reported per combination: records failing at step 1 and at step 2.
+
+## D22. Footprint of a simplified segment (`ablation/footprint.cjs`)
+
+Question: the source set of an output segment is the set of edges it replaces. The chord can
+cross ground those edges went around. How often, and with what effect on the record?
+
+Definitions. A block is the square between four neighbouring cell centres, the unit within which
+the extractor draws a segment; its record is the meet of its four cells, and it is unsupported
+when any of them has no supported elevation. The source blocks of an output segment are the blocks
+of the edges it replaces. Its footprint is the set of blocks whose interior the chord crosses
+(exact segment-rectangle clipping; touching an edge or corner does not count). The footprint
+condition holds when the footprint lies within the source blocks. The footprint-closed record is
+the meet of the complete-source record and the records of the supported blocks in the footprint
+that are not source blocks.
+
+Input: the four crops, the sample, and the conforming output of D21 (source blocks: those of the
+original edges behind each segment).
+
+Reported per site and pooled over the sample: output segments; segments replacing more than one
+edge; segments that break the footprint condition; of these, segments crossing an unsupported
+block, and segments whose footprint-closed record differs from the complete-source record (lower
+support in a channel, an added provenance type or an added channel), with the median drop in
+measured support; the query at 66 and 33 under complete-source and under footprint-closed records
+(length accepted under the first and rejected under the second, per kilometre; retention under
+each). The published cell-based count of Methods S11 (chords through a cell with no supported
+elevation) is recomputed alongside.
+
+Operators. Detection is the footprint test. Two variants of DP add a second split test: a chord is
+kept only when it is within tolerance and (U) crosses no unsupported block, or (S) crosses no
+block outside its source blocks; otherwise it is split at its farthest vertex. Reported: retained
+vertices for DP, U and S; segments that still break the variant's own condition, which must be
+zero for the run to pass; retention at 66 and 33 with complete-source records on each geometry.
+
+## D23. A conforming rule for raster resampling (`ablation/resample_conforming.py`)
+
+Question: in D3 every resampling rule, the minimum included, wrote values over blocks that contain
+an unsupported cell. What does a rule that keeps all the rules of the contract give, and at what
+cost?
+
+Rule: a coarse cell has no value in any band when its block contains an unsupported cell;
+otherwise measured support is the minimum over the block's measured cells, interpolation support
+the minimum over its interpolated cells, and provenance is measured, interpolated or both.
+Implemented with gdalwarp only: `min` on the two support bands, `min` on a 0/1 raster of supported
+cells, `max` on 0/1 rasters of measured and of interpolated cells, then the mask.
+
+Input, factors, alignment and scoring as D3 (four crops, factors 2 and 4). Reported per site and
+factor: coarse cells scored; support promotion, provenance loss and values over unsupported cells
+(all three must be zero for the run to pass); coarse cells with a value under this rule and under
+the `min` rule of D3; coarse cells left empty although their block holds a supported cell.
+
+## D24. Screening under other aggregation rules, with a cost model (`prevalence/screening_rules.cjs`)
+
+Question: how does the complete-source minimum compare with other ways of summarising the
+replaced edges when the record is used to screen lines, and at what relative cost of the two
+errors is each preferable?
+
+Input: the sample, DP geometry. Record rules: ENDPOINT (first and last replaced edge); MIN
+(complete-source minimum and provenance union; EC-DP); MEAN (length-weighted mean per channel over
+the replaced edges that carry it, provenance union); SHARE-90 (a segment is accepted when at least
+90 % of its replaced length qualifies edge by edge, read from the sources through lineage); and
+SPLIT-T with complete-source records (D7; its own geometry). Query at t = 66, 33 and 50. The
+comparison is run under the reference support functions and under the three alternative support
+profiles of the support-profile sensitivity (exponential, kriging variance, survey standard
+error).
+
+Reported per rule, threshold and profile, pooled from summed lengths with bootstrap intervals:
+accepted length; precision (correctly accepted over accepted); recall (correctly accepted over
+qualifying); false acceptance and wrong rejection per kilometre; loss per kilometre
+L(c) = c * false acceptance + wrong rejection for c = 1, 2, 5, 10 and 20, c being the cost of
+accepting a metre of failing line relative to rejecting a metre of qualifying line; and, for each
+rule R other than MIN, the break-even ratio c* = (WR_MIN - WR_R) / (FA_R - FA_MIN) above which MIN
+has the lower loss, undefined when the two false acceptances are equal.
+
+Checks: under the reference functions the ENDPOINT and MIN rows at 66 and 33 must reproduce D5 and
+the SPLIT-T row must reproduce D7; MIN must show no false acceptance at any threshold or profile.
+The run fails otherwise.
+
+## D25. Simplifiers on identical input (`ablation/simplifier_table.py`)
+
+Question: on the same lines, at one tolerance and at one vertex budget, what do the available
+simplifiers give in geometry and in evidence?
+
+Input: the four crops. Simplifiers: production DP; Douglas-Peucker and Visvalingam-Whyatt of the
+`simplification` package (Rust); GEOS Douglas-Peucker and GEOS topology-preserving simplification
+through Shapely; and, where installed, QGIS (Douglas-Peucker, Visvalingam) and mapshaper
+(Douglas-Peucker, Visvalingam). A tool that is absent is named in the output.
+Setting T, one tolerance: one cell (for Visvalingam-Whyatt an area of one cell squared, as in
+earlier tests). Setting B, one vertex budget: the in-process simplifiers have their parameter set
+by bisection (60 steps) so that the vertices they retain over a site come as close as possible to
+those production DP retains at one cell; the count reached is reported. QGIS and mapshaper are run
+under T only.
+
+Reported per simplifier, setting and site, and pooled: lines; retained vertices and reduction; the
+largest and the mean distance from source vertices to the output line, in cells; with endpoint
+records, support promotion and provenance loss as shares of output segments; with EC-wrap records,
+the same two counts, which must be zero for the run to pass; lines EC-wrap cannot attribute (not a
+vertex subsequence, ambiguous, or removed by the tool). Times of the simplifier and of EC-wrap are
+measured on request (`--timing`), depend on the machine, and are not part of the checked results.
+
+## D26. From the whole-line audit to the alternative-method comparison (`ablation/audit_to_comparison.cjs`)
+
+Question: the whole-line audit of the four crops and the DP row of the alternative-method
+comparison give different promotion rates for the same crop (White Sands 13.2 % and 24.4 %). The
+two runs differ in four settings. What does each contribute?
+
+Settings: scoring (support at vertices pooled over channels, as the audit; or per edge and per
+channel); DP distance (to the segment; or to the unbounded line); contour interval (0.5 m; or one
+cell); line unit (whole joined lines with closed rings opened at their smallest vertex and
+two-vertex lines left out; or lines split at display-grade changes, every run kept).
+
+Reported per crop for all sixteen combinations: lines, output segments, promoted segments, rate and
+vertex reduction; and the path that changes one setting at a time in the order above.
+
+Checks, in the order White Sands, Estonia Tava, StREAM, Marsh Island: the first combination must
+reproduce the audit (20 of 152, 7 of 344, 6 of 152 and 9 of 175 promoted) and the last the DP row
+of the comparison (20 of 82, 11 of 172, 12 of 54 and 8 of 186). The run fails otherwise.
+
+## D27. Intervals for the method comparison and the toolchain audit (`ablation/comparison_intervals.cjs`)
+
+Question: the rates of the alternative-method comparison and of the toolchain audit rest on 29 to
+537 segments per site. Which differences between methods exceed resampling variability?
+
+Method comparison (four crops): for each method, the pooled promotion and provenance-loss rates
+with intervals from 2,000 bootstrap replicates that resample whole lines within each site
+(xorshift32 seed 20261220); and, for each method against DP on the same resampled lines, the
+difference in each rate with its interval. Toolchain audit: a Wilson 95 % interval for each
+reported rate from its counts. Reported: every rate, interval and difference. A difference is
+described as distinguishable only when its interval excludes zero or it holds by rule.
