@@ -579,7 +579,7 @@ else
   echo "  toolchain audit: skipped (needs the gdal CLI >= 3.11; other chains optional); core checks are independent of it"
 fi
 
-echo "== 22/23 second set of additional tests (rules D16-D28; ~6 min) =="
+echo "== 22/23 second set of additional tests (rules D16-D29; ~7 min) =="
 node ablation/rule_ablation.cjs >/dev/null || fail "rule ablation (D16: the full contract must show no violation)"
 node js-study/fixture_sweep.cjs >/dev/null || fail "fixture sweep (D19)"
 python3 ablation/ecdp_ecwrap_agreement.py >/dev/null || fail "EC-DP / EC-wrap agreement (D20)"
@@ -588,7 +588,8 @@ node ablation/footprint.cjs >/dev/null || fail "footprint (D22)"
 node ablation/audit_to_comparison.cjs >/dev/null || fail "audit to comparison (D26)"
 node ablation/comparison_intervals.cjs >/dev/null || fail "comparison intervals (D27)"
 python3 ablation/learned_selector.py >/dev/null || fail "learned vertex selector (D28)"
-python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D28 values)"
+node ablation/footprint_only.cjs >/dev/null || fail "record from the cells under the line (D29)"
+python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D29 values)"
 import json,sys
 L=lambda n: json.load(open("results/%s_r1.json"%n)); bad=[]
 def want(name,got,exp):
@@ -627,6 +628,14 @@ d=L("learned_selector"); P=d["rows"][-1]
 want("D28 checks",all(d["checks"].values()),True)
 want("D28 pooled",(P["retainedVertices"],P["segments"],P["endpointPromotion"],P["endpointProvenanceLoss"],P["ecwrapPromotion"],P["ecwrapProvenanceLoss"],P["largestDistanceCells"],P["sameDecisionAsDp"],P["interiorVertices"]),(731,494,51,13,0,0,11.9,2774,2978))
 want("D28 sites",[r["endpointPromotionPct"] for r in d["rows"][:-1]],[19.5,7.0,24.1,5.4])
+d=L("footprint_only"); K=("segments","segmentsCompared","crossingNoBlockInterior","crossingUnsupportedBlock","footprintLacksSourceBlock","identical","supportPromotion","provenanceLoss","lowerSupport","addedTypeOrChannel","meetWithCompleteSourceDiffers")
+want("D29 checks",all(d["checks"].values()),True)
+want("D29 four crops",tuple(d["sets"]["fourCrops"]["pooled"][k] for k in K),(494,368,126,0,190,336,19,6,4,4,8))
+want("D29 four crops, chain",tuple(d["sets"]["fourCropsChain"]["pooled"][k] for k in K),(484,411,73,0,222,378,20,4,5,5,10))
+if "sample" in d["sets"]:
+    P=d["sets"]["sample"]["pooled"]; C=d["sets"]["sampleChain"]["pooled"]
+    want("D29 sample",tuple(P[k] for k in K)+(P["query"]["66"]["falseAcceptPerKm"],P["query"]["66"]["retentionPct"],P["query"]["33"]["falseAcceptPerKm"],P["query"]["33"]["retentionPct"],d["sets"]["sample"]["cropsWithPromotion"]),(14058,12173,1885,0,6012,10987,696,160,279,81,359,0.42,43.56,1.8,59.77,55))
+    want("D29 sample, chain",tuple(C[k] for k in K)+(C["query"]["66"]["falseAcceptPerKm"],C["query"]["33"]["falseAcceptPerKm"]),(13572,12342,1230,0,6319,11178,678,142,290,77,366,0.47,2.44))
 for b in bad: print("  SECOND SET MISMATCH:",b,file=sys.stderr)
 sys.exit(1 if bad else 0)
 PYCHK
@@ -635,6 +644,7 @@ echo "  fixtures: EC-DP zero in 150 weak-run and 60 gap settings; EC-DP and EC-w
 echo "  real chain: conforming smoothing + simplification equals the direct meet on every record; a shortcut at either step is located by the per-step audit"
 echo "  footprint: no chord crosses an unsupported block; the footprint-closed record differs on 8 of 494 and 359 of 14,058 segments"
 echo "  learned selector: at Douglas-Peucker's vertex count endpoint records promote support on 10.3 % of segments, EC-wrap records on none"
+echo "  cells under the line: a record built without the source map promotes support against the sources on 19 of 368 and 696 of 12,173 segments compared"
 SECOND_SAMPLE_STATUS="NOT RUN (prevalence/crops absent)"
 if [ -f prevalence/crops/index.json ]; then
   node prevalence/parameter_sensitivity.cjs >/dev/null 2>&1 || fail "parameter sensitivity (D17, D18)"
@@ -730,7 +740,7 @@ SYNTHETIC BENCHMARK: PASS
 REAL-CONTOUR BENCHMARK: PASS
 FIGURES: PASS
 SHA256: PASS
-RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR (D16, D19-D22, D26-D28): PASS
+RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR, CELLS UNDER THE LINE (D16, D19-D22, D26-D29): PASS
 PARAMETER SENSITIVITY AND SCREENING RULES (D17, D18, D24): ${SECOND_SAMPLE_STATUS}
 CONFORMING RASTER RULE AND SIMPLIFIER TABLE (D23, D25): ${SECOND_TOOLS_STATUS}
 GDAL THIRD-PARTY AUDIT: ${GDAL_STATUS}

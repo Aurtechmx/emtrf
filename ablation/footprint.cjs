@@ -134,22 +134,26 @@ function fixture(){
   return {sourceEdgesOverUnsupportedBlock:[0,1].filter(k=>[...blocks[k]].some(b=>S.blockRecord(dtm,grid,b)==null)).length,
     dpSegments:dp.length-1,dpSegmentsOverUnsupportedBlock:count(dp,f=>f.unsupported),uSegments:u.length-1,uSegmentsOverUnsupportedBlock:count(u,f=>f.unsupported),sSegments:s.length-1,sSegmentsBreaking:count(s,f=>f.breaks)};
 }
-const out={driver:'footprint of a simplified segment',rules:'docs/RULES_ADDITIONAL_TESTS.md, D22',sets:{}};
-out.sets.fourCrops=runSites(A.DATASETS,linesOf,true);
-out.sets.fourCropsChain=runSites(A.DATASETS,chainLinesOf,false);
-const specs=S.sampleSpecs();
-if(specs){const a=runSites(specs,linesOf,true),b=runSites(specs,chainLinesOf,false);out.sets.sample={crops:a.perSite.length,pooled:a.pooled,cropsBreaking:a.perSite.filter(s=>s.breakingFootprintCondition>0).length,
-  cropsWhereRecordDiffers:a.perSite.filter(s=>s.footprintClosedRecordDiffers>0).length};out.sets.sampleChain={crops:b.perSite.length,pooled:b.pooled};}
-const ops=Object.values(out.sets).filter(s=>s.pooled.operators).map(s=>s.pooled.operators);
-out.fixture=fixture();
-out.checks={operatorsMeetTheirOwnCondition:ops.every(o=>o.U.multiEdgeSegmentsStillBreakingOwnCondition===0&&o.S.multiEdgeSegmentsStillBreakingOwnCondition===0),
-  fixtureDetectedAndSplit:out.fixture.dpSegmentsOverUnsupportedBlock===1&&out.fixture.uSegmentsOverUnsupportedBlock===0&&out.fixture.uSegments===2&&out.fixture.sSegmentsBreaking===0,
-  publishedCellBasedCountReproduced:out.sets.fourCrops.pooled.cellBasedChordsOverUnsupportedCell===0};
-fs.writeFileSync(path.join(S.ROOT,'results','footprint_r1.json'),JSON.stringify(out,null,1)+'\n');
-const show=(n,p)=>{console.log(`${n}: segments ${p.segments} (multi-edge ${p.segmentsReplacingMoreThanOneEdge}); break footprint ${p.breakingFootprintCondition} (${p.breakingPctOfSegments}% of segments, ${p.breakingPctOfMultiEdge}% of multi-edge); cross unsupported block ${p.crossingUnsupportedBlock}; record differs ${p.footprintClosedRecordDiffers} (lower ${p.lowerSupport}, +prov ${p.addedProvenanceType}, +channel ${p.addedChannel}; median M drop ${p.medianDropInMeasuredSupport}); cell-based ${p.cellBasedChordsOverUnsupportedCell}`);
-  for(const t of THR){const q=p.query[t];console.log(`   t=${t}: accepted then rejected ${q.acceptedThenRejectedM} m (${q.acceptedThenRejectedPerKm} m/km); retention ${q.retentionCompleteSourcePct} -> ${q.retentionFootprintClosedPct}`);}
-  if(p.operators)console.log('   operators',JSON.stringify(p.operators));};
-for(const [n,s] of Object.entries(out.sets)){if(s.perSite&&n==='fourCrops')for(const x of s.perSite)show('  '+x.site,x);show(n,s.pooled);}
-console.log(JSON.stringify(out.checks),out.sets.sample?`sample crops breaking ${out.sets.sample.cropsBreaking}, record differs in ${out.sets.sample.cropsWhereRecordDiffers}`:'');
-console.log('fixture',JSON.stringify(out.fixture));
-if(!out.checks.operatorsMeetTheirOwnCondition||!out.checks.fixtureDetectedAndSplit)process.exitCode=1;
+function main(){
+  const out={driver:'footprint of a simplified segment',rules:'docs/RULES_ADDITIONAL_TESTS.md, D22',sets:{}};
+  out.sets.fourCrops=runSites(A.DATASETS,linesOf,true);
+  out.sets.fourCropsChain=runSites(A.DATASETS,chainLinesOf,false);
+  const specs=S.sampleSpecs();
+  if(specs){const a=runSites(specs,linesOf,true),b=runSites(specs,chainLinesOf,false);out.sets.sample={crops:a.perSite.length,pooled:a.pooled,cropsBreaking:a.perSite.filter(s=>s.breakingFootprintCondition>0).length,
+    cropsWhereRecordDiffers:a.perSite.filter(s=>s.footprintClosedRecordDiffers>0).length};out.sets.sampleChain={crops:b.perSite.length,pooled:b.pooled};}
+  const ops=Object.values(out.sets).filter(s=>s.pooled.operators).map(s=>s.pooled.operators);
+  out.fixture=fixture();
+  out.checks={operatorsMeetTheirOwnCondition:ops.every(o=>o.U.multiEdgeSegmentsStillBreakingOwnCondition===0&&o.S.multiEdgeSegmentsStillBreakingOwnCondition===0),
+    fixtureDetectedAndSplit:out.fixture.dpSegmentsOverUnsupportedBlock===1&&out.fixture.uSegmentsOverUnsupportedBlock===0&&out.fixture.uSegments===2&&out.fixture.sSegmentsBreaking===0,
+    publishedCellBasedCountReproduced:out.sets.fourCrops.pooled.cellBasedChordsOverUnsupportedCell===0};
+  fs.writeFileSync(path.join(S.ROOT,'results','footprint_r1.json'),JSON.stringify(out,null,1)+'\n');
+  const show=(n,p)=>{console.log(`${n}: segments ${p.segments} (multi-edge ${p.segmentsReplacingMoreThanOneEdge}); break footprint ${p.breakingFootprintCondition} (${p.breakingPctOfSegments}% of segments, ${p.breakingPctOfMultiEdge}% of multi-edge); cross unsupported block ${p.crossingUnsupportedBlock}; record differs ${p.footprintClosedRecordDiffers} (lower ${p.lowerSupport}, +prov ${p.addedProvenanceType}, +channel ${p.addedChannel}; median M drop ${p.medianDropInMeasuredSupport}); cell-based ${p.cellBasedChordsOverUnsupportedCell}`);
+    for(const t of THR){const q=p.query[t];console.log(`   t=${t}: accepted then rejected ${q.acceptedThenRejectedM} m (${q.acceptedThenRejectedPerKm} m/km); retention ${q.retentionCompleteSourcePct} -> ${q.retentionFootprintClosedPct}`);}
+    if(p.operators)console.log('   operators',JSON.stringify(p.operators));};
+  for(const [n,s] of Object.entries(out.sets)){if(s.perSite&&n==='fourCrops')for(const x of s.perSite)show('  '+x.site,x);show(n,s.pooled);}
+  console.log(JSON.stringify(out.checks),out.sets.sample?`sample crops breaking ${out.sets.sample.cropsBreaking}, record differs in ${out.sets.sample.cropsWhereRecordDiffers}`:'');
+  console.log('fixture',JSON.stringify(out.fixture));
+  if(!out.checks.operatorsMeetTheirOwnCondition||!out.checks.fixtureDetectedAndSplit)process.exitCode=1;
+}
+module.exports={meet2,differs,linesOf,chainLinesOf};
+if(require.main===module)main();

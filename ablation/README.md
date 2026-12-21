@@ -109,6 +109,11 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   reimplements no published network. Standard library only. `--timing` also writes
   `results/learned_selector_timing_r1.json` (machine-dependent, not a checked result). Output:
   `results/learned_selector_r1.json`.
+- `footprint_only.cjs` - the record a line gets from the cells it crosses when no source map is at hand
+  (D29): the meet of the blocks under each output segment, compared with the complete-source record on
+  the Douglas-Peucker output and on the smoothed and simplified output of `chain_real.cjs`. It reuses the
+  footprint test of `footprint.cjs` and must reproduce that test's counts. Output:
+  `results/footprint_only_r1.json`.
 - `audit_to_comparison.cjs` - the four settings in which the whole-line audit (Table 2) and the DP row of the
   method comparison (Table 3) differ, in all sixteen combinations and along the path that changes one at a time
   (D26). Output: `results/audit_to_comparison_r1.json`.

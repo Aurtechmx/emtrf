@@ -1,0 +1,515 @@
+{
+ "driver": "a record taken from the cells under the output line",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D29",
+ "sets": {
+  "fourCrops": {
+   "perSite": [
+    {
+     "site": "White Sands",
+     "lines": 43,
+     "segments": 82,
+     "segmentsCompared": 69,
+     "crossingNoBlockInterior": 13,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 36,
+     "footprintLacksSourceBlockPct": 52.17,
+     "identical": 63,
+     "identicalPct": 91.3,
+     "supportPromotion": 4,
+     "supportPromotionPct": 5.8,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "channelMissing": 0,
+     "channelMissingPct": 0,
+     "lowerSupport": 2,
+     "lowerSupportPct": 2.9,
+     "addedTypeOrChannel": 0,
+     "addedTypeOrChannelPct": 0,
+     "meetWithCompleteSourceDiffers": 2,
+     "query": {
+      "33": {
+       "scoredKm": 0.289,
+       "qualifyingKm": 0.237,
+       "acceptedKm": 0.192,
+       "falseAcceptM": 1.14,
+       "falseAcceptPerKm": 3.94,
+       "retentionPct": 80.42
+      },
+      "66": {
+       "scoredKm": 0.289,
+       "qualifyingKm": 0.052,
+       "acceptedKm": 0.008,
+       "falseAcceptM": 1.38,
+       "falseAcceptPerKm": 4.77,
+       "retentionPct": 13.35
+      }
+     }
+    },
+    {
+     "site": "Estonia Tava",
+     "lines": 89,
+     "segments": 172,
+     "segmentsCompared": 96,
+     "crossingNoBlockInterior": 76,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 41,
+     "footprintLacksSourceBlockPct": 42.71,
+     "identical": 82,
+     "identicalPct": 85.42,
+     "supportPromotion": 5,
+     "supportPromotionPct": 5.21,
+     "provenanceLoss": 6,
+     "provenanceLossPct": 6.25,
+     "channelMissing": 6,
+     "channelMissingPct": 6.25,
+     "lowerSupport": 1,
+     "lowerSupportPct": 1.04,
+     "addedTypeOrChannel": 3,
+     "addedTypeOrChannelPct": 3.13,
+     "meetWithCompleteSourceDiffers": 4,
+     "query": {
+      "33": {
+       "scoredKm": 0.445,
+       "qualifyingKm": 0.048,
+       "acceptedKm": 0.023,
+       "falseAcceptM": 0.73,
+       "falseAcceptPerKm": 1.64,
+       "retentionPct": 46.44
+      },
+      "66": {
+       "scoredKm": 0.445,
+       "qualifyingKm": 0,
+       "acceptedKm": 0,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": null
+      }
+     }
+    },
+    {
+     "site": "StREAM",
+     "lines": 33,
+     "segments": 54,
+     "segmentsCompared": 47,
+     "crossingNoBlockInterior": 7,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 25,
+     "footprintLacksSourceBlockPct": 53.19,
+     "identical": 38,
+     "identicalPct": 80.85,
+     "supportPromotion": 8,
+     "supportPromotionPct": 17.02,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "channelMissing": 0,
+     "channelMissingPct": 0,
+     "lowerSupport": 1,
+     "lowerSupportPct": 2.13,
+     "addedTypeOrChannel": 0,
+     "addedTypeOrChannelPct": 0,
+     "meetWithCompleteSourceDiffers": 1,
+     "query": {
+      "33": {
+       "scoredKm": 0.161,
+       "qualifyingKm": 0.015,
+       "acceptedKm": 0.004,
+       "falseAcceptM": 0.58,
+       "falseAcceptPerKm": 3.61,
+       "retentionPct": 23.63
+      },
+      "66": {
+       "scoredKm": 0.161,
+       "qualifyingKm": 0,
+       "acceptedKm": 0,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": null
+      }
+     }
+    },
+    {
+     "site": "Marsh Island",
+     "lines": 72,
+     "segments": 186,
+     "segmentsCompared": 156,
+     "crossingNoBlockInterior": 30,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 88,
+     "footprintLacksSourceBlockPct": 56.41,
+     "identical": 153,
+     "identicalPct": 98.08,
+     "supportPromotion": 2,
+     "supportPromotionPct": 1.28,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "channelMissing": 0,
+     "channelMissingPct": 0,
+     "lowerSupport": 0,
+     "lowerSupportPct": 0,
+     "addedTypeOrChannel": 1,
+     "addedTypeOrChannelPct": 0.64,
+     "meetWithCompleteSourceDiffers": 1,
+     "query": {
+      "33": {
+       "scoredKm": 0.738,
+       "qualifyingKm": 0.011,
+       "acceptedKm": 0.002,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 16.47
+      },
+      "66": {
+       "scoredKm": 0.738,
+       "qualifyingKm": 0.007,
+       "acceptedKm": 0.001,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 16.63
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "lines": 237,
+    "segments": 494,
+    "segmentsCompared": 368,
+    "crossingNoBlockInterior": 126,
+    "crossingUnsupportedBlock": 0,
+    "footprintLacksSourceBlock": 190,
+    "footprintLacksSourceBlockPct": 51.63,
+    "identical": 336,
+    "identicalPct": 91.3,
+    "supportPromotion": 19,
+    "supportPromotionPct": 5.16,
+    "provenanceLoss": 6,
+    "provenanceLossPct": 1.63,
+    "channelMissing": 6,
+    "channelMissingPct": 1.63,
+    "lowerSupport": 4,
+    "lowerSupportPct": 1.09,
+    "addedTypeOrChannel": 4,
+    "addedTypeOrChannelPct": 1.09,
+    "meetWithCompleteSourceDiffers": 8,
+    "query": {
+     "33": {
+      "scoredKm": 1.634,
+      "qualifyingKm": 0.311,
+      "acceptedKm": 0.221,
+      "falseAcceptM": 2.45,
+      "falseAcceptPerKm": 1.5,
+      "retentionPct": 70.26
+     },
+     "66": {
+      "scoredKm": 1.634,
+      "qualifyingKm": 0.06,
+      "acceptedKm": 0.01,
+      "falseAcceptM": 1.38,
+      "falseAcceptPerKm": 0.85,
+      "retentionPct": 13.76
+     }
+    }
+   }
+  },
+  "fourCropsChain": {
+   "perSite": [
+    {
+     "site": "White Sands",
+     "lines": 43,
+     "segments": 79,
+     "segmentsCompared": 72,
+     "crossingNoBlockInterior": 7,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 40,
+     "footprintLacksSourceBlockPct": 55.56,
+     "identical": 66,
+     "identicalPct": 91.67,
+     "supportPromotion": 5,
+     "supportPromotionPct": 6.94,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "channelMissing": 0,
+     "channelMissingPct": 0,
+     "lowerSupport": 1,
+     "lowerSupportPct": 1.39,
+     "addedTypeOrChannel": 0,
+     "addedTypeOrChannelPct": 0,
+     "meetWithCompleteSourceDiffers": 1,
+     "query": {
+      "33": {
+       "scoredKm": 0.283,
+       "qualifyingKm": 0.228,
+       "acceptedKm": 0.197,
+       "falseAcceptM": 1.27,
+       "falseAcceptPerKm": 4.5,
+       "retentionPct": 85.93
+      },
+      "66": {
+       "scoredKm": 0.283,
+       "qualifyingKm": 0.036,
+       "acceptedKm": 0.005,
+       "falseAcceptM": 0.02,
+       "falseAcceptPerKm": 0.09,
+       "retentionPct": 13.98
+      }
+     }
+    },
+    {
+     "site": "Estonia Tava",
+     "lines": 89,
+     "segments": 170,
+     "segmentsCompared": 135,
+     "crossingNoBlockInterior": 35,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 64,
+     "footprintLacksSourceBlockPct": 47.41,
+     "identical": 119,
+     "identicalPct": 88.15,
+     "supportPromotion": 7,
+     "supportPromotionPct": 5.19,
+     "provenanceLoss": 4,
+     "provenanceLossPct": 2.96,
+     "channelMissing": 4,
+     "channelMissingPct": 2.96,
+     "lowerSupport": 2,
+     "lowerSupportPct": 1.48,
+     "addedTypeOrChannel": 4,
+     "addedTypeOrChannelPct": 2.96,
+     "meetWithCompleteSourceDiffers": 6,
+     "query": {
+      "33": {
+       "scoredKm": 0.418,
+       "qualifyingKm": 0.038,
+       "acceptedKm": 0.019,
+       "falseAcceptM": 0.62,
+       "falseAcceptPerKm": 1.48,
+       "retentionPct": 48.95
+      },
+      "66": {
+       "scoredKm": 0.418,
+       "qualifyingKm": 0,
+       "acceptedKm": 0,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": null
+      }
+     }
+    },
+    {
+     "site": "StREAM",
+     "lines": 33,
+     "segments": 54,
+     "segmentsCompared": 49,
+     "crossingNoBlockInterior": 5,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 28,
+     "footprintLacksSourceBlockPct": 57.14,
+     "identical": 42,
+     "identicalPct": 85.71,
+     "supportPromotion": 5,
+     "supportPromotionPct": 10.2,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "channelMissing": 0,
+     "channelMissingPct": 0,
+     "lowerSupport": 2,
+     "lowerSupportPct": 4.08,
+     "addedTypeOrChannel": 0,
+     "addedTypeOrChannelPct": 0,
+     "meetWithCompleteSourceDiffers": 2,
+     "query": {
+      "33": {
+       "scoredKm": 0.156,
+       "qualifyingKm": 0.011,
+       "acceptedKm": 0.004,
+       "falseAcceptM": 1.01,
+       "falseAcceptPerKm": 6.45,
+       "retentionPct": 27.61
+      },
+      "66": {
+       "scoredKm": 0.156,
+       "qualifyingKm": 0,
+       "acceptedKm": 0,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": null
+      }
+     }
+    },
+    {
+     "site": "Marsh Island",
+     "lines": 72,
+     "segments": 181,
+     "segmentsCompared": 155,
+     "crossingNoBlockInterior": 26,
+     "crossingUnsupportedBlock": 0,
+     "footprintLacksSourceBlock": 90,
+     "footprintLacksSourceBlockPct": 58.06,
+     "identical": 151,
+     "identicalPct": 97.42,
+     "supportPromotion": 3,
+     "supportPromotionPct": 1.94,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "channelMissing": 0,
+     "channelMissingPct": 0,
+     "lowerSupport": 0,
+     "lowerSupportPct": 0,
+     "addedTypeOrChannel": 1,
+     "addedTypeOrChannelPct": 0.65,
+     "meetWithCompleteSourceDiffers": 1,
+     "query": {
+      "33": {
+       "scoredKm": 0.733,
+       "qualifyingKm": 0.008,
+       "acceptedKm": 0.002,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 20.4
+      },
+      "66": {
+       "scoredKm": 0.733,
+       "qualifyingKm": 0.006,
+       "acceptedKm": 0.001,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 21.58
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "lines": 237,
+    "segments": 484,
+    "segmentsCompared": 411,
+    "crossingNoBlockInterior": 73,
+    "crossingUnsupportedBlock": 0,
+    "footprintLacksSourceBlock": 222,
+    "footprintLacksSourceBlockPct": 54.01,
+    "identical": 378,
+    "identicalPct": 91.97,
+    "supportPromotion": 20,
+    "supportPromotionPct": 4.87,
+    "provenanceLoss": 4,
+    "provenanceLossPct": 0.97,
+    "channelMissing": 4,
+    "channelMissingPct": 0.97,
+    "lowerSupport": 5,
+    "lowerSupportPct": 1.22,
+    "addedTypeOrChannel": 5,
+    "addedTypeOrChannelPct": 1.22,
+    "meetWithCompleteSourceDiffers": 10,
+    "query": {
+     "33": {
+      "scoredKm": 1.59,
+      "qualifyingKm": 0.286,
+      "acceptedKm": 0.222,
+      "falseAcceptM": 2.9,
+      "falseAcceptPerKm": 1.82,
+      "retentionPct": 76.8
+     },
+     "66": {
+      "scoredKm": 1.59,
+      "qualifyingKm": 0.042,
+      "acceptedKm": 0.006,
+      "falseAcceptM": 0.02,
+      "falseAcceptPerKm": 0.02,
+      "retentionPct": 15.02
+     }
+    }
+   }
+  },
+  "sample": {
+   "crops": 60,
+   "pooled": {
+    "lines": 8573,
+    "segments": 14058,
+    "segmentsCompared": 12173,
+    "crossingNoBlockInterior": 1885,
+    "crossingUnsupportedBlock": 0,
+    "footprintLacksSourceBlock": 6012,
+    "footprintLacksSourceBlockPct": 49.39,
+    "identical": 10987,
+    "identicalPct": 90.26,
+    "supportPromotion": 696,
+    "supportPromotionPct": 5.72,
+    "provenanceLoss": 160,
+    "provenanceLossPct": 1.31,
+    "channelMissing": 160,
+    "channelMissingPct": 1.31,
+    "lowerSupport": 279,
+    "lowerSupportPct": 2.29,
+    "addedTypeOrChannel": 81,
+    "addedTypeOrChannelPct": 0.67,
+    "meetWithCompleteSourceDiffers": 359,
+    "query": {
+     "33": {
+      "scoredKm": 68.729,
+      "qualifyingKm": 18.71,
+      "acceptedKm": 11.307,
+      "falseAcceptM": 123.7,
+      "falseAcceptPerKm": 1.8,
+      "retentionPct": 59.77
+     },
+     "66": {
+      "scoredKm": 68.729,
+      "qualifyingKm": 3.934,
+      "acceptedKm": 1.742,
+      "falseAcceptM": 28.69,
+      "falseAcceptPerKm": 0.42,
+      "retentionPct": 43.56
+     }
+    }
+   },
+   "cropsWithPromotion": 55,
+   "cropsWithProvenanceLoss": 39
+  },
+  "sampleChain": {
+   "crops": 60,
+   "pooled": {
+    "lines": 8573,
+    "segments": 13572,
+    "segmentsCompared": 12342,
+    "crossingNoBlockInterior": 1230,
+    "crossingUnsupportedBlock": 0,
+    "footprintLacksSourceBlock": 6319,
+    "footprintLacksSourceBlockPct": 51.2,
+    "identical": 11178,
+    "identicalPct": 90.57,
+    "supportPromotion": 678,
+    "supportPromotionPct": 5.49,
+    "provenanceLoss": 142,
+    "provenanceLossPct": 1.15,
+    "channelMissing": 142,
+    "channelMissingPct": 1.15,
+    "lowerSupport": 290,
+    "lowerSupportPct": 2.35,
+    "addedTypeOrChannel": 77,
+    "addedTypeOrChannelPct": 0.62,
+    "meetWithCompleteSourceDiffers": 366,
+    "query": {
+     "33": {
+      "scoredKm": 67.561,
+      "qualifyingKm": 16.562,
+      "acceptedKm": 11.208,
+      "falseAcceptM": 164.89,
+      "falseAcceptPerKm": 2.44,
+      "retentionPct": 66.68
+     },
+     "66": {
+      "scoredKm": 67.561,
+      "qualifyingKm": 3.285,
+      "acceptedKm": 1.722,
+      "falseAcceptM": 31.88,
+      "falseAcceptPerKm": 0.47,
+      "retentionPct": 51.45
+     }
+    }
+   },
+   "cropsWithPromotion": 56,
+   "cropsWithProvenanceLoss": 33
+  }
+ },
+ "checks": {
+  "reproducesD22": true
+ }
+}
