@@ -785,3 +785,34 @@ request (`--timing`), depends on the machine, and is not a checked result.
 Checks: the retained count equals DP's at every site; every output is a vertex subsequence of its
 source; EC-wrap records show no promotion and no provenance loss. The run fails otherwise. The
 endpoint rates are reported whatever they are, zero included.
+
+## D29. A record taken from the cells under the output line (`ablation/footprint_only.cjs`)
+
+Written on 21 December 2026, after D16-D28 were run and before any code for this test was written
+or run. The results of D21 and D22 were known.
+
+Question: a line whose vertices are generated, or a simplified line whose source is no longer at
+hand, has no source map. The evidence that can still be attached to it is that of the cells it
+crosses. How does that record compare with the complete-source record where the map is known?
+
+Definitions as D22. The footprint-only record of an output segment is the meet of the records of
+the blocks whose interior the segment crosses (exact clipping, as D22). A segment that crosses an
+unsupported block has no record; it is counted and left out of the comparison, as is a segment
+that crosses no block interior.
+
+Input: the four crops and the sample, each in two forms: the DP output (vertices kept from the
+source) and the conforming output of D21 (Chaikin smoothing, then DP; vertices absent from the
+source). In both the source map is known and gives the complete-source record, which is the
+reference.
+
+Reported per set, as counts and shares of output segments compared: segments whose footprint lacks
+a block of the edges they replace; footprint-only record identical to the complete-source record;
+more support in a channel both carry (support promotion against the sources); a provenance type of
+the sources missing (provenance loss); a channel of the sources missing; less support in a channel
+both carry; a provenance type or a channel added; and the query at 66 and 33 with footprint-only
+records, false acceptance per kilometre and retention, lengths and reference as in D22.
+
+Checks: for every segment, the meet of the footprint-only and the complete-source record must
+differ from the complete-source record exactly where the footprint-closed record of D22 does, so
+the four counts of D22 (8, 359, 10 and 366 segments) must be reproduced; the run fails otherwise.
+No direction or size is required of any reported value.
