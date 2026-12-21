@@ -77,7 +77,7 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   slope floor (36 settings). Output: `results/positional_sensitivity_r1.json`.
 - `../scale/` - the same method comparison on 129 crops cut by a fixed rule from 18 public-agency tiles; rules
   in `scale/README.md`. Output: `results/scale_test_r1.json`.
-- `second_set.cjs` - helpers shared by the drivers of rules D16-D27 (`docs/RULES_ADDITIONAL_TESTS.md`): feature runs
+- `second_set.cjs` - helpers shared by the JavaScript drivers of rules D16-D27 (`docs/RULES_ADDITIONAL_TESTS.md`): feature runs
   under any support parameters, contour interval, cut-offs or line unit; the sample crops; record, query and
   footprint functions; the bootstrap.
 - `rule_ablation.cjs` - the six rules switched off one at a time (D16). Each variant replaces one rule by a shortcut
@@ -103,6 +103,12 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   budget (D25): vertices kept, largest and mean distance to the source line, and, through EC-wrap, promotion and
   provenance loss of endpoint records. `--timing` also writes `results/simplifier_timing_r1.json`
   (machine-dependent, not a checked result). Output: `results/simplifier_table_r1.json`.
+- `learned_selector.py` - a small network trained on three sites to reproduce the keep/drop decision of
+  Douglas-Peucker, applied to the fourth site at Douglas-Peucker's vertex count (D28), and scored like the
+  simplifiers of D25. It stands in for learned simplifiers that keep a subset of the input vertices and
+  reimplements no published network. Standard library only. `--timing` also writes
+  `results/learned_selector_timing_r1.json` (machine-dependent, not a checked result). Output:
+  `results/learned_selector_r1.json`.
 - `audit_to_comparison.cjs` - the four settings in which the whole-line audit (Table 2) and the DP row of the
   method comparison (Table 3) differ, in all sixteen combinations and along the path that changes one at a time
   (D26). Output: `results/audit_to_comparison_r1.json`.

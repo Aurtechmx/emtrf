@@ -1,0 +1,39 @@
+{
+ "note": "median of five runs on one machine; depends on the machine and is not a checked result",
+ "machine": "macOS-27.2.1-arm64-arm-64bit",
+ "python": "3.11.15",
+ "rows": [
+  {
+   "simplifier": "learned vertex selector",
+   "site": "White Sands",
+   "sourceVertices": 433,
+   "selectorMs": 3.099,
+   "ecwrapMs": 1.939,
+   "note": "the selector time includes computing Douglas-Peucker for the vertex budget"
+  },
+  {
+   "simplifier": "learned vertex selector",
+   "site": "Estonia Tava",
+   "sourceVertices": 700,
+   "selectorMs": 5.086,
+   "ecwrapMs": 3.318,
+   "note": "the selector time includes computing Douglas-Peucker for the vertex budget"
+  },
+  {
+   "simplifier": "learned vertex selector",
+   "site": "StREAM",
+   "sourceVertices": 267,
+   "selectorMs": 1.859,
+   "ecwrapMs": 1.249,
+   "note": "the selector time includes computing Douglas-Peucker for the vertex budget"
+  },
+  {
+   "simplifier": "learned vertex selector",
+   "site": "Marsh Island",
+   "sourceVertices": 2052,
+   "selectorMs": 15.898,
+   "ecwrapMs": 6.456,
+   "note": "the selector time includes computing Douglas-Peucker for the vertex budget"
+  }
+ ]
+}

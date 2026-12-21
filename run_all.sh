@@ -579,7 +579,7 @@ else
   echo "  toolchain audit: skipped (needs the gdal CLI >= 3.11; other chains optional); core checks are independent of it"
 fi
 
-echo "== 22/23 second set of additional tests (rules D16-D27; ~5 min) =="
+echo "== 22/23 second set of additional tests (rules D16-D28; ~6 min) =="
 node ablation/rule_ablation.cjs >/dev/null || fail "rule ablation (D16: the full contract must show no violation)"
 node js-study/fixture_sweep.cjs >/dev/null || fail "fixture sweep (D19)"
 python3 ablation/ecdp_ecwrap_agreement.py >/dev/null || fail "EC-DP / EC-wrap agreement (D20)"
@@ -587,7 +587,8 @@ node ablation/chain_real.cjs >/dev/null || fail "smoothing and simplification ch
 node ablation/footprint.cjs >/dev/null || fail "footprint (D22)"
 node ablation/audit_to_comparison.cjs >/dev/null || fail "audit to comparison (D26)"
 node ablation/comparison_intervals.cjs >/dev/null || fail "comparison intervals (D27)"
-python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26, D27 values)"
+python3 ablation/learned_selector.py >/dev/null || fail "learned vertex selector (D28)"
+python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D28 values)"
 import json,sys
 L=lambda n: json.load(open("results/%s_r1.json"%n)); bad=[]
 def want(name,got,exp):
@@ -622,6 +623,10 @@ want("D26 paths",[[p["promotedPct"] for p in s["path"]] for s in d["sites"]],[[1
 d=L("comparison_intervals"); R={r["method"]:r for r in d["pooled"]}
 want("D27 checks",all(d["checks"].values()),True)
 want("D27 values",(R["DP"]["promotionPct"],R["DP"]["promotion95"],R["BOUNDARY"]["promotionMinusDp95"],R["SPLIT-T"]["promotion95"],R["DP-MEAN"]["promotionPct"],all(r.get("promotionDiffersFromDp",True) for r in d["pooled"]),len(d["toolchainAudit"] or [])),(10.32,[7.74,13.15],[-6.06,-2.76],[0.43,2],63.36,True,24))
+d=L("learned_selector"); P=d["rows"][-1]
+want("D28 checks",all(d["checks"].values()),True)
+want("D28 pooled",(P["retainedVertices"],P["segments"],P["endpointPromotion"],P["endpointProvenanceLoss"],P["ecwrapPromotion"],P["ecwrapProvenanceLoss"],P["largestDistanceCells"],P["sameDecisionAsDp"],P["interiorVertices"]),(731,494,51,13,0,0,11.9,2774,2978))
+want("D28 sites",[r["endpointPromotionPct"] for r in d["rows"][:-1]],[19.5,7.0,24.1,5.4])
 for b in bad: print("  SECOND SET MISMATCH:",b,file=sys.stderr)
 sys.exit(1 if bad else 0)
 PYCHK
@@ -629,6 +634,7 @@ echo "  rule ablation: the full contract shows no violation; switching off any o
 echo "  fixtures: EC-DP zero in 150 weak-run and 60 gap settings; EC-DP and EC-wrap write identical records on 14,552 segments"
 echo "  real chain: conforming smoothing + simplification equals the direct meet on every record; a shortcut at either step is located by the per-step audit"
 echo "  footprint: no chord crosses an unsupported block; the footprint-closed record differs on 8 of 494 and 359 of 14,058 segments"
+echo "  learned selector: at Douglas-Peucker's vertex count endpoint records promote support on 10.3 % of segments, EC-wrap records on none"
 SECOND_SAMPLE_STATUS="NOT RUN (prevalence/crops absent)"
 if [ -f prevalence/crops/index.json ]; then
   node prevalence/parameter_sensitivity.cjs >/dev/null 2>&1 || fail "parameter sensitivity (D17, D18)"
@@ -724,7 +730,7 @@ SYNTHETIC BENCHMARK: PASS
 REAL-CONTOUR BENCHMARK: PASS
 FIGURES: PASS
 SHA256: PASS
-RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS (D16, D19-D22, D26, D27): PASS
+RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR (D16, D19-D22, D26-D28): PASS
 PARAMETER SENSITIVITY AND SCREENING RULES (D17, D18, D24): ${SECOND_SAMPLE_STATUS}
 CONFORMING RASTER RULE AND SIMPLIFIER TABLE (D23, D25): ${SECOND_TOOLS_STATUS}
 GDAL THIRD-PARTY AUDIT: ${GDAL_STATUS}

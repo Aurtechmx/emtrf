@@ -70,7 +70,7 @@ This runs 23 steps: the JavaScript study, the two Python checks, the real-data a
 check), the alternative-method, sensitivity, worked-example and bound drivers, figure regeneration,
 the timing benchmark, the second set of additional tests (per-rule ablation, parameter sensitivity, fixture
 sweep, EC-DP against EC-wrap, a smoothing and simplification chain, the footprint check, the conforming
-raster rule, the simplifier table and the intervals; rules D16-D27), and a root manifest check. Each step exits non-zero on any mismatch. The GDAL
+raster rule, the simplifier table, the intervals and a learned vertex selector; rules D16-D28), and a root manifest check. Each step exits non-zero on any mismatch. The GDAL
 audit, the six-toolchain audit and the scale test run when their tools or inputs are present and are
 reported as not run otherwise.
 
