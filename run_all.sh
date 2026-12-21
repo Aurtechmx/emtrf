@@ -6,14 +6,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 fail() { echo "FAILED: $1" >&2; exit 1; }
 
-echo "== 1/22 exact-truth conformance checks (Section 4.1, Table 2 finite-state rows) =="
+echo "== 1/23 exact-truth conformance checks (Section 4.1, Table 2 finite-state rows) =="
 node js-study/conformance_checks.cjs | tail -1 || fail "conformance checks"
 
-echo "== 2/22 adversarial source-arc study + unsupported-gap (Section 4.2, Table 2) =="
+echo "== 2/23 adversarial source-arc study + unsupported-gap (Section 4.2, Table 2) =="
 bash js-study/reproduce.sh | tail -8 || fail "js-study"
 npx --yes tsx js-study/gap_regression.ts || fail "unsupported-gap regression"
 
-echo "== 3/22 independent oracles: semantic algebra + JS<->Python DP/EC-DP differential (Section 4.1) =="
+echo "== 3/23 independent oracles: semantic algebra + JS<->Python DP/EC-DP differential (Section 4.1) =="
 python3 oracles/semantic_oracle.py | tail -1 || fail "semantic oracle"
 bash oracles/differential.sh | tail -6 || fail "js<->py differential"
 python3 oracles/composition_property.py > /tmp/emtrf_composition.json || fail "composition on random chains (D11)"
@@ -23,7 +23,7 @@ node js-study/composition_property.cjs > /tmp/emtrf_composition_js.json || fail 
 python3 -c 'import json,sys;d=json.load(open("/tmp/emtrf_composition_js.json"));sys.exit(0 if (d["cases"],d["groups"],d["mismatches"],d["control"]["caught"])==(10000,32703,0,1860) else 1)' || fail "composition on the JavaScript implementation (D13 values)"
 echo "  composition (JavaScript typedMeet): 10,000 random chains, no mismatch; broken control caught"
 
-echo "== 4/22 real-data audit (Table 2) =="
+echo "== 4/23 real-data audit (Table 2) =="
 ( cd real-data-audit && ./reproduce.sh >/dev/null && shasum -a 256 -c SHA256SUMS >/dev/null ) || fail "real-data audit"
 echo "  TABLE 2 + SHA256SUMS: pass"
 node external-check/marsh_checkpoints.cjs >/dev/null || fail "RTK checkpoints (D10)"
@@ -66,7 +66,7 @@ if (u["n"],u["median"],u["q1"],u["q3"],u["p95"])!=(22220,0.157,0.055,0.331,0.717
 PYCHK
 echo "  producer evidence layers (Copernicus DEM GLO-90): endpoint records understate the producer's height error on 23.2-34.7 % of spans at five sites; complete-source records on none"
 
-echo "== 5/22 P0-P3 ablation (reconstructed driver; Table 4 / S2) =="
+echo "== 5/23 P0-P3 ablation (reconstructed driver; Table 4 / S2) =="
 # The paper reports STRICT mode: every eligible span retained, no result-defined exclusion.
 node ablation/reconstruct_ablation.cjs --strict > /tmp/emtrf_ablation_strict.json || fail "ablation (strict)"
 python3 - <<'PYCHK' || fail "ablation (strict values)"
@@ -100,7 +100,7 @@ echo "  ablation (strict): S2 values reproduced; P2/P3 zero"
 node ablation/reconstruct_ablation.cjs | grep -q '"allFrozenEventCountsMatch": true' || fail "ablation (archive cross-check)"
 echo "  ablation (archive cross-check): 2026 frozen counts still reproduce"
 
-echo "== 6/22 alternative-method comparison (DP, boundary vertices, homogeneous splitting, EC-DP) =="
+echo "== 6/23 alternative-method comparison (DP, boundary vertices, homogeneous splitting, EC-DP) =="
 node ablation/baselines.cjs >/dev/null || fail "baselines"
 python3 - <<'PYCHK' || fail "baselines (values)"
 import json,sys
@@ -125,7 +125,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  baselines: DP = Table S2; EC-DP keeps DP geometry with zero promotion/loss; exact splitting costs 120-351 vertices; length-weighted mean promotes more than endpoints"
 
-echo "== 7/22 support-profile sensitivity (reference, exponential, kriging, survey) =="
+echo "== 7/23 support-profile sensitivity (reference, exponential, kriging, survey) =="
 node ablation/support_profiles.cjs >/dev/null || fail "support profiles"
 python3 - <<'PYCHK' || fail "support profiles (values)"
 import json,sys
@@ -141,7 +141,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  support profiles: reference = paper; endpoint promotion under every profile; EC-DP zero under every profile"
 
-echo "== 8/22 worked example on real data (one traced span; attribute-query task on all sites) =="
+echo "== 8/23 worked example on real data (one traced span; attribute-query task on all sites) =="
 node ablation/worked_example.cjs >/dev/null || fail "worked example"
 python3 - <<'PYCHK' || fail "worked example (values)"
 import json,sys
@@ -158,7 +158,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  worked example: White Sands 1238 m span reproduced (DP record 84, EC-DP record 7); EC-DP false acceptance zero at every site"
 
-echo "== 9/22 support-profile record (length accounting, composition, scalar bound) =="
+echo "== 9/23 support-profile record (length accounting, composition, scalar bound) =="
 node ablation/evidence_profile.cjs >/dev/null || fail "evidence profile"
 python3 - <<'PYCHK' || fail "evidence profile (values)"
 import json,sys
@@ -179,7 +179,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  support-profile record: exact length accounting at every site; composition exact; scalar bound holds"
 
-echo "== 10/22 horizontal position uncertainty understated by endpoint records (standard-error profile, slope floor 5 %) =="
+echo "== 10/23 horizontal position uncertainty understated by endpoint records (standard-error profile, slope floor 5 %) =="
 node ablation/positional_uncertainty.cjs >/dev/null || fail "positional uncertainty"
 python3 - <<'PYCHK' || fail "positional uncertainty (values)"
 import json,sys
@@ -193,7 +193,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  positional uncertainty: endpoint records understate on 28.8-56.0 % of length; holds above the slope floor"
 
-echo "== 11/22 EC-wrap on a non-DP simplifier (Visvalingam-Whyatt; needs the toolchain Python environment) =="
+echo "== 11/23 EC-wrap on a non-DP simplifier (Visvalingam-Whyatt; needs the toolchain Python environment) =="
 ECWRAP_STATUS="NOT RUN (simplification package unavailable)"
 PY=${EMTRF_TOOLCHAIN_PY:-python3}
 if "$PY" -c "import simplification" 2>/dev/null; then
@@ -351,7 +351,46 @@ if not (r[0]["state"]["M"]=="not_applicable" and r[0]["min"]["M"] is None): bad.
 if bad: print("  ECWRAP PRECISION/MISSING MISMATCH:",bad,file=sys.stderr)
 sys.exit(1 if bad else 0)
 PYCHK
+python3 - "$T" <<'PYCHK' || fail "ecwrap_cli (coverage, unsupported source, audit)"
+import json,sys,subprocess
+T=sys.argv[1]
+V=[[0,0],[1,0.1],[2,0],[3,0.1],[4,0],[5,0.1],[6,0]]
+E=[("M",90,None),("M",20,None),("X",80,60),("I",None,70),("U",None,None),("M",85,None)]
+f=[{"type":"Feature","properties":{"line_id":7,"seq":k,"prov":p,"m_sup":m,"i_sup":i},"geometry":{"type":"LineString","coordinates":[V[k],V[k+1]]}} for k,(p,m,i) in enumerate(E)]
+json.dump({"type":"FeatureCollection","features":f},open(T+"/e3.geojson","w"))
+json.dump({"type":"FeatureCollection","features":[{"type":"Feature","properties":{"line_id":7},"geometry":{"type":"LineString","coordinates":[V[0],V[2],V[4],V[6]]}}]},open(T+"/s3.geojson","w"))
+run=lambda *a: subprocess.run(["python3","tools/ecwrap_cli.py",*a],capture_output=True,text=True)
+bad=[]
+if run("wrap",T+"/e3.geojson",T+"/s3.geojson",T+"/o3.geojson").returncode!=0: bad.append("wrap")
+P=[g["properties"] for g in json.load(open(T+"/o3.geojson"))["features"]]
+# coverage: the mixed segment replaces one X and one I edge of equal length, so measured evidence speaks for half of it
+if not (P[1]["prov"]=="X" and abs(P[1]["m_cover"]-0.5)<1e-12 and P[1]["i_cover"]==1.0 and P[0]["m_cover"]==1.0 and P[0]["i_cover"]==0.0): bad.append(("cover",P[:2]))
+# a segment that replaces an unsupported source carries no supported record
+if not (P[2]["prov"]=="U" and P[2]["m_state"]==P[2]["i_state"]=="unsupported" and P[2]["m_min"] is None and P[2]["i_min"] is None): bad.append(("unsupported",P[2]))
+# audit: EC-wrap's own output passes
+r=run("audit",T+"/e3.geojson",T+"/o3.geojson",T+"/r3.geojson")
+if r.returncode!=0 or "3 segments audited, 0 failing" not in r.stdout: bad.append(("audit of ecwrap output",r.stdout))
+# audit: an endpoint-style program is caught at each segment, by kind, and the report carries the record to use instead
+segs=[(0,2,"M",90,None),(2,4,"M",80,None),(4,6,"M",85,None)]
+g=[{"type":"Feature","properties":{"line_id":7,"span":j,"prov":p,"m_min":m,"i_min":i},"geometry":{"type":"LineString","coordinates":[V[a],V[b]]}} for j,(a,b,p,m,i) in enumerate(segs)]
+json.dump({"type":"FeatureCollection","features":g},open(T+"/b3.geojson","w"))
+r=run("audit",T+"/e3.geojson",T+"/b3.geojson",T+"/r4.geojson")
+Q=[x["properties"] for x in json.load(open(T+"/r4.geojson"))["features"]]
+kinds=[tuple(q[k] for k in ("ok","v_prov","v_sup","v_none","v_unsup")) for q in Q]
+if not (r.returncode==1 and kinds==[(0,0,1,0,0),(0,1,0,0,0),(0,0,0,0,1)] and Q[0]["cs_m_min"]==20 and Q[1]["cs_prov"]=="X" and Q[2]["cs_prov"]=="U"): bad.append(("audit of endpoint records",kinds,r.stdout))
+# audit: a value reported where a replaced segment lacks one
+E2=[("M",90,None),("M",None,None)]
+f=[{"type":"Feature","properties":{"line_id":1,"seq":k,"prov":p,"m_sup":m,"i_sup":i},"geometry":{"type":"LineString","coordinates":[V[k],V[k+1]]}} for k,(p,m,i) in enumerate(E2)]
+json.dump({"type":"FeatureCollection","features":f},open(T+"/e4.geojson","w"))
+json.dump({"type":"FeatureCollection","features":[{"type":"Feature","properties":{"line_id":1,"span":0,"prov":"M","m_min":90,"i_min":None},"geometry":{"type":"LineString","coordinates":[V[0],V[2]]}}]},open(T+"/b4.geojson","w"))
+r=run("audit",T+"/e4.geojson",T+"/b4.geojson",T+"/r5.geojson")
+q=json.load(open(T+"/r5.geojson"))["features"][0]["properties"]
+if not (r.returncode==1 and q["v_none"]==1 and q["cs_m_state"]=="unavailable"): bad.append(("value where none",q))
+if bad: print("  ECWRAP_CLI AUDIT MISMATCH:",bad,file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYCHK
 rm -rf "$T"; echo "  ecwrap_cli: fixture records match; exported minima keep full precision; a missing applicable value makes the channel unavailable"
+echo "  ecwrap_cli: coverage shares reported; a segment over an unsupported source carries no record; audit passes conforming records and names each failure"
 python3 - <<'PYCHK' || fail "ecwrap ambiguity fixture"
 import sys; sys.path.insert(0,"ablation")
 from ecwrap import wrap, AmbiguousMatch
@@ -367,7 +406,7 @@ sys.exit(0 if ok else 1)
 PYCHK
 echo "  ecwrap: ambiguous source matches are rejected, unique ones recovered"
 
-echo "== 12/22 held-out ground check (half the ground returns build the terrain, half test it; 20 seeds, ~4 min) =="
+echo "== 12/23 held-out ground check (half the ground returns build the terrain, half test it; 20 seeds, ~4 min) =="
 node ablation/heldout_check.cjs >/dev/null || fail "held-out check"
 python3 - <<'PYCHK' || fail "held-out check (values)"
 import json,sys
@@ -383,7 +422,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  held-out check: terrain error rises as support class falls at all four sites"
 
-echo "== 13/22 fewest vertices for a geometry-only fix (exact search) =="
+echo "== 13/23 fewest vertices for a geometry-only fix (exact search) =="
 node ablation/optimal_bound.cjs >/dev/null || fail "optimal bound"
 python3 - <<'PYCHK' || fail "optimal bound (values)"
 import json,sys
@@ -400,7 +439,7 @@ sys.exit(1 if bad else 0)
 PYCHK
 echo "  optimal bound: exact records need 1.77-2.38x DP's vertices (splitting is optimal at three sites, four above at one)"
 
-echo "== 14/22 sensitivity of the position-uncertainty result (instrument precision x slope floor) =="
+echo "== 14/23 sensitivity of the position-uncertainty result (instrument precision x slope floor) =="
 node ablation/positional_sensitivity.cjs >/dev/null || fail "positional sensitivity"
 python3 - <<'PYCHK' || fail "positional sensitivity (values)"
 import json,sys
@@ -411,7 +450,7 @@ sys.exit(0 if ok else 1)
 PYCHK
 echo "  positional sensitivity: understated share stays within 12.2-60.0 % over 36 settings"
 
-echo "== 15/22 scale test on public-agency tiles (needs scale/crops; see scale/README.md) =="
+echo "== 15/23 scale test on public-agency tiles (needs scale/crops; see scale/README.md) =="
 SCALE_STATUS="NOT RUN (scale/crops absent)"
 if [ -f scale/crops/index.json ]; then
   node scale/scale_test.cjs >/dev/null || fail "scale test"
@@ -479,11 +518,11 @@ else
   echo "  3DEP sample: crops not present, skipped"
 fi
 
-echo "== 16/22 polyline-cluster bootstrap (reconstructed driver; Fig 7 intervals) =="
+echo "== 16/23 polyline-cluster bootstrap (reconstructed driver; Fig 7 intervals) =="
 node bootstrap/reconstruct_polyline_bootstrap.cjs | grep -q '"allFrozenRoundedIntervalsMatch": true' || fail "bootstrap"
 echo "  bootstrap: frozen intervals reproduced"
 
-echo "== 17/22 figures (regenerate StREAM input from crop, then plots) =="
+echo "== 17/23 figures (regenerate StREAM input from crop, then plots) =="
 node data/make_stream_features.cjs >/dev/null || fail "stream features"
 for s in make_figures_nextlevel make_figures_restyle make_figures_contour_example make_figure_worked_example make_figure_sample_query; do
   python3 "figures/$s.py" >/dev/null 2>&1 || fail "figure $s"
@@ -498,15 +537,15 @@ if got!=(79.8,64.0,[11.9,22.4],4.8,49.3,35.4): print("  CONCENTRATION MISMATCH:"
 PYCHK
 fi
 
-echo "== 18/22 synthetic EC-DP overhead benchmark (640k vertices, 30 reps) =="
+echo "== 18/23 synthetic EC-DP overhead benchmark (640k vertices, 30 reps) =="
 bash benchmarks/reproduce.sh >/dev/null || fail "synthetic benchmark"
 echo "  synthetic benchmark: ran (timing machine-dependent)"
 
-echo "== 19/22 real-contour benchmark (289 polylines / 5,305 vertices; reconstructed driver) =="
+echo "== 19/23 real-contour benchmark (289 polylines / 5,305 vertices; reconstructed driver) =="
 node benchmarks/reconstruct_real_contour_timing.cjs | grep -q '"polylines": 289' || fail "real-contour benchmark"
 echo "  real-contour benchmark: exact corpus identity; timing machine-dependent"
 
-echo "== 20/22 third-party GDAL audit (Section 4.6; needs GDAL 3.13.1) =="
+echo "== 20/23 third-party GDAL audit (Section 4.6; needs GDAL 3.13.1) =="
 GDAL_STATUS="NOT RUN (GDAL 3.13.1 unavailable)"
 if command -v gdal_contour >/dev/null && command -v ogrinfo >/dev/null && command -v ogr2ogr >/dev/null; then
   python3 gdal-audit/thirdparty_gdal_audit.py >/dev/null 2>&1 && GDAL_STATUS="PASS" || fail "GDAL audit"
@@ -515,7 +554,7 @@ else
   echo "  GDAL audit: skipped (GDAL 3.13.1 not in PATH); core checks are independent of it"
 fi
 
-echo "== 21/22 third-party toolchains (GDAL, GRASS, SAGA, WhiteboxTools, lidR, SciPy/scikit-image) =="
+echo "== 21/23 third-party toolchains (GDAL, GRASS, SAGA, WhiteboxTools, lidR, SciPy/scikit-image) =="
 TOOLCHAIN_STATUS="NOT RUN (GDAL >= 3.11 unavailable)"
 if command -v gdal >/dev/null; then
   bash toolchain-audit/reproduce.sh >/dev/null || fail "toolchain audit"
@@ -540,7 +579,119 @@ else
   echo "  toolchain audit: skipped (needs the gdal CLI >= 3.11; other chains optional); core checks are independent of it"
 fi
 
-echo "== 22/22 source manifest check =="
+echo "== 22/23 second set of additional tests (rules D16-D27; ~5 min) =="
+node ablation/rule_ablation.cjs >/dev/null || fail "rule ablation (D16: the full contract must show no violation)"
+node js-study/fixture_sweep.cjs >/dev/null || fail "fixture sweep (D19)"
+python3 ablation/ecdp_ecwrap_agreement.py >/dev/null || fail "EC-DP / EC-wrap agreement (D20)"
+node ablation/chain_real.cjs >/dev/null || fail "smoothing and simplification chain (D21)"
+node ablation/footprint.cjs >/dev/null || fail "footprint (D22)"
+node ablation/audit_to_comparison.cjs >/dev/null || fail "audit to comparison (D26)"
+node ablation/comparison_intervals.cjs >/dev/null || fail "comparison intervals (D27)"
+python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26, D27 values)"
+import json,sys
+L=lambda n: json.load(open("results/%s_r1.json"%n)); bad=[]
+def want(name,got,exp):
+    if got!=exp: bad.append((name,got))
+d=L("rule_ablation"); F=d["sets"]["fourCrops"]; S=d["sets"].get("sample")
+want("D16 checks",(d["checks"]["fullConformsEverywhere"],all(all(v.values()) for v in d["checks"]["exercised"].values())),(True,True))
+a=F["asRecorded"]; want("D16 four crops as recorded",(a["FULL"]["segments"],a["no (iii)"]["supportPromotion"],a["no (i)"]["provenanceLoss"],a["no (vi)"]["lineageIncompletePct"]),(494,51,14,77.73))
+w=F["withInjection"]; want("D16 four crops injected",(w["no (ii)"]["replacesUnsupportedPct"],w["no (iv)"]["valueWhereNonePct"],w["no (v)"]["scopeWidenedPct"],w["no (iii)"]["falseAcceptPerKm"]),(9.64,21.62,13.46,2.5))
+if S:
+    a=S["asRecorded"]; w=S["withInjection"]
+    want("D16 sample",(a["no (iii)"]["supportPromotion"],a["no (iii)"]["falseAcceptPerKm"],a["no (i)"]["provenanceLossPct"],a["no (i)"]["falseAcceptM"],w["no (ii)"]["replacesUnsupportedPct"],w["no (iv)"]["valueWhereNonePct"],w["no (v)"]["scopeWidenedPct"],w["no (vi)"]["lineageIncompletePct"]),(3935,20.31,6.43,0.04,9.2,20.41,18.48,74.26))
+d=L("fixture_sweep"); R=d["weakRunSweep"]; g=lambda r,p,t,k:[x[k] for x in R if (x["runLength"],x["position"],x["tolerance"])==(r,p,t)][0]
+want("D19 checks",(all(d["checks"].values()),d["s1Check"]["segments"],d["s1Check"]["promoted"],len(R),len(d["gapSweep"])),(True,9469,7678,150,60))
+want("D19 values",(g(1,0.5,0.02,"weakHiddenPct"),g(32,0.5,0.02,"weakHiddenPct"),g(1,0.5,0.1,"weakHiddenPct"),g(32,0.5,0.1,"weakHiddenPct"),g(8,0.5,0.4,"weakHiddenPct"),min(x["dpLinesOverUnsupportedPct"] for x in d["gapSweep"])),(79.0,29.9,93.4,56.8,100.0,86.0))
+d=L("ecdp_ecwrap_agreement"); s=d["sets"]; want("D20 checks",(d["checks"]["noDifference"],d["checks"]["comparisonDetectsAChange"]),(True,True))
+want("D20 four crops",[(s["fourCrops"][v]["segmentsCompared"],s["fourCrops"][v]["segmentsUnavailableM"],s["fourCrops"][v]["segmentsUnavailableI"],s["fourCrops"][v]["linesDeclinedAmbiguous"]+s["fourCrops"][v]["linesDeclinedNotSubsequence"]) for v in ("recorded","missing")],[(494,0,0,0),(494,43,77,0)])
+if "sample" in s: want("D20 sample",[(s["sample"][v]["segmentsCompared"],s["sample"][v]["segmentsUnavailableM"],s["sample"][v]["segmentsUnavailableI"]) for v in ("recorded","missing")],[(14058,0,0),(14058,2736,868)])
+d=L("chain_real"); F=d["sets"]["fourCrops"]; C=F["combinations"]
+want("D21 checks",all(d["checks"].values()),True)
+want("D21 four crops",(F["sourceVertices"],F["smoothedVertices"],F["simplifiedVertices"],F["largestDistanceCells"],C[0]["segments"],C[1]["supportPromotionPct"],C[2]["supportPromotionPct"],C[2]["step1Failing"],C[2]["step2Failing"],C[1]["step1Failing"],C[1]["step2Failing"],F["composition"]["missing"]["unavailableOutputs"]),(3452,6904,721,1.128,484,9.92,2.89,2978,0,0,383,126))
+if "sample" in d["sets"]:
+    P=d["sets"]["sample"]; C=P["combinations"]
+    want("D21 sample",(C[0]["segments"],C[1]["supportPromotionPct"],C[2]["supportPromotionPct"],C[3]["supportPromotionPct"],C[1]["query"]["66"]["falseAcceptPerKm"],C[2]["step1Failing"],C[2]["step2Failing"],P["composition"]["recorded"]["compared"],P["composition"]["missing"]["unavailableOutputs"]),(13572,28.07,1.79,31.12,24.07,80498,0,13572,3551))
+d=L("footprint"); P=d["sets"]["fourCrops"]["pooled"]
+want("D22 checks",all(d["checks"].values()),True)
+want("D22 four crops",(P["segments"],P["breakingFootprintCondition"],P["crossingUnsupportedBlock"],P["footprintClosedRecordDiffers"],P["cellBasedChordsOverUnsupportedCell"],P["operators"]["S"]["retainedVertices"],P["operators"]["U"]["retainedVertices"]),(494,181,0,8,0,1048,731))
+if "sample" in d["sets"]:
+    P=d["sets"]["sample"]["pooled"]; q=P["query"]
+    want("D22 sample",(P["breakingFootprintCondition"],P["crossingUnsupportedBlock"],P["footprintClosedRecordDiffers"],P["medianDropInMeasuredSupport"],q["66"]["acceptedThenRejectedM"],q["66"]["retentionFootprintClosedPct"],q["33"]["acceptedThenRejectedPerKm"],P["operators"]["S"]["retainedVertices"],P["operators"]["S"]["singleSourceEdgesBreakingIt"]),(5680,0,359,19,67.26,42.9,9.29,36057,1))
+d=L("audit_to_comparison"); want("D26 checks",all(d["checks"].values()),True)
+want("D26 paths",[[p["promotedPct"] for p in s["path"]] for s in d["sites"]],[[13.2,19.7,19.7,24.6,24.4],[2.0,7.3,7.3,7.9,6.4],[3.9,19.7,19.9,18.6,22.2],[5.1,8.6,8.6,8.6,4.3]])
+d=L("comparison_intervals"); R={r["method"]:r for r in d["pooled"]}
+want("D27 checks",all(d["checks"].values()),True)
+want("D27 values",(R["DP"]["promotionPct"],R["DP"]["promotion95"],R["BOUNDARY"]["promotionMinusDp95"],R["SPLIT-T"]["promotion95"],R["DP-MEAN"]["promotionPct"],all(r.get("promotionDiffersFromDp",True) for r in d["pooled"]),len(d["toolchainAudit"] or [])),(10.32,[7.74,13.15],[-6.06,-2.76],[0.43,2],63.36,True,24))
+for b in bad: print("  SECOND SET MISMATCH:",b,file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYCHK
+echo "  rule ablation: the full contract shows no violation; switching off any one rule produces the failure that rule names"
+echo "  fixtures: EC-DP zero in 150 weak-run and 60 gap settings; EC-DP and EC-wrap write identical records on 14,552 segments"
+echo "  real chain: conforming smoothing + simplification equals the direct meet on every record; a shortcut at either step is located by the per-step audit"
+echo "  footprint: no chord crosses an unsupported block; the footprint-closed record differs on 8 of 494 and 359 of 14,058 segments"
+SECOND_SAMPLE_STATUS="NOT RUN (prevalence/crops absent)"
+if [ -f prevalence/crops/index.json ]; then
+  node prevalence/parameter_sensitivity.cjs >/dev/null 2>&1 || fail "parameter sensitivity (D17, D18)"
+  node prevalence/screening_rules.cjs >/dev/null 2>&1 || fail "screening rules (D24)"
+  python3 - <<'PYCHK' || fail "second set (D17, D18, D24 values)"
+import json,sys
+bad=[]
+def want(name,got,exp):
+    if got!=exp: bad.append((name,got))
+d=json.load(open("results/parameter_sensitivity_r1.json")); R={r["id"]:r for r in d["rows"]}
+want("D17 checks",all(d["checks"].values()),True)
+b=R["baseline"]; want("D17 baseline",(b["cropsWithPromotion"],b["medianPct"],b["median95"],b["endpointFalseAcceptPerKm"],b["endpointRetentionPct"],b["ecdpRetentionPct"]),(59,20.6,{"lo":17.8,"hi":26.1,"defined":2000},20.94,65.12,44.61))
+one=[r for k,r in R.items() if k!="tol2"]
+want("D17 ranges",(len(R),min(r["cropsWithPromotion"] for r in R.values()),min(r["medianPct"] for r in one),max(r["medianPct"] for r in one),R["tol2"]["medianPct"],min(r["endpointFalseAcceptPerKm"] for r in R.values()),max(r["endpointFalseAcceptPerKm"] for r in R.values()),min(r["qualifyingKm"] for r in R.values()),max(r["qualifyingKm"] for r in R.values())),(21,56,18.6,23.9,33.6,0.28,103.43,0.11,25.07))
+want("D18",[(R[k]["cropsWithPromotion"],R[k]["medianPct"],R[k]["endpointFalseAcceptPerKm"],R[k]["endpointRetentionPct"],R[k]["ecdpRetentionPct"],R[k]["cropsWithMedianCountBelowTarget"]) for k in ("fixed1","fixed2","fixed4","fixed8","fixedPooled")],
+     [(59,22.4,21.24,87.81,76.37,0),(59,22.4,21.24,87.81,76.37,16),(58,20.5,17.09,87.33,76.94,42),(58,18.6,11.02,86.88,75.78,53),(59,22.4,21.24,87.81,76.37,16)])
+want("D18 pooled target",d["pooledMedianOfCropMedianCounts"],2)
+d=json.load(open("results/screening_rules_r1.json")); P=d["profiles"]; r=P["REFERENCE"]["66"]["rules"]
+want("D24 checks",all(d["checks"].values()),True)
+want("D24 reference at 66",(r["ENDPOINT"]["precisionPct"],r["ENDPOINT"]["breakEvenCostRatio"],r["ENDPOINT"]["breakEven95"],r["MEAN"]["falseAcceptPerKm"],r["MEAN"]["recallPct"],r["MEAN"]["breakEvenCostRatio"],r["SHARE-90"]["falseAcceptPerKm"],r["SHARE-90"]["breakEvenCostRatio"],r["MIN"]["lossPerKm"]["1"],r["ENDPOINT"]["lossPerKm"]["1"]),(64.03,0.56,[0.51,0.68],4.33,52.8,1.08,0.03,20.97,31.7,40.9))
+want("D24 other",(P["REFERENCE"]["50"]["rules"]["SPLIT-T-EC"]["recallPct"],P["REFERENCE"]["33"]["rules"]["ENDPOINT"]["breakEvenCostRatio"],max(P[p][t]["rules"]["ENDPOINT"]["breakEvenCostRatio"] for p in P for t in ("66","33","50")),sorted(P)),(82.55,0.59,2.73,["EXPONENTIAL","KRIGING","REFERENCE","SURVEY"]))
+for b in bad: print("  SECOND SET (SAMPLE) MISMATCH:",b,file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYCHK
+  SECOND_SAMPLE_STATUS="PASS"
+  echo "  parameters: promotion in 56-59 of 60 crops and a median share of 18.6-23.9 % of spans in twenty one-cell settings; EC-DP none in any"
+  echo "  screening: with endpoint records the minimum has the lower loss once a falsely accepted metre costs more than 0.56 of a wrongly rejected one"
+else
+  echo "  parameter sensitivity and screening rules: skipped (prevalence/crops absent)"
+fi
+SECOND_TOOLS_STATUS="NOT RUN (GDAL command-line tools or the toolchain Python environment unavailable)"
+if command -v gdalwarp >/dev/null 2>&1 && "$PY" -c "import numpy, simplification, shapely" 2>/dev/null; then
+  "$PY" ablation/resample_conforming.py >/dev/null || fail "conforming raster rule (D23)"
+  "$PY" ablation/simplifier_table.py results/feature_runs.json >/dev/null || fail "simplifier table (D25)"
+  python3 - <<'PYCHK' || fail "second set (D23, D25 values)"
+import json,sys
+bad=[]
+d=json.load(open("results/resample_conforming_r1.json")); m=json.load(open("results/resample_gdal_r1.json"))
+if not d["checks"]["noFailureOfAnyKind"]: bad.append("D23 check")
+left=[r["leftEmptyThoughBlockHoldsSupportedCell"] for r in d["rows"]]
+if left!=[41,21,0,0,0,0,653,541] or left!=[r["valueOverUnsupported"] for r in m["rows"] if r["resampling"]=="min"]: bad.append(("D23 left empty",left))
+if [r["supportedSourceCellsRepresentedPct"] for r in d["rows"]]!=[98.81,97.63,100.0,100.0,100.0,100.0,98.71,95.49]: bad.append("D23 represented")
+d=json.load(open("results/simplifier_table_r1.json")); R={(r["simplifier"],r["setting"]):r for r in d["rows"] if r["site"]=="pooled"}
+if not all(d["checks"].values()): bad.append("D25 checks")
+g=lambda k,s,f: R[(k,s)][f]
+got=(g("production DP","T","retainedVertices"),g("production DP","T","largestDistanceCells"),g("Rust DP (simplification)","T","retainedVertices"),g("Rust VW (simplification)","T","retainedVertices"),
+     g("Rust VW (simplification)","B","retainedVertices"),g("Rust VW (simplification)","B","largestDistanceCells"),g("Rust VW (simplification)","B","endpointPromotionPct"),
+     g("GEOS topology-preserving (Shapely)","T","retainedVertices"),g("GEOS topology-preserving (Shapely)","B","retainedVertices"),g("GEOS topology-preserving (Shapely)","B","endpointPromotionPct"))
+if got!=(731,1.126,730,858,731,8.286,13.0,964,802,8.0): bad.append(("D25 in-process rows",got))
+if not d["toolsNotInstalled"]:
+    got=tuple((g(k,"T","linesAttributed"),g(k,"T","retainedVertices"),g(k,"T","endpointPromotionPct")) for k in ("QGIS DP","QGIS VW","mapshaper DP","mapshaper VW"))
+    if got!=((237,964,6.5),(237,880,7.9),(146,519,12.3),(141,515,14.2)): bad.append(("D25 external rows",got))
+for b in bad: print("  SECOND SET (TOOLS) MISMATCH:",b,file=sys.stderr)
+sys.exit(1 if bad else 0)
+PYCHK
+  SECOND_TOOLS_STATUS="PASS"
+  echo "  raster: the conforming rule writes no value over an unsupported cell and leaves 2.4-8.2 % of coarse cells empty where such cells occur"
+  echo "  simplifiers: at one vertex budget endpoint records promote 8.0-13.0 % of segments; EC-wrap records none"
+else
+  echo "  conforming raster rule and simplifier table: skipped (need gdalwarp and numpy, simplification and Shapely in EMTRF_TOOLCHAIN_PY)"
+fi
+
+echo "== 23/23 source manifest check =="
 shasum -a 256 -c SHA256SUMS >/dev/null || fail "root SHA256SUMS"
 echo "  root SHA256SUMS: all pass"
 
@@ -573,6 +724,9 @@ SYNTHETIC BENCHMARK: PASS
 REAL-CONTOUR BENCHMARK: PASS
 FIGURES: PASS
 SHA256: PASS
+RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS (D16, D19-D22, D26, D27): PASS
+PARAMETER SENSITIVITY AND SCREENING RULES (D17, D18, D24): ${SECOND_SAMPLE_STATUS}
+CONFORMING RASTER RULE AND SIMPLIFIER TABLE (D23, D25): ${SECOND_TOOLS_STATUS}
 GDAL THIRD-PARTY AUDIT: ${GDAL_STATUS}
 THIRD-PARTY TOOLCHAIN AUDIT: ${TOOLCHAIN_STATUS}
 ALL CORE EMTRF REPRODUCIBILITY CHECKS PASSED

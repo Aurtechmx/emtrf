@@ -34,7 +34,7 @@ a separate audit environment (see [Source identities](#source-identities)).
 | `ablation/` | Alternative methods and P0–P3 ablation, support-function sensitivity, worked example and attribute query, support profile, position uncertainty, held-out ground check, fewest-vertex bounds, EC-wrap (see `ablation/README.md`). | Table 3, §4.5–4.6, §4.8, §5.4–5.5, §5.7, Supplementary Methods S7–S8, S10, S12–S13, S15–S17 |
 | `toolchain-audit/` | Six third-party open-source toolchains (GDAL, GRASS, SAGA, WhiteboxTools, lidR, SciPy/scikit-image) rebuilding DTM, contours and simplification from the same returns (`reproduce.sh`). | Table 4, §4.7, §5.6, Supplementary Methods S9 |
 | `external-audit/` | Contours and LiDAR points published by other authors (Zenodo 10.5281/zenodo.12771247, CC0), evidence assigned by a rule fixed beforehand, six simplifiers through EC-wrap (`external_audit.py`; rules in `PREREGISTRATION.md`). | §5.6, Supplementary Methods S19 |
-| `tools/` | `ecwrap_cli.py`: attach complete-source records to lines simplified by any tool (QGIS, GDAL/OGR, mapshaper, GRASS); values at full precision, a missing applicable value reported as unavailable; Python standard library only; usage in its header. | §2.4 |
+| `tools/` | `ecwrap_cli.py`: attach complete-source records to lines simplified by any tool (QGIS, GDAL/OGR, mapshaper, GRASS); values at full precision, a missing applicable value reported as unavailable, and the share of each segment to which each channel applies. `audit` checks records written by another program against the complete-source records of their sources and exits non-zero when one overstates them. Python standard library only; usage in its header. | §2.4 |
 | `prevalence/` | Probability sample of 60 USGS 3DEP work units, one 100 m crop each (`draw_sample.py` fetches the crops with PDAL; `score_sample.cjs` scores them; `query_sample.cjs` runs the attribute query on them; rules in `docs/RULES_ADDITIONAL_TESTS.md`, D4 and D5; the 60 crops are in `prevalence/crops/`). | §5.3, §5.7, Supplementary Methods S22, S23 |
 | `scale/` | Scale test: 129 crops cut by a fixed rule from 18 public-agency tiles (`extract_crops.py`, `scale_test.cjs`; rules in `scale/README.md`; crops not in the repository). | §5.4, Supplementary Methods S18 |
 | `source-audit/` | Source-level audit record of the OLV v0.6.5 export path. | §4.7, §5.6, Supplementary source audit |
@@ -66,9 +66,11 @@ pip install -r requirements.txt
 ./run_all.sh
 ```
 
-This runs 22 steps: the JavaScript study, the two Python checks, the real-data audit (with SHA-256
+This runs 23 steps: the JavaScript study, the two Python checks, the real-data audit (with SHA-256
 check), the alternative-method, sensitivity, worked-example and bound drivers, figure regeneration,
-the timing benchmark, and a root manifest check. Each step exits non-zero on any mismatch. The GDAL
+the timing benchmark, the second set of additional tests (per-rule ablation, parameter sensitivity, fixture
+sweep, EC-DP against EC-wrap, a smoothing and simplification chain, the footprint check, the conforming
+raster rule, the simplifier table and the intervals; rules D16-D27), and a root manifest check. Each step exits non-zero on any mismatch. The GDAL
 audit, the six-toolchain audit and the scale test run when their tools or inputs are present and are
 reported as not run otherwise.
 

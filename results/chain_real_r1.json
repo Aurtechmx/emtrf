@@ -1,0 +1,392 @@
+{
+ "driver": "a real smoothing and simplification chain",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D21",
+ "steps": {
+  "smoothing": "Chaikin corner cutting, one pass, ratio 1/4, end vertices kept",
+  "simplification": "Douglas-Peucker on the smoothed line, production distance rule, one-cell tolerance"
+ },
+ "missingValues": {
+  "probability": 0.05,
+  "generator": "mulberry32",
+  "seed": 20261221
+ },
+ "checks": {
+  "conformingChainEqualsTruth": true,
+  "conformingChainEqualsTruthWithMissingValues": true,
+  "conformingChainPassesBothAudits": true
+ },
+ "sets": {
+  "fourCrops": {
+   "lines": 237,
+   "sourceVertices": 3452,
+   "smoothedVertices": 6904,
+   "simplifiedVertices": 721,
+   "largestDistanceCells": 1.128,
+   "vertexReductionPct": 79.1,
+   "combinations": [
+    {
+     "smoothing": "conforming",
+     "simplification": "conforming",
+     "segments": 484,
+     "supportPromotion": 0,
+     "supportPromotionPct": 0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "lineageIncomplete": 0,
+     "lineageIncompletePct": 0,
+     "recordsDifferingFromTruth": 0,
+     "step1Records": 6667,
+     "step1Failing": 0,
+     "step1FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "step2Failing": 0,
+     "step2FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "query": {
+      "33": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.286,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 80.67
+      },
+      "66": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.042,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 14.95
+      }
+     }
+    },
+    {
+     "smoothing": "conforming",
+     "simplification": "shortcut",
+     "segments": 484,
+     "supportPromotion": 48,
+     "supportPromotionPct": 9.92,
+     "provenanceLoss": 15,
+     "provenanceLossPct": 3.1,
+     "lineageIncomplete": 383,
+     "lineageIncompletePct": 79.13,
+     "recordsDifferingFromTruth": 383,
+     "step1Records": 6667,
+     "step1Failing": 0,
+     "step1FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "step2Failing": 383,
+     "step2FailingByKind": {
+      "support": 48,
+      "provenance": 15,
+      "lineage": 383
+     },
+     "query": {
+      "33": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.286,
+       "falseAcceptM": 36.1,
+       "falseAcceptPerKm": 22.7,
+       "retentionPct": 86.29
+      },
+      "66": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.042,
+       "falseAcceptM": 13.39,
+       "falseAcceptPerKm": 8.42,
+       "retentionPct": 36.71
+      }
+     }
+    },
+    {
+     "smoothing": "shortcut",
+     "simplification": "conforming",
+     "segments": 484,
+     "supportPromotion": 14,
+     "supportPromotionPct": 2.89,
+     "provenanceLoss": 4,
+     "provenanceLossPct": 0.83,
+     "lineageIncomplete": 121,
+     "lineageIncompletePct": 25,
+     "recordsDifferingFromTruth": 121,
+     "step1Records": 6667,
+     "step1Failing": 2978,
+     "step1FailingByKind": {
+      "support": 438,
+      "provenance": 110,
+      "lineage": 2978
+     },
+     "step2Failing": 0,
+     "step2FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "query": {
+      "33": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.286,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 80.67
+      },
+      "66": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.042,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 14.95
+      }
+     }
+    },
+    {
+     "smoothing": "shortcut",
+     "simplification": "shortcut",
+     "segments": 484,
+     "supportPromotion": 68,
+     "supportPromotionPct": 14.05,
+     "provenanceLoss": 21,
+     "provenanceLossPct": 4.34,
+     "lineageIncomplete": 422,
+     "lineageIncompletePct": 87.19,
+     "recordsDifferingFromTruth": 422,
+     "step1Records": 6667,
+     "step1Failing": 2978,
+     "step1FailingByKind": {
+      "support": 438,
+      "provenance": 110,
+      "lineage": 2978
+     },
+     "step2Failing": 406,
+     "step2FailingByKind": {
+      "support": 55,
+      "provenance": 17,
+      "lineage": 406
+     },
+     "query": {
+      "33": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.286,
+       "falseAcceptM": 36.1,
+       "falseAcceptPerKm": 22.7,
+       "retentionPct": 86.29
+      },
+      "66": {
+       "scoredKm": 1.59,
+       "qualifyingKm": 0.042,
+       "falseAcceptM": 19.6,
+       "falseAcceptPerKm": 12.32,
+       "retentionPct": 39.34
+      }
+     }
+    }
+   ],
+   "composition": {
+    "recorded": {
+     "compared": 484,
+     "different": 0
+    },
+    "missing": {
+     "compared": 484,
+     "different": 0,
+     "unavailableOutputs": 126,
+     "droppedValues": 166
+    }
+   }
+  },
+  "sample": {
+   "lines": 8573,
+   "sourceVertices": 97644,
+   "smoothedVertices": 195288,
+   "simplifiedVertices": 22145,
+   "largestDistanceCells": 1.35,
+   "vertexReductionPct": 77.3,
+   "combinations": [
+    {
+     "smoothing": "conforming",
+     "simplification": "conforming",
+     "segments": 13572,
+     "supportPromotion": 0,
+     "supportPromotionPct": 0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0,
+     "lineageIncomplete": 0,
+     "lineageIncompletePct": 0,
+     "recordsDifferingFromTruth": 0,
+     "step1Records": 186715,
+     "step1Failing": 0,
+     "step1FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "step2Failing": 0,
+     "step2FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "query": {
+      "33": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 16.562,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 70.49
+      },
+      "66": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 3.285,
+       "falseAcceptM": 0,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 53.19
+      }
+     }
+    },
+    {
+     "smoothing": "conforming",
+     "simplification": "shortcut",
+     "segments": 13572,
+     "supportPromotion": 3810,
+     "supportPromotionPct": 28.07,
+     "provenanceLoss": 814,
+     "provenanceLossPct": 6,
+     "lineageIncomplete": 10632,
+     "lineageIncompletePct": 78.34,
+     "recordsDifferingFromTruth": 10632,
+     "step1Records": 186715,
+     "step1Failing": 0,
+     "step1FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "step2Failing": 10632,
+     "step2FailingByKind": {
+      "support": 3810,
+      "provenance": 814,
+      "lineage": 10632
+     },
+     "query": {
+      "33": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 16.562,
+       "falseAcceptM": 6207.8,
+       "falseAcceptPerKm": 91.88,
+       "retentionPct": 84.25
+      },
+      "66": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 3.285,
+       "falseAcceptM": 1626.4,
+       "falseAcceptPerKm": 24.07,
+       "retentionPct": 70.77
+      }
+     }
+    },
+    {
+     "smoothing": "shortcut",
+     "simplification": "conforming",
+     "segments": 13572,
+     "supportPromotion": 243,
+     "supportPromotionPct": 1.79,
+     "provenanceLoss": 70,
+     "provenanceLossPct": 0.52,
+     "lineageIncomplete": 2438,
+     "lineageIncompletePct": 17.96,
+     "recordsDifferingFromTruth": 2438,
+     "step1Records": 186715,
+     "step1Failing": 80498,
+     "step1FailingByKind": {
+      "support": 17409,
+      "provenance": 5897,
+      "lineage": 80498
+     },
+     "step2Failing": 0,
+     "step2FailingByKind": {
+      "support": 0,
+      "provenance": 0,
+      "lineage": 0
+     },
+     "query": {
+      "33": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 16.562,
+       "falseAcceptM": 0.86,
+       "falseAcceptPerKm": 0.01,
+       "retentionPct": 70.53
+      },
+      "66": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 3.285,
+       "falseAcceptM": 0.29,
+       "falseAcceptPerKm": 0,
+       "retentionPct": 53.22
+      }
+     }
+    },
+    {
+     "smoothing": "shortcut",
+     "simplification": "shortcut",
+     "segments": 13572,
+     "supportPromotion": 4224,
+     "supportPromotionPct": 31.12,
+     "provenanceLoss": 1032,
+     "provenanceLossPct": 7.6,
+     "lineageIncomplete": 11175,
+     "lineageIncompletePct": 82.34,
+     "recordsDifferingFromTruth": 11175,
+     "step1Records": 186715,
+     "step1Failing": 80498,
+     "step1FailingByKind": {
+      "support": 17409,
+      "provenance": 5897,
+      "lineage": 80498
+     },
+     "step2Failing": 10984,
+     "step2FailingByKind": {
+      "support": 4043,
+      "provenance": 962,
+      "lineage": 10984
+     },
+     "query": {
+      "33": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 16.562,
+       "falseAcceptM": 6569.13,
+       "falseAcceptPerKm": 97.23,
+       "retentionPct": 84.82
+      },
+      "66": {
+       "scoredKm": 67.561,
+       "qualifyingKm": 3.285,
+       "falseAcceptM": 1652.18,
+       "falseAcceptPerKm": 24.45,
+       "retentionPct": 71.12
+      }
+     }
+    }
+   ],
+   "composition": {
+    "recorded": {
+     "compared": 13572,
+     "different": 0
+    },
+    "missing": {
+     "compared": 13572,
+     "different": 0,
+     "unavailableOutputs": 3551,
+     "droppedValues": 4391
+    }
+   }
+  }
+ }
+}

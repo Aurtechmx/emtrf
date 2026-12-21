@@ -77,4 +77,44 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   slope floor (36 settings). Output: `results/positional_sensitivity_r1.json`.
 - `../scale/` - the same method comparison on 129 crops cut by a fixed rule from 18 public-agency tiles; rules
   in `scale/README.md`. Output: `results/scale_test_r1.json`.
+- `second_set.cjs` - helpers shared by the drivers of rules D16-D27 (`docs/RULES_ADDITIONAL_TESTS.md`): feature runs
+  under any support parameters, contour interval, cut-offs or line unit; the sample crops; record, query and
+  footprint functions; the bootstrap.
+- `rule_ablation.cjs` - the six rules switched off one at a time (D16). Each variant replaces one rule by a shortcut
+  and keeps the other five; unsupported edges, missing values and scope declarations are injected at fixed rates
+  with fixed seeds because field lines contain none. Reports promotion, provenance loss, the failure each rule
+  names, query false acceptance and vertex counts on the four crops and the sample. Output:
+  `results/rule_ablation_r1.json`.
+- `export_ecdp_records.cjs` + `ecdp_ecwrap_agreement.py` - EC-DP (JavaScript) and EC-wrap (Python) on identical
+  geometry, as recorded and with missing values injected (D20); every field of every record is compared, with a
+  control that a changed record is detected. Output: `results/ecdp_ecwrap_agreement_r1.json`.
+- `chain_real.cjs` - one pass of Chaikin corner cutting followed by Douglas-Peucker on the field lines, each step
+  writing its records by the contract or by a shortcut (D21). The four combinations are scored against the meet of
+  the original edges, each step is audited from its own inputs and outputs, and the composed record is compared
+  with the direct one. Output: `results/chain_real_r1.json`.
+- `footprint.cjs` - blocks crossed by each simplified segment against the blocks of the edges it replaces (D22):
+  how often the two differ, how often an unsupported block is crossed, what the record becomes when the crossed
+  blocks are added to its sources, and two Douglas-Peucker variants with a second split test (U: no unsupported
+  block crossed; S: no block outside the source blocks). Output: `results/footprint_r1.json`.
+- `resample_conforming.py` - a raster resampling rule that keeps every rule of the contract, built from `gdalwarp`
+  alone (D23): no value where the block holds an unsupported cell, per-channel minima elsewhere. Reports the
+  coarse cells left empty. Output: `results/resample_conforming_r1.json`.
+- `simplifier_table.py` - every available simplifier on the strict feature runs at one tolerance and at one vertex
+  budget (D25): vertices kept, largest and mean distance to the source line, and, through EC-wrap, promotion and
+  provenance loss of endpoint records. `--timing` also writes `results/simplifier_timing_r1.json`
+  (machine-dependent, not a checked result). Output: `results/simplifier_table_r1.json`.
+- `audit_to_comparison.cjs` - the four settings in which the whole-line audit (Table 2) and the DP row of the
+  method comparison (Table 3) differ, in all sixteen combinations and along the path that changes one at a time
+  (D26). Output: `results/audit_to_comparison_r1.json`.
+- `comparison_intervals.cjs` - intervals for the method comparison (2,000 bootstrap replicates over whole lines
+  within each site, each method against DP on the same lines) and Wilson intervals for the toolchain audit (D27).
+  Output: `results/comparison_intervals_r1.json`.
+- `../prevalence/parameter_sensitivity.cjs` - the sample rerun with one parameter of the support functions, the
+  cut-offs, the contour interval, the cell size or the tolerance changed at a time (D17), and under one fixed
+  target count for all crops (D18). Output: `results/parameter_sensitivity_r1.json`.
+- `../prevalence/screening_rules.cjs` - the attribute query under endpoint, minimum, length-weighted mean and
+  90 %-share records and under threshold splitting, for four support profiles, with precision, recall and a
+  linear cost model (D24). Output: `results/screening_rules_r1.json`.
+- `../js-study/fixture_sweep.cjs` - the adversarial fixtures swept over weak-run length, position and tolerance, and
+  the gap fixtures over gap length (D19). Output: `results/fixture_sweep_r1.json`.
 - `../supplementary/gen_methods_s15_s18.py` - writes Supplementary Methods S15-S18 from the four result files.

@@ -614,6 +614,20 @@ block outside its source blocks; otherwise it is split at its farthest vertex. R
 vertices for DP, U and S; segments that still break the variant's own condition, which must be
 zero for the run to pass; retention at 66 and 33 with complete-source records on each geometry.
 
+Amendment to D22 (20 December 2026, after its first run; the text above is unchanged).
+1. The check "segments that still break the variant's own condition must be zero" cannot hold for a
+   segment that is one source edge. The line-joining step snaps end points closer than 10^-3 cell
+   to one point, so a source edge can end up to that distance outside its own block; in the first
+   run one edge of the sample (of 89,071) crossed 2.6 x 10^-4 cell into the neighbouring block, and
+   none did in the four crops. An edge cannot be split. The check is therefore applied to segments
+   that replace more than one edge, and single source edges that break the condition are counted
+   and reported. The footprint test, its exact clipping and every reported count stay as written.
+2. In the first run no chord crossed an unsupported block, so the split test of variant U never
+   fired on field lines. A constructed case is added so that it is executed: a three-vertex line
+   round the corner of an unsupported block on a 6 x 6 grid, whose chord cuts the corner. DP must
+   emit one segment that the footprint test flags; U must emit two segments, neither flagged; S
+   must leave none breaking its condition. The run fails otherwise.
+
 ## D23. A conforming rule for raster resampling (`ablation/resample_conforming.py`)
 
 Question: in D3 every resampling rule, the minimum included, wrote values over blocks that contain
@@ -630,6 +644,15 @@ Input, factors, alignment and scoring as D3 (four crops, factors 2 and 4). Repor
 factor: coarse cells scored; support promotion, provenance loss and values over unsupported cells
 (all three must be zero for the run to pass); coarse cells with a value under this rule and under
 the `min` rule of D3; coarse cells left empty although their block holds a supported cell.
+
+Amendment to D23 (20 December 2026, before its first run; the text above is unchanged). "Scoring
+as D3" includes D3's choice that a coarse provenance cell left without a value loses every type
+present in its block. That choice was written for rules that always write a value. Here a coarse
+cell is left empty on purpose when its block holds an unsupported cell, so the two statements
+"scoring as D3" and "provenance loss must be zero" contradict each other on such cells. Provenance
+loss is therefore scored on coarse cells that carry a value; cells left empty are counted under
+"left empty although their block holds a supported cell", which is the cost of the rule. Also
+reported: the share of supported source cells that lie in a coarse cell with a value.
 
 ## D24. Screening under other aggregation rules, with a cost model (`prevalence/screening_rules.cjs`)
 

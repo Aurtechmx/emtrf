@@ -1,0 +1,656 @@
+{
+ "driver": "footprint of a simplified segment",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D22",
+ "sets": {
+  "fourCrops": {
+   "perSite": [
+    {
+     "site": "White Sands",
+     "lines": 43,
+     "sourceVertices": 433,
+     "segments": 82,
+     "segmentsReplacingMoreThanOneEdge": 73,
+     "breakingFootprintCondition": 33,
+     "breakingPctOfSegments": 40.24,
+     "breakingPctOfMultiEdge": 45.21,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 2,
+     "differsPctOfSegments": 2.44,
+     "lowerSupport": 2,
+     "addedProvenanceType": 0,
+     "addedChannel": 0,
+     "medianDropInMeasuredSupport": 24.5,
+     "segmentsWithLowerMeasuredSupport": 2,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.289,
+       "qualifyingKm": 0.237,
+       "acceptedCompleteSourceKm": 0.216,
+       "acceptedThenRejectedM": 7.92,
+       "acceptedThenRejectedPerKm": 27.35,
+       "retentionCompleteSourcePct": 90.9,
+       "retentionFootprintClosedPct": 87.57
+      },
+      "66": {
+       "scoredKm": 0.289,
+       "qualifyingKm": 0.052,
+       "acceptedCompleteSourceKm": 0.006,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 11.82,
+       "retentionFootprintClosedPct": 11.82
+      }
+     },
+     "operators": {
+      "DP": {
+       "retainedVertices": 125,
+       "segments": 82,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 11.82,
+       "retention33Pct": 90.9
+      },
+      "U": {
+       "retainedVertices": 125,
+       "segments": 82,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 11.82,
+       "retention33Pct": 90.9
+      },
+      "S": {
+       "retainedVertices": 187,
+       "segments": 144,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 28.18,
+       "retention33Pct": 94.09
+      }
+     }
+    },
+    {
+     "site": "Estonia Tava",
+     "lines": 89,
+     "sourceVertices": 700,
+     "segments": 172,
+     "segmentsReplacingMoreThanOneEdge": 159,
+     "breakingFootprintCondition": 40,
+     "breakingPctOfSegments": 23.26,
+     "breakingPctOfMultiEdge": 25.16,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 4,
+     "differsPctOfSegments": 2.33,
+     "lowerSupport": 1,
+     "addedProvenanceType": 3,
+     "addedChannel": 3,
+     "medianDropInMeasuredSupport": null,
+     "segmentsWithLowerMeasuredSupport": 0,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.445,
+       "qualifyingKm": 0.048,
+       "acceptedCompleteSourceKm": 0.022,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 46.44,
+       "retentionFootprintClosedPct": 46.44
+      },
+      "66": {
+       "scoredKm": 0.445,
+       "qualifyingKm": 0,
+       "acceptedCompleteSourceKm": 0,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": null,
+       "retentionFootprintClosedPct": null
+      }
+     },
+     "operators": {
+      "DP": {
+       "retainedVertices": 261,
+       "segments": 172,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": null,
+       "retention33Pct": 46.44
+      },
+      "U": {
+       "retainedVertices": 261,
+       "segments": 172,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": null,
+       "retention33Pct": 46.44
+      },
+      "S": {
+       "retainedVertices": 321,
+       "segments": 232,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": null,
+       "retention33Pct": 54.13
+      }
+     }
+    },
+    {
+     "site": "StREAM",
+     "lines": 33,
+     "sourceVertices": 267,
+     "segments": 54,
+     "segmentsReplacingMoreThanOneEdge": 48,
+     "breakingFootprintCondition": 24,
+     "breakingPctOfSegments": 44.44,
+     "breakingPctOfMultiEdge": 50,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 1,
+     "differsPctOfSegments": 1.85,
+     "lowerSupport": 1,
+     "addedProvenanceType": 0,
+     "addedChannel": 0,
+     "medianDropInMeasuredSupport": null,
+     "segmentsWithLowerMeasuredSupport": 0,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.161,
+       "qualifyingKm": 0.015,
+       "acceptedCompleteSourceKm": 0.002,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 11.22,
+       "retentionFootprintClosedPct": 11.22
+      },
+      "66": {
+       "scoredKm": 0.161,
+       "qualifyingKm": 0,
+       "acceptedCompleteSourceKm": 0,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": null,
+       "retentionFootprintClosedPct": null
+      }
+     },
+     "operators": {
+      "DP": {
+       "retainedVertices": 87,
+       "segments": 54,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": null,
+       "retention33Pct": 11.22
+      },
+      "U": {
+       "retainedVertices": 87,
+       "segments": 54,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": null,
+       "retention33Pct": 11.22
+      },
+      "S": {
+       "retainedVertices": 129,
+       "segments": 96,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": null,
+       "retention33Pct": 17.97
+      }
+     }
+    },
+    {
+     "site": "Marsh Island",
+     "lines": 72,
+     "sourceVertices": 2052,
+     "segments": 186,
+     "segmentsReplacingMoreThanOneEdge": 182,
+     "breakingFootprintCondition": 84,
+     "breakingPctOfSegments": 45.16,
+     "breakingPctOfMultiEdge": 46.15,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 1,
+     "differsPctOfSegments": 0.54,
+     "lowerSupport": 0,
+     "addedProvenanceType": 1,
+     "addedChannel": 1,
+     "medianDropInMeasuredSupport": null,
+     "segmentsWithLowerMeasuredSupport": 0,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.738,
+       "qualifyingKm": 0.011,
+       "acceptedCompleteSourceKm": 0.002,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 16.47,
+       "retentionFootprintClosedPct": 16.47
+      },
+      "66": {
+       "scoredKm": 0.738,
+       "qualifyingKm": 0.007,
+       "acceptedCompleteSourceKm": 0.001,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 16.63,
+       "retentionFootprintClosedPct": 16.63
+      }
+     },
+     "operators": {
+      "DP": {
+       "retainedVertices": 258,
+       "segments": 186,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 16.63,
+       "retention33Pct": 16.47
+      },
+      "U": {
+       "retainedVertices": 258,
+       "segments": 186,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 16.63,
+       "retention33Pct": 16.47
+      },
+      "S": {
+       "retainedVertices": 411,
+       "segments": 339,
+       "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+       "singleSourceEdgesBreakingIt": 0,
+       "retention66Pct": 16.63,
+       "retention33Pct": 22.23
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "lines": 237,
+    "sourceVertices": 3452,
+    "segments": 494,
+    "segmentsReplacingMoreThanOneEdge": 462,
+    "breakingFootprintCondition": 181,
+    "breakingPctOfSegments": 36.64,
+    "breakingPctOfMultiEdge": 39.18,
+    "crossingUnsupportedBlock": 0,
+    "footprintClosedRecordDiffers": 8,
+    "differsPctOfSegments": 1.62,
+    "lowerSupport": 4,
+    "addedProvenanceType": 4,
+    "addedChannel": 4,
+    "medianDropInMeasuredSupport": 24.5,
+    "segmentsWithLowerMeasuredSupport": 2,
+    "cellBasedChordsOverUnsupportedCell": 0,
+    "query": {
+     "33": {
+      "scoredKm": 1.634,
+      "qualifyingKm": 0.311,
+      "acceptedCompleteSourceKm": 0.242,
+      "acceptedThenRejectedM": 7.92,
+      "acceptedThenRejectedPerKm": 4.84,
+      "retentionCompleteSourcePct": 77.66,
+      "retentionFootprintClosedPct": 75.11
+     },
+     "66": {
+      "scoredKm": 1.634,
+      "qualifyingKm": 0.06,
+      "acceptedCompleteSourceKm": 0.007,
+      "acceptedThenRejectedM": 0,
+      "acceptedThenRejectedPerKm": 0,
+      "retentionCompleteSourcePct": 12.42,
+      "retentionFootprintClosedPct": 12.42
+     }
+    },
+    "operators": {
+     "DP": {
+      "retainedVertices": 731,
+      "segments": 494,
+      "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+      "singleSourceEdgesBreakingIt": 0,
+      "retention66Pct": 12.42,
+      "retention33Pct": 77.66
+     },
+     "U": {
+      "retainedVertices": 731,
+      "segments": 494,
+      "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+      "singleSourceEdgesBreakingIt": 0,
+      "retention66Pct": 12.42,
+      "retention33Pct": 77.66
+     },
+     "S": {
+      "retainedVertices": 1048,
+      "segments": 811,
+      "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+      "singleSourceEdgesBreakingIt": 0,
+      "retention66Pct": 26.74,
+      "retention33Pct": 81.81
+     }
+    }
+   }
+  },
+  "fourCropsChain": {
+   "perSite": [
+    {
+     "site": "White Sands",
+     "lines": 43,
+     "sourceVertices": 866,
+     "segments": 79,
+     "segmentsReplacingMoreThanOneEdge": 79,
+     "breakingFootprintCondition": 36,
+     "breakingPctOfSegments": 45.57,
+     "breakingPctOfMultiEdge": 45.57,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 1,
+     "differsPctOfSegments": 1.27,
+     "lowerSupport": 1,
+     "addedProvenanceType": 0,
+     "addedChannel": 0,
+     "medianDropInMeasuredSupport": 41,
+     "segmentsWithLowerMeasuredSupport": 1,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.283,
+       "qualifyingKm": 0.228,
+       "acceptedCompleteSourceKm": 0.206,
+       "acceptedThenRejectedM": 7.75,
+       "acceptedThenRejectedPerKm": 27.45,
+       "retentionCompleteSourcePct": 90.44,
+       "retentionFootprintClosedPct": 87.04
+      },
+      "66": {
+       "scoredKm": 0.283,
+       "qualifyingKm": 0.036,
+       "acceptedCompleteSourceKm": 0.005,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 13.89,
+       "retentionFootprintClosedPct": 13.89
+      }
+     }
+    },
+    {
+     "site": "Estonia Tava",
+     "lines": 89,
+     "sourceVertices": 1400,
+     "segments": 170,
+     "segmentsReplacingMoreThanOneEdge": 170,
+     "breakingFootprintCondition": 63,
+     "breakingPctOfSegments": 37.06,
+     "breakingPctOfMultiEdge": 37.06,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 6,
+     "differsPctOfSegments": 3.53,
+     "lowerSupport": 2,
+     "addedProvenanceType": 4,
+     "addedChannel": 4,
+     "medianDropInMeasuredSupport": null,
+     "segmentsWithLowerMeasuredSupport": 0,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.418,
+       "qualifyingKm": 0.038,
+       "acceptedCompleteSourceKm": 0.021,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 54.7,
+       "retentionFootprintClosedPct": 54.7
+      },
+      "66": {
+       "scoredKm": 0.418,
+       "qualifyingKm": 0,
+       "acceptedCompleteSourceKm": 0,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": null,
+       "retentionFootprintClosedPct": null
+      }
+     }
+    },
+    {
+     "site": "StREAM",
+     "lines": 33,
+     "sourceVertices": 534,
+     "segments": 54,
+     "segmentsReplacingMoreThanOneEdge": 54,
+     "breakingFootprintCondition": 26,
+     "breakingPctOfSegments": 48.15,
+     "breakingPctOfMultiEdge": 48.15,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 2,
+     "differsPctOfSegments": 3.7,
+     "lowerSupport": 2,
+     "addedProvenanceType": 0,
+     "addedChannel": 0,
+     "medianDropInMeasuredSupport": null,
+     "segmentsWithLowerMeasuredSupport": 0,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.156,
+       "qualifyingKm": 0.011,
+       "acceptedCompleteSourceKm": 0.002,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 15.09,
+       "retentionFootprintClosedPct": 15.09
+      },
+      "66": {
+       "scoredKm": 0.156,
+       "qualifyingKm": 0,
+       "acceptedCompleteSourceKm": 0,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": null,
+       "retentionFootprintClosedPct": null
+      }
+     }
+    },
+    {
+     "site": "Marsh Island",
+     "lines": 72,
+     "sourceVertices": 4104,
+     "segments": 181,
+     "segmentsReplacingMoreThanOneEdge": 181,
+     "breakingFootprintCondition": 85,
+     "breakingPctOfSegments": 46.96,
+     "breakingPctOfMultiEdge": 46.96,
+     "crossingUnsupportedBlock": 0,
+     "footprintClosedRecordDiffers": 1,
+     "differsPctOfSegments": 0.55,
+     "lowerSupport": 0,
+     "addedProvenanceType": 1,
+     "addedChannel": 1,
+     "medianDropInMeasuredSupport": null,
+     "segmentsWithLowerMeasuredSupport": 0,
+     "cellBasedChordsOverUnsupportedCell": 0,
+     "query": {
+      "33": {
+       "scoredKm": 0.733,
+       "qualifyingKm": 0.008,
+       "acceptedCompleteSourceKm": 0.002,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 20.4,
+       "retentionFootprintClosedPct": 20.4
+      },
+      "66": {
+       "scoredKm": 0.733,
+       "qualifyingKm": 0.006,
+       "acceptedCompleteSourceKm": 0.001,
+       "acceptedThenRejectedM": 0,
+       "acceptedThenRejectedPerKm": 0,
+       "retentionCompleteSourcePct": 21.58,
+       "retentionFootprintClosedPct": 21.58
+      }
+     }
+    }
+   ],
+   "pooled": {
+    "lines": 237,
+    "sourceVertices": 6904,
+    "segments": 484,
+    "segmentsReplacingMoreThanOneEdge": 484,
+    "breakingFootprintCondition": 210,
+    "breakingPctOfSegments": 43.39,
+    "breakingPctOfMultiEdge": 43.39,
+    "crossingUnsupportedBlock": 0,
+    "footprintClosedRecordDiffers": 10,
+    "differsPctOfSegments": 2.07,
+    "lowerSupport": 5,
+    "addedProvenanceType": 5,
+    "addedChannel": 5,
+    "medianDropInMeasuredSupport": 41,
+    "segmentsWithLowerMeasuredSupport": 1,
+    "cellBasedChordsOverUnsupportedCell": 0,
+    "query": {
+     "33": {
+      "scoredKm": 1.59,
+      "qualifyingKm": 0.286,
+      "acceptedCompleteSourceKm": 0.231,
+      "acceptedThenRejectedM": 7.75,
+      "acceptedThenRejectedPerKm": 4.88,
+      "retentionCompleteSourcePct": 80.67,
+      "retentionFootprintClosedPct": 77.96
+     },
+     "66": {
+      "scoredKm": 1.59,
+      "qualifyingKm": 0.042,
+      "acceptedCompleteSourceKm": 0.006,
+      "acceptedThenRejectedM": 0,
+      "acceptedThenRejectedPerKm": 0,
+      "retentionCompleteSourcePct": 14.95,
+      "retentionFootprintClosedPct": 14.95
+     }
+    }
+   }
+  },
+  "sample": {
+   "crops": 60,
+   "pooled": {
+    "lines": 8573,
+    "sourceVertices": 97644,
+    "segments": 14058,
+    "segmentsReplacingMoreThanOneEdge": 12776,
+    "breakingFootprintCondition": 5680,
+    "breakingPctOfSegments": 40.4,
+    "breakingPctOfMultiEdge": 44.46,
+    "crossingUnsupportedBlock": 0,
+    "footprintClosedRecordDiffers": 359,
+    "differsPctOfSegments": 2.55,
+    "lowerSupport": 279,
+    "addedProvenanceType": 81,
+    "addedChannel": 81,
+    "medianDropInMeasuredSupport": 19,
+    "segmentsWithLowerMeasuredSupport": 189,
+    "cellBasedChordsOverUnsupportedCell": 0,
+    "query": {
+     "33": {
+      "scoredKm": 68.729,
+      "qualifyingKm": 18.71,
+      "acceptedCompleteSourceKm": 11.807,
+      "acceptedThenRejectedM": 638.39,
+      "acceptedThenRejectedPerKm": 9.29,
+      "retentionCompleteSourcePct": 63.11,
+      "retentionFootprintClosedPct": 59.69
+     },
+     "66": {
+      "scoredKm": 68.729,
+      "qualifyingKm": 3.934,
+      "acceptedCompleteSourceKm": 1.755,
+      "acceptedThenRejectedM": 67.26,
+      "acceptedThenRejectedPerKm": 0.98,
+      "retentionCompleteSourcePct": 44.61,
+      "retentionFootprintClosedPct": 42.9
+     }
+    },
+    "operators": {
+     "DP": {
+      "retainedVertices": 22631,
+      "segments": 14058,
+      "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+      "singleSourceEdgesBreakingIt": 0,
+      "retention66Pct": 44.61,
+      "retention33Pct": 63.11
+     },
+     "U": {
+      "retainedVertices": 22631,
+      "segments": 14058,
+      "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+      "singleSourceEdgesBreakingIt": 0,
+      "retention66Pct": 44.61,
+      "retention33Pct": 63.11
+     },
+     "S": {
+      "retainedVertices": 36057,
+      "segments": 27484,
+      "multiEdgeSegmentsStillBreakingOwnCondition": 0,
+      "singleSourceEdgesBreakingIt": 1,
+      "retention66Pct": 48.72,
+      "retention33Pct": 67.37
+     }
+    }
+   },
+   "cropsBreaking": 59,
+   "cropsWhereRecordDiffers": 52
+  },
+  "sampleChain": {
+   "crops": 60,
+   "pooled": {
+    "lines": 8573,
+    "sourceVertices": 195288,
+    "segments": 13572,
+    "segmentsReplacingMoreThanOneEdge": 13572,
+    "breakingFootprintCondition": 5933,
+    "breakingPctOfSegments": 43.72,
+    "breakingPctOfMultiEdge": 43.72,
+    "crossingUnsupportedBlock": 0,
+    "footprintClosedRecordDiffers": 366,
+    "differsPctOfSegments": 2.7,
+    "lowerSupport": 290,
+    "addedProvenanceType": 77,
+    "addedChannel": 77,
+    "medianDropInMeasuredSupport": 19,
+    "segmentsWithLowerMeasuredSupport": 192,
+    "cellBasedChordsOverUnsupportedCell": 0,
+    "query": {
+     "33": {
+      "scoredKm": 67.561,
+      "qualifyingKm": 16.562,
+      "acceptedCompleteSourceKm": 11.675,
+      "acceptedThenRejectedM": 650.37,
+      "acceptedThenRejectedPerKm": 9.63,
+      "retentionCompleteSourcePct": 70.49,
+      "retentionFootprintClosedPct": 66.57
+     },
+     "66": {
+      "scoredKm": 67.561,
+      "qualifyingKm": 3.285,
+      "acceptedCompleteSourceKm": 1.747,
+      "acceptedThenRejectedM": 75.75,
+      "acceptedThenRejectedPerKm": 1.12,
+      "retentionCompleteSourcePct": 53.19,
+      "retentionFootprintClosedPct": 50.89
+     }
+    }
+   }
+  }
+ },
+ "fixture": {
+  "sourceEdgesOverUnsupportedBlock": 0,
+  "dpSegments": 1,
+  "dpSegmentsOverUnsupportedBlock": 1,
+  "uSegments": 2,
+  "uSegmentsOverUnsupportedBlock": 0,
+  "sSegments": 2,
+  "sSegmentsBreaking": 0
+ },
+ "checks": {
+  "operatorsMeetTheirOwnCondition": true,
+  "fixtureDetectedAndSplit": true,
+  "publishedCellBasedCountReproduced": true
+ }
+}

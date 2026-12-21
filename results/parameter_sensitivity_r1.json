@@ -1,0 +1,1072 @@
+{
+ "driver": "sensitivity of the sample results to parameters; the sample under one fixed evidence standard",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D17 and D18",
+ "crops": 60,
+ "bootstrap": {
+  "replicates": 2000,
+  "generator": "xorshift32",
+  "seed": 20261220,
+  "unit": "whole crops"
+ },
+ "pooledMedianOfCropMedianCounts": 2,
+ "cropMedianCounts": {
+  "min": 1,
+  "q1": 1,
+  "median": 2,
+  "q3": 4.25,
+  "max": 15
+ },
+ "checks": {
+  "baselineReproducesD4D5D8": true,
+  "cellSpacingReproducesD8": true,
+  "twoCellReproducesD8": true,
+  "ecdpNoPromotionNoFalseAcceptance": true,
+  "betaReproducesModuleField": true
+ },
+ "rows": [
+  {
+   "id": "baseline",
+   "setting": "as published",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 20.6,
+   "q1Pct": 13.5,
+   "q3Pct": 33.1,
+   "median95": {
+    "lo": 17.8,
+    "hi": 26.1,
+    "defined": 2000
+   },
+   "spans": 14058,
+   "pooledPromotionPct": 28,
+   "pooledProvenanceLossPct": 6.4,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 20.94,
+   "endpointFalseAccept95": {
+    "lo": 4.69,
+    "hi": 42.85,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.12,
+   "endpointRetention95": {
+    "lo": 49.22,
+    "hi": 73.67,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.61,
+   "ecdpRetention95": {
+    "lo": 33.97,
+    "hi": 50.77,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.51,
+   "retentionDifference95": {
+    "lo": -24.6,
+    "hi": -13.43,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "nt_half",
+   "setting": "n_t half the crop median",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.4,
+   "q1Pct": 13.4,
+   "q3Pct": 35.2,
+   "median95": {
+    "lo": 18.2,
+    "hi": 26.1,
+    "defined": 2000
+   },
+   "spans": 14563,
+   "pooledPromotionPct": 29.7,
+   "pooledProvenanceLossPct": 6.4,
+   "scoredKm": 68.73,
+   "qualifyingKm": 8.08,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 19.06,
+   "endpointFalseAccept95": {
+    "lo": 3.43,
+    "hi": 40.04,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 86.09,
+   "endpointRetention95": {
+    "lo": 60.59,
+    "hi": 92.28,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 74.06,
+   "ecdpRetention95": {
+    "lo": 49.71,
+    "hi": 82.41,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -12.03,
+   "retentionDifference95": {
+    "lo": -15.49,
+    "hi": -6.31,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "nt_double",
+   "setting": "n_t twice the crop median",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 18.8,
+   "q1Pct": 12,
+   "q3Pct": 29.8,
+   "median95": {
+    "lo": 16.3,
+    "hi": 22.5,
+    "defined": 2000
+   },
+   "spans": 11134,
+   "pooledPromotionPct": 25.4,
+   "pooledProvenanceLossPct": 8.1,
+   "scoredKm": 68.73,
+   "qualifyingKm": 0.11,
+   "cropsWithQualifyingLength": 7,
+   "cropsWithFalseAcceptance": 3,
+   "endpointFalseAcceptPerKm": 0.28,
+   "endpointFalseAccept95": {
+    "lo": 0,
+    "hi": 0.71,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 44.09,
+   "endpointRetention95": {
+    "lo": 7.6,
+    "hi": 50.27,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 33.39,
+   "ecdpRetention95": {
+    "lo": 0,
+    "hi": 41.94,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -10.7,
+   "retentionDifference95": {
+    "lo": -33.47,
+    "hi": 0,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "h0",
+   "setting": "h = 0",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 20.7,
+   "q1Pct": 12.2,
+   "q3Pct": 30.5,
+   "median95": {
+    "lo": 18.2,
+    "hi": 25.2,
+    "defined": 2000
+   },
+   "spans": 16465,
+   "pooledPromotionPct": 27.3,
+   "pooledProvenanceLossPct": 8.9,
+   "scoredKm": 68.73,
+   "qualifyingKm": 25.07,
+   "cropsWithQualifyingLength": 59,
+   "cropsWithFalseAcceptance": 47,
+   "endpointFalseAcceptPerKm": 103.43,
+   "endpointFalseAccept95": {
+    "lo": 74.28,
+    "hi": 129.67,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 80.96,
+   "endpointRetention95": {
+    "lo": 74.62,
+    "hi": 85.55,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 61.76,
+   "ecdpRetention95": {
+    "lo": 53.85,
+    "hi": 67.58,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -19.19,
+   "retentionDifference95": {
+    "lo": -22.11,
+    "hi": -16.5,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "h1",
+   "setting": "h = 1",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.9,
+   "q1Pct": 13.9,
+   "q3Pct": 34.3,
+   "median95": {
+    "lo": 19.7,
+    "hi": 26.2,
+    "defined": 2000
+   },
+   "spans": 15687,
+   "pooledPromotionPct": 29.7,
+   "pooledProvenanceLossPct": 6,
+   "scoredKm": 68.73,
+   "qualifyingKm": 12.63,
+   "cropsWithQualifyingLength": 47,
+   "cropsWithFalseAcceptance": 39,
+   "endpointFalseAcceptPerKm": 46.03,
+   "endpointFalseAccept95": {
+    "lo": 28.3,
+    "hi": 67.51,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 67.86,
+   "endpointRetention95": {
+    "lo": 56.35,
+    "hi": 76.48,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 51.03,
+   "ecdpRetention95": {
+    "lo": 40.96,
+    "hi": 58.95,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -16.83,
+   "retentionDifference95": {
+    "lo": -18.88,
+    "hi": -14.12,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "h6",
+   "setting": "h = 6",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 20,
+   "q1Pct": 12,
+   "q3Pct": 31.8,
+   "median95": {
+    "lo": 17.5,
+    "hi": 25,
+    "defined": 2000
+   },
+   "spans": 12053,
+   "pooledPromotionPct": 26.9,
+   "pooledProvenanceLossPct": 7.6,
+   "scoredKm": 68.73,
+   "qualifyingKm": 0.68,
+   "cropsWithQualifyingLength": 6,
+   "cropsWithFalseAcceptance": 3,
+   "endpointFalseAcceptPerKm": 3.49,
+   "endpointFalseAccept95": {
+    "lo": 0,
+    "hi": 9.23,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 45.25,
+   "endpointRetention95": {
+    "lo": 22.67,
+    "hi": 54.34,
+    "defined": 1994
+   },
+   "ecdpRetentionPct": 30.75,
+   "ecdpRetention95": {
+    "lo": 22.67,
+    "hi": 33.75,
+    "defined": 1994
+   },
+   "retentionDifferencePoints": -14.49,
+   "retentionDifference95": {
+    "lo": -23.1,
+    "hi": 0,
+    "defined": 1994
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "rho05",
+   "setting": "rho* = 0.5",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.9,
+   "q1Pct": 15.5,
+   "q3Pct": 33.4,
+   "median95": {
+    "lo": 19.9,
+    "hi": 26.3,
+    "defined": 2000
+   },
+   "spans": 13883,
+   "pooledPromotionPct": 28.2,
+   "pooledProvenanceLossPct": 6.9,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 20.87,
+   "endpointFalseAccept95": {
+    "lo": 4.68,
+    "hi": 42.85,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.16,
+   "endpointRetention95": {
+    "lo": 49.23,
+    "hi": 73.68,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.69,
+   "ecdpRetention95": {
+    "lo": 34.06,
+    "hi": 50.83,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.48,
+   "retentionDifference95": {
+    "lo": -24.58,
+    "hi": -13.3,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "rho2",
+   "setting": "rho* = 2.0",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 18.9,
+   "q1Pct": 12.1,
+   "q3Pct": 31,
+   "median95": {
+    "lo": 16,
+    "hi": 23.1,
+    "defined": 2000
+   },
+   "spans": 14264,
+   "pooledPromotionPct": 27.1,
+   "pooledProvenanceLossPct": 6.1,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 21.19,
+   "endpointFalseAccept95": {
+    "lo": 4.96,
+    "hi": 43.44,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.18,
+   "endpointRetention95": {
+    "lo": 49.37,
+    "hi": 73.81,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.53,
+   "ecdpRetention95": {
+    "lo": 33.84,
+    "hi": 50.76,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.65,
+   "retentionDifference95": {
+    "lo": -24.74,
+    "hi": -13.65,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "beta04",
+   "setting": "beta = 0.4",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 18.9,
+   "q1Pct": 12.1,
+   "q3Pct": 31,
+   "median95": {
+    "lo": 16,
+    "hi": 23.1,
+    "defined": 2000
+   },
+   "spans": 14264,
+   "pooledPromotionPct": 26.9,
+   "pooledProvenanceLossPct": 6.1,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 21.19,
+   "endpointFalseAccept95": {
+    "lo": 4.96,
+    "hi": 43.44,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.18,
+   "endpointRetention95": {
+    "lo": 49.37,
+    "hi": 73.81,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.53,
+   "ecdpRetention95": {
+    "lo": 33.84,
+    "hi": 50.76,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.65,
+   "retentionDifference95": {
+    "lo": -24.74,
+    "hi": -13.65,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "beta10",
+   "setting": "beta = 1.0",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.6,
+   "q1Pct": 13.8,
+   "q3Pct": 31.8,
+   "median95": {
+    "lo": 18.4,
+    "hi": 25.9,
+    "defined": 2000
+   },
+   "spans": 13994,
+   "pooledPromotionPct": 27.9,
+   "pooledProvenanceLossPct": 6.7,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 20.87,
+   "endpointFalseAccept95": {
+    "lo": 4.68,
+    "hi": 42.85,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.12,
+   "endpointRetention95": {
+    "lo": 49.12,
+    "hi": 73.64,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.64,
+   "ecdpRetention95": {
+    "lo": 33.97,
+    "hi": 50.8,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.48,
+   "retentionDifference95": {
+    "lo": -24.58,
+    "hi": -13.3,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "guard",
+   "setting": "directional guard on (gamma = 0.5 one-sided)",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 20.8,
+   "q1Pct": 13.8,
+   "q3Pct": 33.5,
+   "median95": {
+    "lo": 17.4,
+    "hi": 26.1,
+    "defined": 2000
+   },
+   "spans": 14048,
+   "pooledPromotionPct": 28.1,
+   "pooledProvenanceLossPct": 6.4,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 20.68,
+   "endpointFalseAccept95": {
+    "lo": 4.41,
+    "hi": 42.67,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.06,
+   "endpointRetention95": {
+    "lo": 49.08,
+    "hi": 73.59,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.62,
+   "ecdpRetention95": {
+    "lo": 33.97,
+    "hi": 50.77,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.44,
+   "retentionDifference95": {
+    "lo": -24.53,
+    "hi": -13.19,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "cut2575",
+   "setting": "cut-offs 25 and 75",
+   "queryThreshold": 75,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 21.6,
+   "q1Pct": 13.7,
+   "q3Pct": 36.2,
+   "median95": {
+    "lo": 19.4,
+    "hi": 25.8,
+    "defined": 2000
+   },
+   "spans": 14454,
+   "pooledPromotionPct": 29.9,
+   "pooledProvenanceLossPct": 6,
+   "scoredKm": 68.73,
+   "qualifyingKm": 1.66,
+   "cropsWithQualifyingLength": 11,
+   "cropsWithFalseAcceptance": 8,
+   "endpointFalseAcceptPerKm": 12.59,
+   "endpointFalseAccept95": {
+    "lo": 0.79,
+    "hi": 30.97,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 53.56,
+   "endpointRetention95": {
+    "lo": 37.75,
+    "hi": 61.57,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 33.62,
+   "ecdpRetention95": {
+    "lo": 25.69,
+    "hi": 37.3,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -19.95,
+   "retentionDifference95": {
+    "lo": -24.84,
+    "hi": -10.74,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "cut4060",
+   "setting": "cut-offs 40 and 60",
+   "queryThreshold": 60,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 19.2,
+   "q1Pct": 13.5,
+   "q3Pct": 31.3,
+   "median95": {
+    "lo": 17.3,
+    "hi": 25.4,
+    "defined": 2000
+   },
+   "spans": 13904,
+   "pooledPromotionPct": 27.1,
+   "pooledProvenanceLossPct": 6.8,
+   "scoredKm": 68.73,
+   "qualifyingKm": 6.25,
+   "cropsWithQualifyingLength": 26,
+   "cropsWithFalseAcceptance": 14,
+   "endpointFalseAcceptPerKm": 25.1,
+   "endpointFalseAccept95": {
+    "lo": 8.74,
+    "hi": 45.05,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 70.91,
+   "endpointRetention95": {
+    "lo": 51.31,
+    "hi": 79.17,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 52.93,
+   "ecdpRetention95": {
+    "lo": 38.32,
+    "hi": 59.8,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -17.98,
+   "retentionDifference95": {
+    "lo": -20.75,
+    "hi": -11.71,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "interval05",
+   "setting": "contour interval 0.5 m",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 58,
+   "medianPct": 18.7,
+   "q1Pct": 13,
+   "q3Pct": 30.8,
+   "median95": {
+    "lo": 16.6,
+    "hi": 24.4,
+    "defined": 2000
+   },
+   "spans": 27598,
+   "pooledPromotionPct": 28,
+   "pooledProvenanceLossPct": 6.3,
+   "scoredKm": 134.64,
+   "qualifyingKm": 7.75,
+   "cropsWithQualifyingLength": 22,
+   "cropsWithFalseAcceptance": 15,
+   "endpointFalseAcceptPerKm": 20,
+   "endpointFalseAccept95": {
+    "lo": 3.87,
+    "hi": 41.31,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.89,
+   "endpointRetention95": {
+    "lo": 47.66,
+    "hi": 74.64,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 45.17,
+   "ecdpRetention95": {
+    "lo": 34.31,
+    "hi": 51.57,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.72,
+   "retentionDifference95": {
+    "lo": -24.32,
+    "hi": -12.91,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "cellSpacing",
+   "setting": "cell matched to point spacing",
+   "queryThreshold": 66,
+   "cropsScored": 58,
+   "cropsWithPromotion": 56,
+   "cropsWithAtLeast20Spans": 52,
+   "medianPct": 23.9,
+   "q1Pct": 14,
+   "q3Pct": 34.2,
+   "median95": {
+    "lo": 18.4,
+    "hi": 30.5,
+    "defined": 2000
+   },
+   "spans": 12336,
+   "pooledPromotionPct": 30.3,
+   "pooledProvenanceLossPct": 6.6,
+   "scoredKm": 62.7,
+   "qualifyingKm": 3.94,
+   "cropsWithQualifyingLength": 22,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 22.95,
+   "endpointFalseAccept95": {
+    "lo": 5.22,
+    "hi": 47.01,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 65.08,
+   "endpointRetention95": {
+    "lo": 49.18,
+    "hi": 73.61,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.59,
+   "ecdpRetention95": {
+    "lo": 33.97,
+    "hi": 50.74,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -20.49,
+   "retentionDifference95": {
+    "lo": -24.6,
+    "hi": -13.42,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0,
+   "cellSizesM": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "tol2",
+   "setting": "two-cell tolerance",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 33.6,
+   "q1Pct": 24.4,
+   "q3Pct": 42.5,
+   "median95": {
+    "lo": 28.8,
+    "hi": 38.4,
+    "defined": 2000
+   },
+   "spans": 10525,
+   "pooledPromotionPct": 37.6,
+   "pooledProvenanceLossPct": 8.3,
+   "scoredKm": 68.73,
+   "qualifyingKm": 3.93,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 12,
+   "endpointFalseAcceptPerKm": 22.7,
+   "endpointFalseAccept95": {
+    "lo": 5.79,
+    "hi": 45.77,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 66.4,
+   "endpointRetention95": {
+    "lo": 50.96,
+    "hi": 74.91,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 44.46,
+   "ecdpRetention95": {
+    "lo": 33.52,
+    "hi": 50.64,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -21.94,
+   "retentionDifference95": {
+    "lo": -25.97,
+    "hi": -15.49,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0
+  },
+  {
+   "id": "fixed1",
+   "setting": "n_t = 1 for every crop",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.4,
+   "q1Pct": 13.4,
+   "q3Pct": 35.8,
+   "median95": {
+    "lo": 18.9,
+    "hi": 26.1,
+    "defined": 2000
+   },
+   "spans": 13779,
+   "pooledPromotionPct": 29.2,
+   "pooledProvenanceLossPct": 6.7,
+   "scoredKm": 68.73,
+   "qualifyingKm": 8.38,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 21.24,
+   "endpointFalseAccept95": {
+    "lo": 4.95,
+    "hi": 44.17,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 87.81,
+   "endpointRetention95": {
+    "lo": 62.23,
+    "hi": 94.39,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 76.37,
+   "ecdpRetention95": {
+    "lo": 47.94,
+    "hi": 87.08,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -11.45,
+   "retentionDifference95": {
+    "lo": -17.16,
+    "hi": -6.19,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0,
+   "fixedTargetCount": 1,
+   "cropsWithMedianCountBelowTarget": 0
+  },
+  {
+   "id": "fixed2",
+   "setting": "n_t = 2 for every crop",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.4,
+   "q1Pct": 13.4,
+   "q3Pct": 35.8,
+   "median95": {
+    "lo": 18.9,
+    "hi": 26.1,
+    "defined": 2000
+   },
+   "spans": 13779,
+   "pooledPromotionPct": 29.2,
+   "pooledProvenanceLossPct": 6.7,
+   "scoredKm": 68.73,
+   "qualifyingKm": 8.38,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 21.24,
+   "endpointFalseAccept95": {
+    "lo": 4.95,
+    "hi": 44.17,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 87.81,
+   "endpointRetention95": {
+    "lo": 62.23,
+    "hi": 94.39,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 76.37,
+   "ecdpRetention95": {
+    "lo": 47.94,
+    "hi": 87.08,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -11.45,
+   "retentionDifference95": {
+    "lo": -17.16,
+    "hi": -6.19,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0,
+   "fixedTargetCount": 2,
+   "cropsWithMedianCountBelowTarget": 16
+  },
+  {
+   "id": "fixed4",
+   "setting": "n_t = 4 for every crop",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 20.5,
+   "q1Pct": 12,
+   "q3Pct": 33.4,
+   "median95": {
+    "lo": 17.9,
+    "hi": 25.2,
+    "defined": 2000
+   },
+   "spans": 12984,
+   "pooledPromotionPct": 28.5,
+   "pooledProvenanceLossPct": 7.3,
+   "scoredKm": 68.73,
+   "qualifyingKm": 8.38,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 12,
+   "endpointFalseAcceptPerKm": 17.09,
+   "endpointFalseAccept95": {
+    "lo": 3.39,
+    "hi": 36.88,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 87.33,
+   "endpointRetention95": {
+    "lo": 60.87,
+    "hi": 94.14,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 76.94,
+   "ecdpRetention95": {
+    "lo": 49.84,
+    "hi": 87.4,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -10.39,
+   "retentionDifference95": {
+    "lo": -15.45,
+    "hi": -5.41,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0,
+   "fixedTargetCount": 4,
+   "cropsWithMedianCountBelowTarget": 42
+  },
+  {
+   "id": "fixed8",
+   "setting": "n_t = 8 for every crop",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 58,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 18.6,
+   "q1Pct": 12,
+   "q3Pct": 31.3,
+   "median95": {
+    "lo": 16.3,
+    "hi": 22.6,
+    "defined": 2000
+   },
+   "spans": 11640,
+   "pooledPromotionPct": 26.7,
+   "pooledProvenanceLossPct": 7.8,
+   "scoredKm": 68.73,
+   "qualifyingKm": 5.22,
+   "cropsWithQualifyingLength": 14,
+   "cropsWithFalseAcceptance": 9,
+   "endpointFalseAcceptPerKm": 11.02,
+   "endpointFalseAccept95": {
+    "lo": 1.19,
+    "hi": 24.32,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 86.88,
+   "endpointRetention95": {
+    "lo": 61.45,
+    "hi": 95.97,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 75.78,
+   "ecdpRetention95": {
+    "lo": 45.39,
+    "hi": 87.63,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -11.1,
+   "retentionDifference95": {
+    "lo": -16.67,
+    "hi": -5.14,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0,
+   "fixedTargetCount": 8,
+   "cropsWithMedianCountBelowTarget": 53
+  },
+  {
+   "id": "fixedPooled",
+   "setting": "n_t = median of the crop medians",
+   "queryThreshold": 66,
+   "cropsScored": 60,
+   "cropsWithPromotion": 59,
+   "cropsWithAtLeast20Spans": 56,
+   "medianPct": 22.4,
+   "q1Pct": 13.4,
+   "q3Pct": 35.8,
+   "median95": {
+    "lo": 18.9,
+    "hi": 26.1,
+    "defined": 2000
+   },
+   "spans": 13779,
+   "pooledPromotionPct": 29.2,
+   "pooledProvenanceLossPct": 6.7,
+   "scoredKm": 68.73,
+   "qualifyingKm": 8.38,
+   "cropsWithQualifyingLength": 21,
+   "cropsWithFalseAcceptance": 13,
+   "endpointFalseAcceptPerKm": 21.24,
+   "endpointFalseAccept95": {
+    "lo": 4.95,
+    "hi": 44.17,
+    "defined": 2000
+   },
+   "endpointRetentionPct": 87.81,
+   "endpointRetention95": {
+    "lo": 62.23,
+    "hi": 94.39,
+    "defined": 2000
+   },
+   "ecdpRetentionPct": 76.37,
+   "ecdpRetention95": {
+    "lo": 47.94,
+    "hi": 87.08,
+    "defined": 2000
+   },
+   "retentionDifferencePoints": -11.45,
+   "retentionDifference95": {
+    "lo": -17.16,
+    "hi": -6.19,
+    "defined": 2000
+   },
+   "ecdpPromotions": 0,
+   "ecdpFalseAcceptM": 0,
+   "fixedTargetCount": 2,
+   "cropsWithMedianCountBelowTarget": 16
+  }
+ ]
+}

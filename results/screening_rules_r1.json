@@ -1,0 +1,3752 @@
+{
+ "driver": "screening under other aggregation rules, with a cost model",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D24",
+ "crops": 60,
+ "bootstrap": {
+  "replicates": 2000,
+  "generator": "xorshift32",
+  "seed": 20261220,
+  "unit": "whole crops"
+ },
+ "definitions": {
+  "precision": "correctly accepted / accepted length",
+  "recall": "correctly accepted / qualifying length",
+  "loss": "c * false acceptance + wrong rejection, m per km of scored line",
+  "breakEvenCostRatio": "(WR_MIN - WR_R) / (FA_R - FA_MIN): MIN has the lower loss when c exceeds it; null when the false acceptances are equal"
+ },
+ "checks": {
+  "endpointAndMinReproduceD5": true,
+  "splitTReproducesD7": true,
+  "minShowsNoFalseAcceptance": true
+ },
+ "profiles": {
+  "REFERENCE": {
+   "33": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 18.71,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 20.56,
+      "accepted95": [
+       11.06,
+       32.99
+      ],
+      "precisionPct": 73.21,
+      "precision95": [
+       63.54,
+       80.29
+      ],
+      "recallPct": 80.44,
+      "recall95": [
+       68.61,
+       88.12
+      ],
+      "falseAcceptPerKm": 80.11,
+      "falseAccept95": [
+       47.3,
+       117.02
+      ],
+      "wrongRejectPerKm": 53.24,
+      "wrongReject95": [
+       39.21,
+       68.4
+      ],
+      "lossPerKm": {
+       "1": 133.36,
+       "2": 213.47,
+       "5": 453.81,
+       "10": 854.38,
+       "20": 1655.52
+      },
+      "loss95": {
+       "1": [
+        92.34,
+        175.95
+       ],
+       "2": [
+        141.95,
+        292.52
+       ],
+       "5": [
+        285.12,
+        643.18
+       ],
+       "10": [
+        522.74,
+        1226.3
+       ],
+       "20": [
+        995.74,
+        2397.93
+       ]
+      },
+      "breakEvenCostRatio": 0.59,
+      "breakEven95": [
+       0.53,
+       0.68
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 11.81,
+      "accepted95": [
+       5.57,
+       20.66
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 63.11,
+      "recall95": [
+       47.99,
+       73.51
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 100.44,
+      "wrongReject95": [
+       74.35,
+       126.56
+      ],
+      "lossPerKm": {
+       "1": 100.44,
+       "2": 100.44,
+       "5": 100.44,
+       "10": 100.44,
+       "20": 100.44
+      },
+      "loss95": {
+       "1": [
+        74.35,
+        126.56
+       ],
+       "2": [
+        74.35,
+        126.56
+       ],
+       "5": [
+        74.35,
+        126.56
+       ],
+       "10": [
+        74.35,
+        126.56
+       ],
+       "20": [
+        74.35,
+        126.56
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 16.15,
+      "accepted95": [
+       8.28,
+       27.07
+      ],
+      "precisionPct": 85.59,
+      "precision95": [
+       75.88,
+       92.46
+      ],
+      "recallPct": 73.86,
+      "recall95": [
+       61.25,
+       82.1
+      ],
+      "falseAcceptPerKm": 33.86,
+      "falseAccept95": [
+       13.74,
+       59.26
+      ],
+      "wrongRejectPerKm": 71.16,
+      "wrongReject95": [
+       54.98,
+       87.29
+      ],
+      "lossPerKm": {
+       "1": 105.02,
+       "2": 138.88,
+       "5": 240.44,
+       "10": 409.72,
+       "20": 748.28
+      },
+      "loss95": {
+       "1": [
+        73.62,
+        139.37
+       ],
+       "2": [
+        89.74,
+        196.01
+       ],
+       "5": [
+        133.09,
+        371.89
+       ],
+       "10": [
+        202.24,
+        668.36
+       ],
+       "20": [
+        341.82,
+        1261.08
+       ]
+      },
+      "breakEvenCostRatio": 0.86,
+      "breakEven95": [
+       0.73,
+       1.16
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 11.99,
+      "accepted95": [
+       5.73,
+       20.95
+      ],
+      "precisionPct": 99.91,
+      "precision95": [
+       99.84,
+       99.94
+      ],
+      "recallPct": 64.05,
+      "recall95": [
+       49.23,
+       74.25
+      ],
+      "falseAcceptPerKm": 0.16,
+      "falseAccept95": [
+       0.11,
+       0.22
+      ],
+      "wrongRejectPerKm": 97.86,
+      "wrongReject95": [
+       71.88,
+       123.77
+      ],
+      "lossPerKm": {
+       "1": 98.01,
+       "2": 98.17,
+       "5": 98.64,
+       "10": 99.42,
+       "20": 100.98
+      },
+      "loss95": {
+       "1": [
+        72.02,
+        123.95
+       ],
+       "2": [
+        72.17,
+        124.12
+       ],
+       "5": [
+        72.59,
+        124.63
+       ],
+       "10": [
+        73.3,
+        125.48
+       ],
+       "20": [
+        74.73,
+        127.25
+       ]
+      },
+      "breakEvenCostRatio": 16.53,
+      "breakEven95": [
+       14.88,
+       18.54
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 18.71,
+      "accepted95": [
+       10.85,
+       29.28
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "50": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 11.44,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 9.89,
+      "accepted95": [
+       4.26,
+       17.81
+      ],
+      "precisionPct": 74.91,
+      "precision95": [
+       65.21,
+       80.16
+      ],
+      "recallPct": 64.77,
+      "recall95": [
+       49.82,
+       72.89
+      ],
+      "falseAcceptPerKm": 36.1,
+      "falseAccept95": [
+       20.12,
+       54.08
+      ],
+      "wrongRejectPerKm": 58.64,
+      "wrongReject95": [
+       39.26,
+       78.08
+      ],
+      "lossPerKm": {
+       "1": 94.74,
+       "2": 130.83,
+       "5": 239.13,
+       "10": 419.61,
+       "20": 780.58
+      },
+      "loss95": {
+       "1": [
+        59.88,
+        130.37
+       ],
+       "2": [
+        80.83,
+        184.26
+       ],
+       "5": [
+        141.48,
+        347.08
+       ],
+       "10": [
+        240.57,
+        617.51
+       ],
+       "20": [
+        440.91,
+        1158.08
+       ]
+      },
+      "breakEvenCostRatio": 1.02,
+      "breakEven95": [
+       0.64,
+       1.37
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 4.87,
+      "accepted95": [
+       1.97,
+       8.86
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 42.57,
+      "recall95": [
+       32.82,
+       48.79
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 95.59,
+      "wrongReject95": [
+       58.26,
+       138.58
+      ],
+      "lossPerKm": {
+       "1": 95.59,
+       "2": 95.59,
+       "5": 95.59,
+       "10": 95.59,
+       "20": 95.59
+      },
+      "loss95": {
+       "1": [
+        58.26,
+        138.58
+       ],
+       "2": [
+        58.26,
+        138.58
+       ],
+       "5": [
+        58.26,
+        138.58
+       ],
+       "10": [
+        58.26,
+        138.58
+       ],
+       "20": [
+        58.26,
+        138.58
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 8.59,
+      "accepted95": [
+       3.1,
+       16.52
+      ],
+      "precisionPct": 86.36,
+      "precision95": [
+       82.48,
+       90.88
+      ],
+      "recallPct": 64.88,
+      "recall95": [
+       44.65,
+       75.99
+      ],
+      "falseAcceptPerKm": 17.06,
+      "falseAccept95": [
+       5.83,
+       31.62
+      ],
+      "wrongRejectPerKm": 58.44,
+      "wrongReject95": [
+       39.54,
+       78.74
+      ],
+      "lossPerKm": {
+       "1": 75.5,
+       "2": 92.55,
+       "5": 143.72,
+       "10": 229,
+       "20": 399.55
+      },
+      "loss95": {
+       "1": [
+        50.18,
+        100.93
+       ],
+       "2": [
+        59.14,
+        129.39
+       ],
+       "5": [
+        79.36,
+        223.06
+       ],
+       "10": [
+        110.37,
+        383.5
+       ],
+       "20": [
+        167.59,
+        702.15
+       ]
+      },
+      "breakEvenCostRatio": 2.18,
+      "breakEven95": [
+       1.48,
+       2.69
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 5.35,
+      "accepted95": [
+       2.1,
+       9.87
+      ],
+      "precisionPct": 99.48,
+      "precision95": [
+       99.32,
+       99.78
+      ],
+      "recallPct": 46.51,
+      "recall95": [
+       34.68,
+       53.48
+      ],
+      "falseAcceptPerKm": 0.4,
+      "falseAccept95": [
+       0.08,
+       0.81
+      ],
+      "wrongRejectPerKm": 89.02,
+      "wrongReject95": [
+       55.71,
+       126.91
+      ],
+      "lossPerKm": {
+       "1": 89.42,
+       "2": 89.83,
+       "5": 91.04,
+       "10": 93.05,
+       "20": 97.08
+      },
+      "loss95": {
+       "1": [
+        55.83,
+        127.63
+       ],
+       "2": [
+        55.95,
+        128.28
+       ],
+       "5": [
+        56.39,
+        130.51
+       ],
+       "10": [
+        56.89,
+        134.16
+       ],
+       "20": [
+        58.2,
+        142.51
+       ]
+      },
+      "breakEvenCostRatio": 16.3,
+      "breakEven95": [
+       14.72,
+       20.99
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 9.44,
+      "accepted95": [
+       4.66,
+       15.86
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 82.55,
+      "recall95": [
+       77.92,
+       88.92
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 29.05,
+      "wrongReject95": [
+       12.14,
+       50.52
+      ],
+      "lossPerKm": {
+       "1": 29.05,
+       "2": 29.05,
+       "5": 29.05,
+       "10": 29.05,
+       "20": 29.05
+      },
+      "loss95": {
+       "1": [
+        12.14,
+        50.52
+       ],
+       "2": [
+        12.14,
+        50.52
+       ],
+       "5": [
+        12.14,
+        50.52
+       ],
+       "10": [
+        12.14,
+        50.52
+       ],
+       "20": [
+        12.14,
+        50.52
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "66": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 3.93,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 4,
+      "accepted95": [
+       1.03,
+       8.21
+      ],
+      "precisionPct": 64.03,
+      "precision95": [
+       59.33,
+       72.29
+      ],
+      "recallPct": 65.12,
+      "recall95": [
+       49.22,
+       73.67
+      ],
+      "falseAcceptPerKm": 20.94,
+      "falseAccept95": [
+       4.69,
+       42.85
+      ],
+      "wrongRejectPerKm": 19.96,
+      "wrongReject95": [
+       9.23,
+       32.88
+      ],
+      "lossPerKm": {
+       "1": 40.9,
+       "2": 61.83,
+       "5": 124.64,
+       "10": 229.32,
+       "20": 438.67
+      },
+      "loss95": {
+       "1": [
+        15.4,
+        73.56
+       ],
+       "2": [
+        20.59,
+        116.75
+       ],
+       "5": [
+        34.81,
+        247.34
+       ],
+       "10": [
+        58.83,
+        461.79
+       ],
+       "20": [
+        106.26,
+        888.94
+       ]
+      },
+      "breakEvenCostRatio": 0.56,
+      "breakEven95": [
+       0.51,
+       0.68
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 1.75,
+      "accepted95": [
+       0.49,
+       3.51
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 44.61,
+      "recall95": [
+       33.97,
+       50.77
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 31.7,
+      "wrongReject95": [
+       13.38,
+       54.32
+      ],
+      "lossPerKm": {
+       "1": 31.7,
+       "2": 31.7,
+       "5": 31.7,
+       "10": 31.7,
+       "20": 31.7
+      },
+      "loss95": {
+       "1": [
+        13.38,
+        54.32
+       ],
+       "2": [
+        13.38,
+        54.32
+       ],
+       "5": [
+        13.38,
+        54.32
+       ],
+       "10": [
+        13.38,
+        54.32
+       ],
+       "20": [
+        13.38,
+        54.32
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 2.37,
+      "accepted95": [
+       0.67,
+       4.65
+      ],
+      "precisionPct": 87.47,
+      "precision95": [
+       79.35,
+       95.57
+      ],
+      "recallPct": 52.8,
+      "recall95": [
+       40.59,
+       58.44
+      ],
+      "falseAcceptPerKm": 4.33,
+      "falseAccept95": [
+       0.59,
+       8.94
+      ],
+      "wrongRejectPerKm": 27.01,
+      "wrongReject95": [
+       11.87,
+       45.33
+      ],
+      "lossPerKm": {
+       "1": 31.34,
+       "2": 35.67,
+       "5": 48.65,
+       "10": 70.3,
+       "20": 113.58
+      },
+      "loss95": {
+       "1": [
+        13.26,
+        53.02
+       ],
+       "2": [
+        14.63,
+        61.71
+       ],
+       "5": [
+        17.14,
+        87.11
+       ],
+       "10": [
+        20.43,
+        131.8
+       ],
+       "20": [
+        26.23,
+        218.31
+       ]
+      },
+      "breakEvenCostRatio": 1.08,
+      "breakEven95": [
+       0.79,
+       1.76
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 1.8,
+      "accepted95": [
+       0.51,
+       3.58
+      ],
+      "precisionPct": 99.88,
+      "precision95": [
+       99.84,
+       99.93
+      ],
+      "recallPct": 45.8,
+      "recall95": [
+       35.4,
+       51.81
+      ],
+      "falseAcceptPerKm": 0.03,
+      "falseAccept95": [
+       0.01,
+       0.06
+      ],
+      "wrongRejectPerKm": 31.02,
+      "wrongReject95": [
+       13.14,
+       53.09
+      ],
+      "lossPerKm": {
+       "1": 31.06,
+       "2": 31.09,
+       "5": 31.18,
+       "10": 31.35,
+       "20": 31.67
+      },
+      "loss95": {
+       "1": [
+        13.15,
+        53.14
+       ],
+       "2": [
+        13.16,
+        53.19
+       ],
+       "5": [
+        13.19,
+        53.37
+       ],
+       "10": [
+        13.23,
+        53.68
+       ],
+       "20": [
+        13.35,
+        54.31
+       ]
+      },
+      "breakEvenCostRatio": 20.97,
+      "breakEven95": [
+       17.64,
+       25.16
+      ],
+      "breakEvenDefinedReplicates": 1999
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 3.93,
+      "accepted95": [
+       1.37,
+       7.5
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   }
+  },
+  "EXPONENTIAL": {
+   "33": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 43.77,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 38.15,
+      "accepted95": [
+       25.16,
+       52.85
+      ],
+      "precisionPct": 93.23,
+      "precision95": [
+       89.66,
+       95.7
+      ],
+      "recallPct": 81.26,
+      "recall95": [
+       71.22,
+       88.58
+      ],
+      "falseAcceptPerKm": 37.56,
+      "falseAccept95": [
+       26.54,
+       49.72
+      ],
+      "wrongRejectPerKm": 119.33,
+      "wrongReject95": [
+       81.12,
+       158.78
+      ],
+      "lossPerKm": {
+       "1": 156.89,
+       "2": 194.46,
+       "5": 307.15,
+       "10": 494.97,
+       "20": 870.61
+      },
+      "loss95": {
+       "1": [
+        109.22,
+        205.2
+       ],
+       "2": [
+        137.15,
+        252.51
+       ],
+       "5": [
+        218.41,
+        397.27
+       ],
+       "10": [
+        354.65,
+        644.52
+       ],
+       "20": [
+        619.55,
+        1136.92
+       ]
+      },
+      "breakEvenCostRatio": 2.5,
+      "breakEven95": [
+       1.88,
+       3.4
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 29.12,
+      "accepted95": [
+       17.57,
+       42.95
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 66.53,
+      "recall95": [
+       53.56,
+       77.74
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 213.14,
+      "wrongReject95": [
+       150.11,
+       272.6
+      ],
+      "lossPerKm": {
+       "1": 213.14,
+       "2": 213.14,
+       "5": 213.14,
+       "10": 213.14,
+       "20": 213.14
+      },
+      "loss95": {
+       "1": [
+        150.11,
+        272.6
+       ],
+       "2": [
+        150.11,
+        272.6
+       ],
+       "5": [
+        150.11,
+        272.6
+       ],
+       "10": [
+        150.11,
+        272.6
+       ],
+       "20": [
+        150.11,
+        272.6
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 29.12,
+      "accepted95": [
+       17.57,
+       42.95
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 66.53,
+      "recall95": [
+       53.56,
+       77.74
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 213.14,
+      "wrongReject95": [
+       150.11,
+       272.6
+      ],
+      "lossPerKm": {
+       "1": 213.14,
+       "2": 213.14,
+       "5": 213.14,
+       "10": 213.14,
+       "20": 213.14
+      },
+      "loss95": {
+       "1": [
+        150.11,
+        272.6
+       ],
+       "2": [
+        150.11,
+        272.6
+       ],
+       "5": [
+        150.11,
+        272.6
+       ],
+       "10": [
+        150.11,
+        272.6
+       ],
+       "20": [
+        150.11,
+        272.6
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     },
+     "SHARE-90": {
+      "acceptedKm": 31.24,
+      "accepted95": [
+       19.21,
+       45.42
+      ],
+      "precisionPct": 99.63,
+      "precision95": [
+       99.37,
+       99.84
+      ],
+      "recallPct": 71.11,
+      "recall95": [
+       58.05,
+       81.3
+      ],
+      "falseAcceptPerKm": 1.67,
+      "falseAccept95": [
+       0.76,
+       2.8
+      ],
+      "wrongRejectPerKm": 183.96,
+      "wrongReject95": [
+       128.93,
+       239.83
+      ],
+      "lossPerKm": {
+       "1": 185.63,
+       "2": 187.3,
+       "5": 192.31,
+       "10": 200.66,
+       "20": 217.36
+      },
+      "loss95": {
+       "1": [
+        130.16,
+        241.34
+       ],
+       "2": [
+        131.51,
+        243.33
+       ],
+       "5": [
+        135,
+        249.05
+       ],
+       "10": [
+        141.42,
+        259.4
+       ],
+       "20": [
+        152.18,
+        279.17
+       ]
+      },
+      "breakEvenCostRatio": 17.47,
+      "breakEven95": [
+       16.12,
+       19.17
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 43.77,
+      "accepted95": [
+       30.47,
+       58.23
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "50": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 29.39,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 26.62,
+      "accepted95": [
+       14.53,
+       41.57
+      ],
+      "precisionPct": 90.17,
+      "precision95": [
+       84.76,
+       93.97
+      ],
+      "recallPct": 81.66,
+      "recall95": [
+       69.65,
+       89.63
+      ],
+      "falseAcceptPerKm": 38.09,
+      "falseAccept95": [
+       22.8,
+       56.87
+      ],
+      "wrongRejectPerKm": 78.42,
+      "wrongReject95": [
+       49.06,
+       113.46
+      ],
+      "lossPerKm": {
+       "1": 116.5,
+       "2": 154.59,
+       "5": 268.85,
+       "10": 459.27,
+       "20": 840.13
+      },
+      "loss95": {
+       "1": [
+        77.71,
+        161.17
+       ],
+       "2": [
+        103.09,
+        214.25
+       ],
+       "5": [
+        174.48,
+        379.97
+       ],
+       "10": [
+        286.88,
+        664.3
+       ],
+       "20": [
+        515.18,
+        1236.59
+       ]
+      },
+      "breakEvenCostRatio": 1.49,
+      "breakEven95": [
+       1.13,
+       1.84
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 20.1,
+      "accepted95": [
+       10.05,
+       33.69
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 68.41,
+      "recall95": [
+       51.93,
+       81.06
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 135.06,
+      "wrongReject95": [
+       86.31,
+       193.9
+      ],
+      "lossPerKm": {
+       "1": 135.06,
+       "2": 135.06,
+       "5": 135.06,
+       "10": 135.06,
+       "20": 135.06
+      },
+      "loss95": {
+       "1": [
+        86.31,
+        193.9
+       ],
+       "2": [
+        86.31,
+        193.9
+       ],
+       "5": [
+        86.31,
+        193.9
+       ],
+       "10": [
+        86.31,
+        193.9
+       ],
+       "20": [
+        86.31,
+        193.9
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 25.66,
+      "accepted95": [
+       14.29,
+       39.91
+      ],
+      "precisionPct": 92.66,
+      "precision95": [
+       88.42,
+       95.47
+      ],
+      "recallPct": 80.9,
+      "recall95": [
+       69.68,
+       89.03
+      ],
+      "falseAcceptPerKm": 27.41,
+      "falseAccept95": [
+       17.17,
+       39.77
+      ],
+      "wrongRejectPerKm": 81.66,
+      "wrongReject95": [
+       51.39,
+       114.59
+      ],
+      "lossPerKm": {
+       "1": 109.07,
+       "2": 136.48,
+       "5": 218.71,
+       "10": 355.76,
+       "20": 629.87
+      },
+      "loss95": {
+       "1": [
+        71.41,
+        151.44
+       ],
+       "2": [
+        90.71,
+        189.97
+       ],
+       "5": [
+        144.9,
+        309.06
+       ],
+       "10": [
+        233.64,
+        507.71
+       ],
+       "20": [
+        408.39,
+        902.22
+       ]
+      },
+      "breakEvenCostRatio": 1.95,
+      "breakEven95": [
+       1.67,
+       2.19
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 20.62,
+      "accepted95": [
+       10.48,
+       34.19
+      ],
+      "precisionPct": 99.86,
+      "precision95": [
+       99.73,
+       99.93
+      ],
+      "recallPct": 70.06,
+      "recall95": [
+       54,
+       82.11
+      ],
+      "falseAcceptPerKm": 0.43,
+      "falseAccept95": [
+       0.26,
+       0.64
+      ],
+      "wrongRejectPerKm": 128.03,
+      "wrongReject95": [
+       81.1,
+       184.25
+      ],
+      "lossPerKm": {
+       "1": 128.46,
+       "2": 128.89,
+       "5": 130.17,
+       "10": 132.32,
+       "20": 136.6
+      },
+      "loss95": {
+       "1": [
+        81.42,
+        184.88
+       ],
+       "2": [
+        81.74,
+        185.51
+       ],
+       "5": [
+        82.71,
+        187.4
+       ],
+       "10": [
+        84.34,
+        190.36
+       ],
+       "20": [
+        87.67,
+        195.4
+       ]
+      },
+      "breakEvenCostRatio": 16.41,
+      "breakEven95": [
+       14.43,
+       18.57
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 24.72,
+      "accepted95": [
+       13.25,
+       38.92
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 84.13,
+      "recall95": [
+       73.55,
+       91.4
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 67.86,
+      "wrongReject95": [
+       39.61,
+       100.93
+      ],
+      "lossPerKm": {
+       "1": 67.86,
+       "2": 67.86,
+       "5": 67.86,
+       "10": 67.86,
+       "20": 67.86
+      },
+      "loss95": {
+       "1": [
+        39.61,
+        100.93
+       ],
+       "2": [
+        39.61,
+        100.93
+       ],
+       "5": [
+        39.61,
+        100.93
+       ],
+       "10": [
+        39.61,
+        100.93
+       ],
+       "20": [
+        39.61,
+        100.93
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "66": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 20.12,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 21.85,
+      "accepted95": [
+       10.65,
+       36.35
+      ],
+      "precisionPct": 82.99,
+      "precision95": [
+       73.68,
+       89.63
+      ],
+      "recallPct": 90.1,
+      "recall95": [
+       79.37,
+       95.34
+      ],
+      "falseAcceptPerKm": 54.07,
+      "falseAccept95": [
+       28.78,
+       81.34
+      ],
+      "wrongRejectPerKm": 29,
+      "wrongReject95": [
+       17.31,
+       43.6
+      ],
+      "lossPerKm": {
+       "1": 83.07,
+       "2": 137.13,
+       "5": 299.34,
+       "10": 569.68,
+       "20": 1110.37
+      },
+      "loss95": {
+       "1": [
+        51.13,
+        117.5
+       ],
+       "2": [
+        80.75,
+        197.33
+       ],
+       "5": [
+        167.99,
+        441.34
+       ],
+       "10": [
+        313.16,
+        845.7
+       ],
+       "20": [
+        600.07,
+        1658.56
+       ]
+      },
+      "breakEvenCostRatio": 0.66,
+      "breakEven95": [
+       0.57,
+       0.76
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 15.68,
+      "accepted95": [
+       6.65,
+       28.18
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 77.91,
+      "recall95": [
+       62.66,
+       86.42
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 64.68,
+      "wrongReject95": [
+       42.46,
+       88.16
+      ],
+      "lossPerKm": {
+       "1": 64.68,
+       "2": 64.68,
+       "5": 64.68,
+       "10": 64.68,
+       "20": 64.68
+      },
+      "loss95": {
+       "1": [
+        42.46,
+        88.16
+       ],
+       "2": [
+        42.46,
+        88.16
+       ],
+       "5": [
+        42.46,
+        88.16
+       ],
+       "10": [
+        42.46,
+        88.16
+       ],
+       "20": [
+        42.46,
+        88.16
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 19.86,
+      "accepted95": [
+       9.63,
+       33.72
+      ],
+      "precisionPct": 88.5,
+      "precision95": [
+       80.48,
+       93.32
+      ],
+      "recallPct": 87.35,
+      "recall95": [
+       76.81,
+       92.95
+      ],
+      "falseAcceptPerKm": 33.23,
+      "falseAccept95": [
+       18.83,
+       49.55
+      ],
+      "wrongRejectPerKm": 37.05,
+      "wrongReject95": [
+       23.16,
+       51.73
+      ],
+      "lossPerKm": {
+       "1": 70.29,
+       "2": 103.52,
+       "5": 203.21,
+       "10": 369.37,
+       "20": 701.69
+      },
+      "loss95": {
+       "1": [
+        45.22,
+        96.94
+       ],
+       "2": [
+        65.36,
+        145.7
+       ],
+       "5": [
+        122.24,
+        293.32
+       ],
+       "10": [
+        215.51,
+        540.55
+       ],
+       "20": [
+        403.15,
+        1037.25
+       ]
+      },
+      "breakEvenCostRatio": 0.83,
+      "breakEven95": [
+       0.76,
+       0.92
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 15.79,
+      "accepted95": [
+       6.72,
+       28.29
+      ],
+      "precisionPct": 99.96,
+      "precision95": [
+       99.92,
+       99.98
+      ],
+      "recallPct": 78.41,
+      "recall95": [
+       63.39,
+       86.8
+      ],
+      "falseAcceptPerKm": 0.1,
+      "falseAccept95": [
+       0.05,
+       0.16
+      ],
+      "wrongRejectPerKm": 63.22,
+      "wrongReject95": [
+       41.61,
+       86.12
+      ],
+      "lossPerKm": {
+       "1": 63.32,
+       "2": 63.41,
+       "5": 63.7,
+       "10": 64.19,
+       "20": 65.15
+      },
+      "loss95": {
+       "1": [
+        41.68,
+        86.21
+       ],
+       "2": [
+        41.73,
+        86.34
+       ],
+       "5": [
+        41.89,
+        86.84
+       ],
+       "10": [
+        42.15,
+        87.59
+       ],
+       "20": [
+        42.67,
+        88.71
+       ]
+      },
+      "breakEvenCostRatio": 15.11,
+      "breakEven95": [
+       13.75,
+       17.76
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 20.12,
+      "accepted95": [
+       9.96,
+       33.63
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   }
+  },
+  "KRIGING": {
+   "33": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 43.77,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 38.9,
+      "accepted95": [
+       26.42,
+       52.72
+      ],
+      "precisionPct": 92.54,
+      "precision95": [
+       88.57,
+       95.39
+      ],
+      "recallPct": 82.25,
+      "recall95": [
+       75.44,
+       87.44
+      ],
+      "falseAcceptPerKm": 42.22,
+      "falseAccept95": [
+       29.22,
+       55.68
+      ],
+      "wrongRejectPerKm": 113.01,
+      "wrongReject95": [
+       86.94,
+       140.61
+      ],
+      "lossPerKm": {
+       "1": 155.23,
+       "2": 197.46,
+       "5": 324.13,
+       "10": 535.24,
+       "20": 957.48
+      },
+      "loss95": {
+       "1": [
+        116.49,
+        195.21
+       ],
+       "2": [
+        145.83,
+        250.14
+       ],
+       "5": [
+        233.8,
+        416.35
+       ],
+       "10": [
+        379.91,
+        694.58
+       ],
+       "20": [
+        672.14,
+        1250.14
+       ]
+      },
+      "breakEvenCostRatio": 2.73,
+      "breakEven95": [
+       2.09,
+       3.67
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 28.06,
+      "accepted95": [
+       17.58,
+       40.45
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 64.12,
+      "recall95": [
+       53.33,
+       73.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 228.47,
+      "wrongReject95": [
+       176.3,
+       278.8
+      ],
+      "lossPerKm": {
+       "1": 228.47,
+       "2": 228.47,
+       "5": 228.47,
+       "10": 228.47,
+       "20": 228.47
+      },
+      "loss95": {
+       "1": [
+        176.3,
+        278.8
+       ],
+       "2": [
+        176.3,
+        278.8
+       ],
+       "5": [
+        176.3,
+        278.8
+       ],
+       "10": [
+        176.3,
+        278.8
+       ],
+       "20": [
+        176.3,
+        278.8
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 28.06,
+      "accepted95": [
+       17.58,
+       40.45
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 64.12,
+      "recall95": [
+       53.33,
+       73.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 228.47,
+      "wrongReject95": [
+       176.3,
+       278.8
+      ],
+      "lossPerKm": {
+       "1": 228.47,
+       "2": 228.47,
+       "5": 228.47,
+       "10": 228.47,
+       "20": 228.47
+      },
+      "loss95": {
+       "1": [
+        176.3,
+        278.8
+       ],
+       "2": [
+        176.3,
+        278.8
+       ],
+       "5": [
+        176.3,
+        278.8
+       ],
+       "10": [
+        176.3,
+        278.8
+       ],
+       "20": [
+        176.3,
+        278.8
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     },
+     "SHARE-90": {
+      "acceptedKm": 32.13,
+      "accepted95": [
+       20.2,
+       46.12
+      ],
+      "precisionPct": 99.34,
+      "precision95": [
+       99.1,
+       99.55
+      ],
+      "recallPct": 72.93,
+      "recall95": [
+       61.61,
+       81.77
+      ],
+      "falseAcceptPerKm": 3.1,
+      "falseAccept95": [
+       1.94,
+       4.36
+      ],
+      "wrongRejectPerKm": 172.37,
+      "wrongReject95": [
+       124.62,
+       220.51
+      ],
+      "lossPerKm": {
+       "1": 175.46,
+       "2": 178.56,
+       "5": 187.85,
+       "10": 203.32,
+       "20": 234.28
+      },
+      "loss95": {
+       "1": [
+        127.72,
+        223.5
+       ],
+       "2": [
+        130.84,
+        226.38
+       ],
+       "5": [
+        139.78,
+        235.28
+       ],
+       "10": [
+        154.87,
+        250.43
+       ],
+       "20": [
+        179.85,
+        285.75
+       ]
+      },
+      "breakEvenCostRatio": 18.12,
+      "breakEven95": [
+       16.67,
+       20.05
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 43.77,
+      "accepted95": [
+       30.47,
+       58.23
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "50": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 43.77,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 38.9,
+      "accepted95": [
+       26.42,
+       52.72
+      ],
+      "precisionPct": 92.54,
+      "precision95": [
+       88.57,
+       95.39
+      ],
+      "recallPct": 82.25,
+      "recall95": [
+       75.44,
+       87.44
+      ],
+      "falseAcceptPerKm": 42.22,
+      "falseAccept95": [
+       29.22,
+       55.68
+      ],
+      "wrongRejectPerKm": 113.01,
+      "wrongReject95": [
+       86.94,
+       140.61
+      ],
+      "lossPerKm": {
+       "1": 155.23,
+       "2": 197.46,
+       "5": 324.13,
+       "10": 535.24,
+       "20": 957.48
+      },
+      "loss95": {
+       "1": [
+        116.49,
+        195.21
+       ],
+       "2": [
+        145.83,
+        250.14
+       ],
+       "5": [
+        233.8,
+        416.35
+       ],
+       "10": [
+        379.91,
+        694.58
+       ],
+       "20": [
+        672.14,
+        1250.14
+       ]
+      },
+      "breakEvenCostRatio": 2.73,
+      "breakEven95": [
+       2.09,
+       3.67
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 28.06,
+      "accepted95": [
+       17.58,
+       40.45
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 64.12,
+      "recall95": [
+       53.33,
+       73.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 228.47,
+      "wrongReject95": [
+       176.3,
+       278.8
+      ],
+      "lossPerKm": {
+       "1": 228.47,
+       "2": 228.47,
+       "5": 228.47,
+       "10": 228.47,
+       "20": 228.47
+      },
+      "loss95": {
+       "1": [
+        176.3,
+        278.8
+       ],
+       "2": [
+        176.3,
+        278.8
+       ],
+       "5": [
+        176.3,
+        278.8
+       ],
+       "10": [
+        176.3,
+        278.8
+       ],
+       "20": [
+        176.3,
+        278.8
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 28.06,
+      "accepted95": [
+       17.58,
+       40.45
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 64.12,
+      "recall95": [
+       53.33,
+       73.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 228.47,
+      "wrongReject95": [
+       176.3,
+       278.8
+      ],
+      "lossPerKm": {
+       "1": 228.47,
+       "2": 228.47,
+       "5": 228.47,
+       "10": 228.47,
+       "20": 228.47
+      },
+      "loss95": {
+       "1": [
+        176.3,
+        278.8
+       ],
+       "2": [
+        176.3,
+        278.8
+       ],
+       "5": [
+        176.3,
+        278.8
+       ],
+       "10": [
+        176.3,
+        278.8
+       ],
+       "20": [
+        176.3,
+        278.8
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     },
+     "SHARE-90": {
+      "acceptedKm": 32.13,
+      "accepted95": [
+       20.2,
+       46.12
+      ],
+      "precisionPct": 99.34,
+      "precision95": [
+       99.1,
+       99.55
+      ],
+      "recallPct": 72.93,
+      "recall95": [
+       61.61,
+       81.77
+      ],
+      "falseAcceptPerKm": 3.1,
+      "falseAccept95": [
+       1.94,
+       4.36
+      ],
+      "wrongRejectPerKm": 172.37,
+      "wrongReject95": [
+       124.62,
+       220.51
+      ],
+      "lossPerKm": {
+       "1": 175.46,
+       "2": 178.56,
+       "5": 187.85,
+       "10": 203.32,
+       "20": 234.28
+      },
+      "loss95": {
+       "1": [
+        127.72,
+        223.5
+       ],
+       "2": [
+        130.84,
+        226.38
+       ],
+       "5": [
+        139.78,
+        235.28
+       ],
+       "10": [
+        154.87,
+        250.43
+       ],
+       "20": [
+        179.85,
+        285.75
+       ]
+      },
+      "breakEvenCostRatio": 18.12,
+      "breakEven95": [
+       16.67,
+       20.05
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 43.77,
+      "accepted95": [
+       30.47,
+       58.23
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "66": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 43.77,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 38.9,
+      "accepted95": [
+       26.42,
+       52.72
+      ],
+      "precisionPct": 92.54,
+      "precision95": [
+       88.57,
+       95.39
+      ],
+      "recallPct": 82.25,
+      "recall95": [
+       75.44,
+       87.44
+      ],
+      "falseAcceptPerKm": 42.22,
+      "falseAccept95": [
+       29.22,
+       55.68
+      ],
+      "wrongRejectPerKm": 113.01,
+      "wrongReject95": [
+       86.94,
+       140.61
+      ],
+      "lossPerKm": {
+       "1": 155.23,
+       "2": 197.46,
+       "5": 324.13,
+       "10": 535.24,
+       "20": 957.48
+      },
+      "loss95": {
+       "1": [
+        116.49,
+        195.21
+       ],
+       "2": [
+        145.83,
+        250.14
+       ],
+       "5": [
+        233.8,
+        416.35
+       ],
+       "10": [
+        379.91,
+        694.58
+       ],
+       "20": [
+        672.14,
+        1250.14
+       ]
+      },
+      "breakEvenCostRatio": 2.73,
+      "breakEven95": [
+       2.09,
+       3.67
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 28.06,
+      "accepted95": [
+       17.58,
+       40.45
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 64.12,
+      "recall95": [
+       53.33,
+       73.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 228.47,
+      "wrongReject95": [
+       176.3,
+       278.8
+      ],
+      "lossPerKm": {
+       "1": 228.47,
+       "2": 228.47,
+       "5": 228.47,
+       "10": 228.47,
+       "20": 228.47
+      },
+      "loss95": {
+       "1": [
+        176.3,
+        278.8
+       ],
+       "2": [
+        176.3,
+        278.8
+       ],
+       "5": [
+        176.3,
+        278.8
+       ],
+       "10": [
+        176.3,
+        278.8
+       ],
+       "20": [
+        176.3,
+        278.8
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 28.06,
+      "accepted95": [
+       17.58,
+       40.45
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 64.12,
+      "recall95": [
+       53.33,
+       73.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 228.47,
+      "wrongReject95": [
+       176.3,
+       278.8
+      ],
+      "lossPerKm": {
+       "1": 228.47,
+       "2": 228.47,
+       "5": 228.47,
+       "10": 228.47,
+       "20": 228.47
+      },
+      "loss95": {
+       "1": [
+        176.3,
+        278.8
+       ],
+       "2": [
+        176.3,
+        278.8
+       ],
+       "5": [
+        176.3,
+        278.8
+       ],
+       "10": [
+        176.3,
+        278.8
+       ],
+       "20": [
+        176.3,
+        278.8
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     },
+     "SHARE-90": {
+      "acceptedKm": 32.13,
+      "accepted95": [
+       20.2,
+       46.12
+      ],
+      "precisionPct": 99.34,
+      "precision95": [
+       99.1,
+       99.55
+      ],
+      "recallPct": 72.93,
+      "recall95": [
+       61.61,
+       81.77
+      ],
+      "falseAcceptPerKm": 3.1,
+      "falseAccept95": [
+       1.94,
+       4.36
+      ],
+      "wrongRejectPerKm": 172.37,
+      "wrongReject95": [
+       124.62,
+       220.51
+      ],
+      "lossPerKm": {
+       "1": 175.46,
+       "2": 178.56,
+       "5": 187.85,
+       "10": 203.32,
+       "20": 234.28
+      },
+      "loss95": {
+       "1": [
+        127.72,
+        223.5
+       ],
+       "2": [
+        130.84,
+        226.38
+       ],
+       "5": [
+        139.78,
+        235.28
+       ],
+       "10": [
+        154.87,
+        250.43
+       ],
+       "20": [
+        179.85,
+        285.75
+       ]
+      },
+      "breakEvenCostRatio": 18.12,
+      "breakEven95": [
+       16.67,
+       20.05
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 43.77,
+      "accepted95": [
+       30.47,
+       58.23
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   }
+  },
+  "SURVEY": {
+   "33": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 41.15,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 35.94,
+      "accepted95": [
+       23.48,
+       49.87
+      ],
+      "precisionPct": 91.64,
+      "precision95": [
+       88.45,
+       94.24
+      ],
+      "recallPct": 80.04,
+      "recall95": [
+       71.26,
+       86.8
+      ],
+      "falseAcceptPerKm": 43.72,
+      "falseAccept95": [
+       29.88,
+       60.47
+      ],
+      "wrongRejectPerKm": 119.52,
+      "wrongReject95": [
+       87.95,
+       152.58
+      ],
+      "lossPerKm": {
+       "1": 163.24,
+       "2": 206.96,
+       "5": 338.13,
+       "10": 556.73,
+       "20": 993.95
+      },
+      "loss95": {
+       "1": [
+        126.14,
+        198.68
+       ],
+       "2": [
+        160.39,
+        251.71
+       ],
+       "5": [
+        256.15,
+        424.63
+       ],
+       "10": [
+        409.59,
+        724.81
+       ],
+       "20": [
+        709.62,
+        1327
+       ]
+      },
+      "breakEvenCostRatio": 1.61,
+      "breakEven95": [
+       1.32,
+       2.05
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 28.09,
+      "accepted95": [
+       17.69,
+       40.76
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 68.27,
+      "recall95": [
+       57.32,
+       77.04
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 189.96,
+      "wrongReject95": [
+       148.06,
+       232.53
+      ],
+      "lossPerKm": {
+       "1": 189.96,
+       "2": 189.96,
+       "5": 189.96,
+       "10": 189.96,
+       "20": 189.96
+      },
+      "loss95": {
+       "1": [
+        148.06,
+        232.53
+       ],
+       "2": [
+        148.06,
+        232.53
+       ],
+       "5": [
+        148.06,
+        232.53
+       ],
+       "10": [
+        148.06,
+        232.53
+       ],
+       "20": [
+        148.06,
+        232.53
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 29.65,
+      "accepted95": [
+       18.37,
+       42.96
+      ],
+      "precisionPct": 97.41,
+      "precision95": [
+       95.92,
+       98.67
+      ],
+      "recallPct": 70.19,
+      "recall95": [
+       58.93,
+       79.08
+      ],
+      "falseAcceptPerKm": 11.18,
+      "falseAccept95": [
+       5.02,
+       18.05
+      ],
+      "wrongRejectPerKm": 178.47,
+      "wrongReject95": [
+       136.07,
+       221.9
+      ],
+      "lossPerKm": {
+       "1": 189.66,
+       "2": 200.84,
+       "5": 234.39,
+       "10": 290.3,
+       "20": 402.12
+      },
+      "loss95": {
+       "1": [
+        147.79,
+        231.98
+       ],
+       "2": [
+        158.22,
+        242.12
+       ],
+       "5": [
+        186.06,
+        283.81
+       ],
+       "10": [
+        221.95,
+        366.22
+       ],
+       "20": [
+        278.1,
+        539.2
+       ]
+      },
+      "breakEvenCostRatio": 1.03,
+      "breakEven95": [
+       0.95,
+       1.13
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 29.92,
+      "accepted95": [
+       19.25,
+       42.76
+      ],
+      "precisionPct": 99.67,
+      "precision95": [
+       99.52,
+       99.79
+      ],
+      "recallPct": 72.48,
+      "recall95": [
+       62.31,
+       80.42
+      ],
+      "falseAcceptPerKm": 1.43,
+      "falseAccept95": [
+       0.98,
+       1.92
+      ],
+      "wrongRejectPerKm": 164.77,
+      "wrongReject95": [
+       126.22,
+       203.08
+      ],
+      "lossPerKm": {
+       "1": 166.2,
+       "2": 167.63,
+       "5": 171.92,
+       "10": 179.07,
+       "20": 193.38
+      },
+      "loss95": {
+       "1": [
+        127.54,
+        204.88
+       ],
+       "2": [
+        128.87,
+        206.36
+       ],
+       "5": [
+        132.56,
+        211.2
+       ],
+       "10": [
+        138.98,
+        219.13
+       ],
+       "20": [
+        150.97,
+        236.37
+       ]
+      },
+      "breakEvenCostRatio": 17.61,
+      "breakEven95": [
+       16.36,
+       19.65
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 41.15,
+      "accepted95": [
+       29.03,
+       54.4
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "50": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 38.47,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 32.82,
+      "accepted95": [
+       22.11,
+       45.6
+      ],
+      "precisionPct": 91.01,
+      "precision95": [
+       88.17,
+       93.41
+      ],
+      "recallPct": 77.65,
+      "recall95": [
+       69.42,
+       84.23
+      ],
+      "falseAcceptPerKm": 42.95,
+      "falseAccept95": [
+       31.9,
+       53.34
+      ],
+      "wrongRejectPerKm": 125.08,
+      "wrongReject95": [
+       96.41,
+       152.96
+      ],
+      "lossPerKm": {
+       "1": 168.03,
+       "2": 210.98,
+       "5": 339.84,
+       "10": 554.61,
+       "20": 984.15
+      },
+      "loss95": {
+       "1": [
+        132.54,
+        201.33
+       ],
+       "2": [
+        167.68,
+        251.74
+       ],
+       "5": [
+        266.8,
+        408.83
+       ],
+       "10": [
+        428.61,
+        676.18
+       ],
+       "20": [
+        749.53,
+        1209.75
+       ]
+      },
+      "breakEvenCostRatio": 1.83,
+      "breakEven95": [
+       1.62,
+       2.12
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 24.46,
+      "accepted95": [
+       15.81,
+       35.19
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 63.59,
+      "recall95": [
+       53.55,
+       72.14
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 203.76,
+      "wrongReject95": [
+       164.67,
+       241.42
+      ],
+      "lossPerKm": {
+       "1": 203.76,
+       "2": 203.76,
+       "5": 203.76,
+       "10": 203.76,
+       "20": 203.76
+      },
+      "loss95": {
+       "1": [
+        164.67,
+        241.42
+       ],
+       "2": [
+        164.67,
+        241.42
+       ],
+       "5": [
+        164.67,
+        241.42
+       ],
+       "10": [
+        164.67,
+        241.42
+       ],
+       "20": [
+        164.67,
+        241.42
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 27.8,
+      "accepted95": [
+       17.64,
+       40.2
+      ],
+      "precisionPct": 95.86,
+      "precision95": [
+       93.8,
+       97.76
+      ],
+      "recallPct": 69.29,
+      "recall95": [
+       58.33,
+       77.98
+      ],
+      "falseAcceptPerKm": 16.76,
+      "falseAccept95": [
+       8.08,
+       25.07
+      ],
+      "wrongRejectPerKm": 171.89,
+      "wrongReject95": [
+       132.62,
+       212.56
+      ],
+      "lossPerKm": {
+       "1": 188.65,
+       "2": 205.41,
+       "5": 255.69,
+       "10": 339.49,
+       "20": 507.1
+      },
+      "loss95": {
+       "1": [
+        149.78,
+        227.31
+       ],
+       "2": [
+        165.24,
+        244.34
+       ],
+       "5": [
+        203.48,
+        305.65
+       ],
+       "10": [
+        253.16,
+        423.34
+       ],
+       "20": [
+        340.25,
+        669.67
+       ]
+      },
+      "breakEvenCostRatio": 1.9,
+      "breakEven95": [
+       1.6,
+       2.1
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 26.19,
+      "accepted95": [
+       17.28,
+       37.18
+      ],
+      "precisionPct": 99.64,
+      "precision95": [
+       99.49,
+       99.75
+      ],
+      "recallPct": 67.85,
+      "recall95": [
+       58.44,
+       75.89
+      ],
+      "falseAcceptPerKm": 1.37,
+      "falseAccept95": [
+       0.97,
+       1.81
+      ],
+      "wrongRejectPerKm": 179.95,
+      "wrongReject95": [
+       143.84,
+       214.21
+      ],
+      "lossPerKm": {
+       "1": 181.31,
+       "2": 182.68,
+       "5": 186.77,
+       "10": 193.6,
+       "20": 207.25
+      },
+      "loss95": {
+       "1": [
+        145.13,
+        215.79
+       ],
+       "2": [
+        146.37,
+        217.44
+       ],
+       "5": [
+        149.89,
+        222.37
+       ],
+       "10": [
+        155.82,
+        230
+       ],
+       "20": [
+        166.96,
+        245.75
+       ]
+      },
+      "breakEvenCostRatio": 17.44,
+      "breakEven95": [
+       16.15,
+       19.52
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 37.42,
+      "accepted95": [
+       26.87,
+       49.4
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 97.29,
+      "recall95": [
+       95.31,
+       98.89
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 15.19,
+      "wrongReject95": [
+       5.9,
+       25.98
+      ],
+      "lossPerKm": {
+       "1": 15.19,
+       "2": 15.19,
+       "5": 15.19,
+       "10": 15.19,
+       "20": 15.19
+      },
+      "loss95": {
+       "1": [
+        5.9,
+        25.98
+       ],
+       "2": [
+        5.9,
+        25.98
+       ],
+       "5": [
+        5.9,
+        25.98
+       ],
+       "10": [
+        5.9,
+        25.98
+       ],
+       "20": [
+        5.9,
+        25.98
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   },
+   "66": {
+    "scoredKm": 68.73,
+    "qualifyingKm": 33.85,
+    "rules": {
+     "ENDPOINT": {
+      "acceptedKm": 30.26,
+      "accepted95": [
+       20.65,
+       41.83
+      ],
+      "precisionPct": 86.98,
+      "precision95": [
+       83.57,
+       90.41
+      ],
+      "recallPct": 77.77,
+      "recall95": [
+       69.68,
+       84.17
+      ],
+      "falseAcceptPerKm": 57.31,
+      "falseAccept95": [
+       40.34,
+       74.4
+      ],
+      "wrongRejectPerKm": 109.46,
+      "wrongReject95": [
+       84.87,
+       135.06
+      ],
+      "lossPerKm": {
+       "1": 166.77,
+       "2": 224.07,
+       "5": 396,
+       "10": 682.54,
+       "20": 1255.62
+      },
+      "loss95": {
+       "1": [
+        134.47,
+        197.42
+       ],
+       "2": [
+        179.41,
+        265.85
+       ],
+       "5": [
+        305.12,
+        483.7
+       ],
+       "10": [
+        510.37,
+        854.56
+       ],
+       "20": [
+        914.06,
+        1597.75
+       ]
+      },
+      "breakEvenCostRatio": 1.29,
+      "breakEven95": [
+       1.08,
+       1.63
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "MIN": {
+      "acceptedKm": 21.24,
+      "accepted95": [
+       13.83,
+       30.31
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 62.77,
+      "recall95": [
+       53,
+       71.5
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 183.35,
+      "wrongReject95": [
+       148.88,
+       221.33
+      ],
+      "lossPerKm": {
+       "1": 183.35,
+       "2": 183.35,
+       "5": 183.35,
+       "10": 183.35,
+       "20": 183.35
+      },
+      "loss95": {
+       "1": [
+        148.88,
+        221.33
+       ],
+       "2": [
+        148.88,
+        221.33
+       ],
+       "5": [
+        148.88,
+        221.33
+       ],
+       "10": [
+        148.88,
+        221.33
+       ],
+       "20": [
+        148.88,
+        221.33
+       ]
+      }
+     },
+     "MEAN": {
+      "acceptedKm": 23.42,
+      "accepted95": [
+       15.31,
+       33.44
+      ],
+      "precisionPct": 95.74,
+      "precision95": [
+       94.19,
+       97.27
+      ],
+      "recallPct": 66.26,
+      "recall95": [
+       56.15,
+       74.78
+      ],
+      "falseAcceptPerKm": 14.51,
+      "falseAccept95": [
+       8.79,
+       20.49
+      ],
+      "wrongRejectPerKm": 166.13,
+      "wrongReject95": [
+       132.74,
+       205.15
+      ],
+      "lossPerKm": {
+       "1": 180.64,
+       "2": 195.15,
+       "5": 238.69,
+       "10": 311.24,
+       "20": 456.34
+      },
+      "loss95": {
+       "1": [
+        146.31,
+        218.67
+       ],
+       "2": [
+        159.93,
+        232.95
+       ],
+       "5": [
+        194.97,
+        280.37
+       ],
+       "10": [
+        245.1,
+        374.79
+       ],
+       "20": [
+        338.39,
+        573.61
+       ]
+      },
+      "breakEvenCostRatio": 1.19,
+      "breakEven95": [
+       1.13,
+       1.25
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SHARE-90": {
+      "acceptedKm": 22.75,
+      "accepted95": [
+       15.09,
+       32.01
+      ],
+      "precisionPct": 99.64,
+      "precision95": [
+       99.47,
+       99.77
+      ],
+      "recallPct": 66.98,
+      "recall95": [
+       57.84,
+       75.21
+      ],
+      "falseAcceptPerKm": 1.18,
+      "falseAccept95": [
+       0.76,
+       1.67
+      ],
+      "wrongRejectPerKm": 162.62,
+      "wrongReject95": [
+       130.59,
+       195.56
+      ],
+      "lossPerKm": {
+       "1": 163.8,
+       "2": 164.98,
+       "5": 168.52,
+       "10": 174.41,
+       "20": 186.2
+      },
+      "loss95": {
+       "1": [
+        131.52,
+        196.82
+       ],
+       "2": [
+        132.44,
+        198.57
+       ],
+       "5": [
+        136.08,
+        202.41
+       ],
+       "10": [
+        141.37,
+        210.67
+       ],
+       "20": [
+        151.18,
+        226.04
+       ]
+      },
+      "breakEvenCostRatio": 17.59,
+      "breakEven95": [
+       16.05,
+       20.18
+      ],
+      "breakEvenDefinedReplicates": 2000
+     },
+     "SPLIT-T-EC": {
+      "acceptedKm": 33.85,
+      "accepted95": [
+       24.62,
+       44.44
+      ],
+      "precisionPct": 100,
+      "precision95": [
+       100,
+       100
+      ],
+      "recallPct": 100,
+      "recall95": [
+       100,
+       100
+      ],
+      "falseAcceptPerKm": 0,
+      "falseAccept95": [
+       0,
+       0
+      ],
+      "wrongRejectPerKm": 0,
+      "wrongReject95": [
+       0,
+       0
+      ],
+      "lossPerKm": {
+       "1": 0,
+       "2": 0,
+       "5": 0,
+       "10": 0,
+       "20": 0
+      },
+      "loss95": {
+       "1": [
+        0,
+        0
+       ],
+       "2": [
+        0,
+        0
+       ],
+       "5": [
+        0,
+        0
+       ],
+       "10": [
+        0,
+        0
+       ],
+       "20": [
+        0,
+        0
+       ]
+      },
+      "breakEvenCostRatio": null,
+      "breakEven95": [
+       null,
+       null
+      ],
+      "breakEvenDefinedReplicates": 0
+     }
+    }
+   }
+  }
+ }
+}

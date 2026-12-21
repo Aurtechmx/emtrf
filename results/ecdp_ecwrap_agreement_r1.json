@@ -1,0 +1,145 @@
+{
+ "driver": "agreement of EC-DP and EC-wrap on identical geometry",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D20",
+ "tolerance": 1e-12,
+ "missingValueProbability": 0.05,
+ "seed": 20261221,
+ "sets": {
+  "fourCrops": {
+   "recorded": {
+    "lines": 237,
+    "segments": 494,
+    "linesDeclinedAmbiguous": 0,
+    "linesDeclinedNotSubsequence": 0,
+    "declined": [],
+    "segmentsCompared": 494,
+    "segmentsWithBothProvenanceTypes": 194,
+    "segmentsUnavailableM": 0,
+    "segmentsUnavailableI": 0,
+    "differences": {
+     "interval": 0,
+     "provenance": 0,
+     "state": 0,
+     "min": 0,
+     "share66": 0,
+     "share33": 0,
+     "cover": 0
+    },
+    "coverOnSegmentsWithBothTypes": {
+     "M": {
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0
+     },
+     "I": {
+      "q1": 0.476,
+      "median": 0.699,
+      "q3": 1.0
+     }
+    }
+   },
+   "missing": {
+    "lines": 237,
+    "segments": 494,
+    "linesDeclinedAmbiguous": 0,
+    "linesDeclinedNotSubsequence": 0,
+    "declined": [],
+    "segmentsCompared": 494,
+    "segmentsWithBothProvenanceTypes": 194,
+    "segmentsUnavailableM": 43,
+    "segmentsUnavailableI": 77,
+    "differences": {
+     "interval": 0,
+     "provenance": 0,
+     "state": 0,
+     "min": 0,
+     "share66": 0,
+     "share33": 0,
+     "cover": 0
+    },
+    "coverOnSegmentsWithBothTypes": {
+     "M": {
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0
+     },
+     "I": {
+      "q1": 0.476,
+      "median": 0.699,
+      "q3": 1.0
+     }
+    }
+   }
+  },
+  "sample": {
+   "recorded": {
+    "lines": 8573,
+    "segments": 14058,
+    "linesDeclinedAmbiguous": 0,
+    "linesDeclinedNotSubsequence": 0,
+    "declined": [],
+    "segmentsCompared": 14058,
+    "segmentsWithBothProvenanceTypes": 6070,
+    "segmentsUnavailableM": 0,
+    "segmentsUnavailableI": 0,
+    "differences": {
+     "interval": 0,
+     "provenance": 0,
+     "state": 0,
+     "min": 0,
+     "share66": 0,
+     "share33": 0,
+     "cover": 0
+    },
+    "coverOnSegmentsWithBothTypes": {
+     "M": {
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0
+     },
+     "I": {
+      "q1": 0.441,
+      "median": 0.772,
+      "q3": 1.0
+     }
+    }
+   },
+   "missing": {
+    "lines": 8573,
+    "segments": 14058,
+    "linesDeclinedAmbiguous": 0,
+    "linesDeclinedNotSubsequence": 0,
+    "declined": [],
+    "segmentsCompared": 14058,
+    "segmentsWithBothProvenanceTypes": 6070,
+    "segmentsUnavailableM": 2736,
+    "segmentsUnavailableI": 868,
+    "differences": {
+     "interval": 0,
+     "provenance": 0,
+     "state": 0,
+     "min": 0,
+     "share66": 0,
+     "share33": 0,
+     "cover": 0
+    },
+    "coverOnSegmentsWithBothTypes": {
+     "M": {
+      "q1": 1.0,
+      "median": 1.0,
+      "q3": 1.0
+     },
+     "I": {
+      "q1": 0.441,
+      "median": 0.772,
+      "q3": 1.0
+     }
+    }
+   }
+  }
+ },
+ "checks": {
+  "noDifference": true,
+  "comparisonDetectsAChange": true
+ }
+}

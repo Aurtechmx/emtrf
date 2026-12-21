@@ -1,0 +1,147 @@
+{
+ "note": "median of five runs on one machine; depends on the machine and is not a checked result",
+ "machine": "macOS-27.2.1-arm64-arm-64bit",
+ "python": "3.11.15",
+ "rows": [
+  {
+   "simplifier": "Rust DP (simplification)",
+   "site": "White Sands",
+   "sourceVertices": 433,
+   "simplifierMs": 0.088,
+   "ecwrapMs": 1.826
+  },
+  {
+   "simplifier": "Rust VW (simplification)",
+   "site": "White Sands",
+   "sourceVertices": 433,
+   "simplifierMs": 0.119,
+   "ecwrapMs": 1.912
+  },
+  {
+   "simplifier": "GEOS DP (Shapely)",
+   "site": "White Sands",
+   "sourceVertices": 433,
+   "simplifierMs": 0.546,
+   "ecwrapMs": 1.747
+  },
+  {
+   "simplifier": "GEOS topology-preserving (Shapely)",
+   "site": "White Sands",
+   "sourceVertices": 433,
+   "simplifierMs": 0.774,
+   "ecwrapMs": 1.84
+  },
+  {
+   "simplifier": "production DP",
+   "site": "White Sands",
+   "sourceVertices": 433,
+   "simplifierMs": 0.367,
+   "ecwrapMs": 1.819
+  },
+  {
+   "simplifier": "Rust DP (simplification)",
+   "site": "Estonia Tava",
+   "sourceVertices": 700,
+   "simplifierMs": 0.145,
+   "ecwrapMs": 3.397
+  },
+  {
+   "simplifier": "Rust VW (simplification)",
+   "site": "Estonia Tava",
+   "sourceVertices": 700,
+   "simplifierMs": 0.152,
+   "ecwrapMs": 3.281
+  },
+  {
+   "simplifier": "GEOS DP (Shapely)",
+   "site": "Estonia Tava",
+   "sourceVertices": 700,
+   "simplifierMs": 0.895,
+   "ecwrapMs": 3.275
+  },
+  {
+   "simplifier": "GEOS topology-preserving (Shapely)",
+   "site": "Estonia Tava",
+   "sourceVertices": 700,
+   "simplifierMs": 1.317,
+   "ecwrapMs": 3.799
+  },
+  {
+   "simplifier": "production DP",
+   "site": "Estonia Tava",
+   "sourceVertices": 700,
+   "simplifierMs": 0.725,
+   "ecwrapMs": 3.215
+  },
+  {
+   "simplifier": "Rust DP (simplification)",
+   "site": "StREAM",
+   "sourceVertices": 267,
+   "simplifierMs": 0.049,
+   "ecwrapMs": 1.283
+  },
+  {
+   "simplifier": "Rust VW (simplification)",
+   "site": "StREAM",
+   "sourceVertices": 267,
+   "simplifierMs": 0.061,
+   "ecwrapMs": 1.292
+  },
+  {
+   "simplifier": "GEOS DP (Shapely)",
+   "site": "StREAM",
+   "sourceVertices": 267,
+   "simplifierMs": 0.305,
+   "ecwrapMs": 1.161
+  },
+  {
+   "simplifier": "GEOS topology-preserving (Shapely)",
+   "site": "StREAM",
+   "sourceVertices": 267,
+   "simplifierMs": 0.47,
+   "ecwrapMs": 1.275
+  },
+  {
+   "simplifier": "production DP",
+   "site": "StREAM",
+   "sourceVertices": 267,
+   "simplifierMs": 0.161,
+   "ecwrapMs": 1.256
+  },
+  {
+   "simplifier": "Rust DP (simplification)",
+   "site": "Marsh Island",
+   "sourceVertices": 2052,
+   "simplifierMs": 0.216,
+   "ecwrapMs": 6.003
+  },
+  {
+   "simplifier": "Rust VW (simplification)",
+   "site": "Marsh Island",
+   "sourceVertices": 2052,
+   "simplifierMs": 0.481,
+   "ecwrapMs": 8.186
+  },
+  {
+   "simplifier": "GEOS DP (Shapely)",
+   "site": "Marsh Island",
+   "sourceVertices": 2052,
+   "simplifierMs": 1.342,
+   "ecwrapMs": 6.169
+  },
+  {
+   "simplifier": "GEOS topology-preserving (Shapely)",
+   "site": "Marsh Island",
+   "sourceVertices": 2052,
+   "simplifierMs": 2.44,
+   "ecwrapMs": 6.487
+  },
+  {
+   "simplifier": "production DP",
+   "site": "Marsh Island",
+   "sourceVertices": 2052,
+   "simplifierMs": 2.205,
+   "ecwrapMs": 5.909
+  }
+ ]
+}
