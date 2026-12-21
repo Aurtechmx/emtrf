@@ -926,3 +926,24 @@ Checks: with all segments the run must reproduce the published values (four crop
 13.5 and 33.1 %, 3,935 of 14,058 segments promoted, 20.94 m per km, retention 65.12 % and 44.61 %);
 the three counts of segments must add up; EC-DP must show no promotion and no false acceptance in
 any subset. The run fails otherwise. No direction or size is required of any new value.
+
+Addition to D30: the whole-line audit of Table 2 (21 December 2026, after D30 above was run and
+before any code for this addition was written or run). The audit of Table 2
+(`real-data-audit/run_table6.cjs`) cuts each closed line at a fixed vertex, repeats that vertex at
+the end and applies the same DP, so a small closed line gives one span of zero length there as
+well. Its detail file (`real-data-audit/results/table6_full.json`, written by the audit and covered
+by its checksums) lists for every line whether it is closed, its retained vertices and its promoted
+spans, at the one-cell and at the two-cell tolerance. A closed line with two retained vertices is
+one span of zero length; every other span has positive length. No count of zero-length spans in
+that file had been made when this was written. Known: the result of D30 above. On the strict
+feature runs, leaving the segments of zero length out moves the share of promoted segments from
+10.3 % to 10.8 % pooled and by at most 1.6 points at one site; in the sample the median stays at
+20.6 %, the pooled share moves from 28.0 % to 28.5 % and false acceptance from 20.94 to 21.31 m
+per km.
+
+Reported, per site and for each of the two tolerances, three times (all spans, spans of positive
+length, spans of zero length): spans, promoted spans and their share.
+
+Checks: with all spans the counts must equal the totals the audit wrote in the same file (retained
+spans and promotions) at both tolerances, and the counts of the two subsets must add up to them.
+The run fails otherwise. No direction or size is required of any new value.
