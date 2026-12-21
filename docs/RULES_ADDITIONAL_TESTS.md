@@ -732,3 +732,56 @@ with intervals from 2,000 bootstrap replicates that resample whole lines within 
 difference in each rate with its interval. Toolchain audit: a Wilson 95 % interval for each
 reported rate from its counts. Reported: every rate, interval and difference. A difference is
 described as distinguishable only when its interval excludes zero or it holds by rule.
+
+## D28. A learned vertex selector on the same lines (`ablation/learned_selector.py`)
+
+Written on 20 December 2026, after D16-D27 were run and before any code for this test was written
+or run.
+
+Question: when the retained vertices are chosen by a trained model and not by a geometric rule, do
+endpoint records still promote support, and does EC-wrap attach conforming records to the output?
+
+Scope. The model is a small stand-in for learned simplifiers that keep a subset of the input
+vertices. It reimplements no published network, and its geometric quality is not a result of this
+study.
+
+Input: the strict feature runs of the four crops (`results/feature_runs.json`), as in D25.
+Coordinates are divided by the site's cell size.
+
+Features of an interior vertex i of a line with n vertices (nine numbers): for k in 1, 2, 4, 8,
+with a = max(0, i - k) and b = min(n - 1, i + k), the distance from vertex i to the line through
+vertices a and b (to vertex a when a and b coincide), and the length of the chord from a to b; and
+the cosine of the turning angle at i (0 when an adjacent edge has zero length). Each feature is
+standardised with the mean and standard deviation of the training vertices (a zero standard
+deviation is replaced by 1).
+
+Label: +1 when production DP at one cell retains the vertex, otherwise -1.
+
+Model: one hidden layer of 8 rectified-linear units and a linear output. Weights start uniform in
+[-1, 1] divided by the square root of the number of inputs to the unit, biases at zero, drawn in a
+fixed order (hidden weights unit by unit, then output weights) from mulberry32 with seed
+20261220 + f for fold f = 1..4, sites in the order of the input file. Loss: the mean over training
+vertices of max(0, 1 - label x output) squared. Training: 200 steps of full-batch gradient descent
+with step 0.1; a step that would increase the loss is halved until it does not (at most 20
+halvings, after which the step is skipped), and the next step starts again from 0.1. Arithmetic
+uses only addition, subtraction, multiplication, division, square root and maximum, in a fixed
+order.
+
+Folds: each site is held out in turn and the model is trained on the interior vertices of the
+other three.
+
+Selection on the held-out site: every line keeps its two end vertices. The interior vertices of
+all its lines are ranked by output, highest first (ties by line, then by vertex index), and the
+top K are kept, where K is the number of vertices production DP retains on that site at one cell
+minus twice the number of lines. The retained count therefore equals DP's.
+
+Reported per site and pooled, as in D25: retained vertices and reduction; the largest and the mean
+distance from source vertices to the output line, in cells; with endpoint records, support
+promotion and provenance loss as shares of output segments; with EC-wrap records, the same two
+counts. Also the share of held-out interior vertices on which the selector and DP make the same
+decision, and the first and final training loss of each fold. Inference time is measured on
+request (`--timing`), depends on the machine, and is not a checked result.
+
+Checks: the retained count equals DP's at every site; every output is a vertex subsequence of its
+source; EC-wrap records show no promotion and no provenance loss. The run fails otherwise. The
+endpoint rates are reported whatever they are, zero included.
