@@ -874,3 +874,55 @@ Checks. The number of chords along a grid line must equal the D29 count of segme
 block interior in each set (126, 1,885, 73 and 1,230). Every count of D22 and D29 under their
 original definitions must be reproduced unchanged. The run fails otherwise. No direction or size is
 required of any new value.
+
+Correction to the amendment above (21 December 2026, before any code for it was written or run;
+the text above is unchanged). A second check of geometry alone, made before writing the code,
+showed that the statement "every such segment has both end points on one grid line" hides two
+kinds of segment. Of the segments that cross no block interior, 67, 1,035, 8 and 299 (four crops,
+sample, and the two chain outputs) are chords of positive length along a grid line, to which the
+amendment applies as written. The other 59, 850, 65 and 931 have zero length: each is a closed line
+that DP reduces to its first vertex, so its two end points coincide. A segment of zero length has
+no chord and is not a chord along a grid line. For it: the cells under the segment are the cells
+at the ends of the grid edge that holds its point (the one cell whose centre the point is within
+10^-9 cell of, or the four cells of its block when the point lies inside a block); it meets the
+extended footprint condition when those cells are covered; and its extended footprint-only record
+is the meet of their records. It is reported separately from chords along a grid line in every
+count. The first check is replaced by: chords along a grid line and segments of zero length must
+number 67, 1,035, 8 and 299 and 59, 850, 65 and 931, and their sum must equal the D29 count of
+segments crossing no block interior in each set (126, 1,885, 73 and 1,230).
+
+## D30. Output segments of zero length (`prevalence/zero_length.cjs`)
+
+Written on 21 December 2026, after D16-D29 were run and before any code for this test was written
+or run. Known from the geometry check named above, in which no evidence value was read: at a
+one-cell tolerance DP reduces 59 of the 103 closed lines of the four crops (237 lines) and 850 of
+the 1,368 closed lines of the sample (8,573 lines; 54 of 60 crops) to their first vertex. Each
+gives one output segment of zero length that replaces the whole line: 59 of 494 and 850 of 14,058
+output segments, 232 of 3,215 and 3,382 of 89,071 source edges, 3.91 % and 1.82 % of source length;
+the longest such line is 2.84 and 3.33 cells round. These segments are counted in every published
+rate that has output segments as its base.
+
+Question: a segment of zero length still carries a record for the line it replaces, and a tool may
+drop it. How far do the published results depend on these segments?
+
+Input: the four crops and the sample, DP at a one-cell tolerance, as in D4, D5 and the DP rows of
+the alternative-method comparison.
+
+Reported three times, for all output segments (the published values), for segments of positive
+length only, and for segments of zero length only:
+- four crops, per site and pooled: output segments; support promotion and provenance loss under
+  endpoint records (count and share of segments); EC-DP promotions;
+- sample: crops with a promoted span; crops with at least 20 segments; the median and quartiles of
+  their promotion rate, with a bootstrap interval for the median (2,000 replicates resampling whole
+  crops, xorshift32 seed 20261220, each replicate taking the median over its resampled crops with
+  at least 20 segments); pooled promotion and provenance loss; EC-DP promotions; and the query at
+  66 and 33 (D5): scored and qualifying source length, false acceptance per kilometre with endpoint
+  records, retention with endpoint and with EC-DP records, crops with false acceptance and crops
+  with qualifying length. Lengths are those of the source edges a segment replaces, so leaving a
+  set of segments out leaves their source length out of every length.
+
+Checks: with all segments the run must reproduce the published values (four crops: 51 and 14 of
+494 segments; sample: 59 of 60 crops, 56 crops with at least 20 segments, median 20.6 %, quartiles
+13.5 and 33.1 %, 3,935 of 14,058 segments promoted, 20.94 m per km, retention 65.12 % and 44.61 %);
+the three counts of segments must add up; EC-DP must show no promotion and no false acceptance in
+any subset. The run fails otherwise. No direction or size is required of any new value.
