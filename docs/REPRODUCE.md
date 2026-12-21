@@ -11,7 +11,7 @@ One command runs everything:
 
 It runs 23 steps, listed in the README: the operator-contract study, the two Python oracles, the
 real-data audit (with SHA-256 check), the alternative-method, sensitivity and additional-test
-drivers (rules D1-D30 in `RULES_ADDITIONAL_TESTS.md`), figure regeneration (including the StREAM
+drivers (rules D1-D31 in `RULES_ADDITIONAL_TESTS.md`), figure regeneration (including the StREAM
 DTM input rebuilt from the crop), the timing benchmarks, and a root manifest check.
 
 Expected key outputs:

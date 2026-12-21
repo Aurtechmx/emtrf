@@ -3,7 +3,7 @@
  * Deterministically regenerate data/stream_features.json from the redistributed
  * StREAM crop (../real-data-audit/crops/sl-field.bin) using the production
  * rasterization and confidence-aware DTM. The coverage grid it writes drives the
- * StREAM map panel in ../figures/make_figures_nextlevel.py (Figure 8).
+ * StREAM map panel in ../figures/make_figures_nextlevel.py (Figure 6).
  *
  * Coverage encoding (from cellConfidence): 2 = measured, 1 = interpolated, 0 = none.
  * Node >= 18. No dependencies.
@@ -36,7 +36,7 @@ const mask = new Uint8Array(points.length).fill(1);
 const raster = rasterizeDtm(points, mask, { grid: GRID, aggregation: 'mean' });
 const dtm = buildDtmGrid(raster);
 
-// The simplified-contour overlay for Figure 8 is a reconstructed feature-level export
+// The simplified-contour overlay for Figure 6 is a reconstructed feature-level export
 // (docs/RECONSTRUCTED_DRIVERS.md); it reproduces the StREAM ablation targets. Merge it in so the
 // figure draws both the coverage background and the typed-contour overlay.
 const exportPath = path.join(__dirname, 'stream_feature_level_export.json');

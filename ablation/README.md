@@ -108,10 +108,18 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   (machine-dependent, not a checked result). Output: `results/simplifier_table_r1.json`.
 - `learned_selector.py` - a small network trained on three sites to reproduce the keep/drop decision of
   Douglas-Peucker, applied to the fourth site at Douglas-Peucker's vertex count (D28), and scored like the
-  simplifiers of D25. It stands in for learned simplifiers that keep a subset of the input vertices and
-  reimplements no published network. Standard library only. `--timing` also writes
+  simplifiers of D25. It is a small model of the type that keeps a subset of the input vertices and
+  reimplements no published network. It also reports how many of Douglas-Peucker's interior vertices it keeps and
+  the agreement that keeping none would reach. Standard library only. `--timing` also writes
   `results/learned_selector_timing_r1.json` (machine-dependent, not a checked result). Output:
   `results/learned_selector_r1.json`.
+- `learned_generator.py` + `learned_generator_fit.cjs` - a model that generates new coordinates (D31): one small graph
+  autoencoder per line, of the type of Yan and Yang (2024), fitted to the lines of at least 15 vertices with three
+  seeds, beside Douglas-Peucker at the same vertex count. An independent implementation, not the published software.
+  Reports distances to the source, what EC-wrap can attribute, and the records that conform with no source map (whole
+  line) and with the map the pooling layout implies. `--score-only` scores the stored coordinates; `--timing` fits in
+  one thread and also writes `results/learned_generator_timing_r1.json` (machine-dependent, not a checked result).
+  Output: `results/learned_generator_lines_r1.json` (coordinates), `results/learned_generator_r1.json`.
 - `footprint_only.cjs` - the record a line gets from the cells it crosses when no source map is at hand
   (D29): the meet of the blocks under each output segment, compared with the complete-source record on
   the Douglas-Peucker output and on the smoothed and simplified output of `chain_real.cjs`. It reuses the
@@ -120,7 +128,8 @@ complete-source EC-DP support; P3 typed provenance/support + complete-source EC-
   `results/footprint_only_r1.json`.
 - `audit_to_comparison.cjs` - the four settings in which the whole-line audit (Table 2) and the DP row of the
   method comparison (Table 3) differ, in all sixteen combinations and along the path that changes one at a time
-  (D26). Output: `results/audit_to_comparison_r1.json`.
+  (D26). The last setting changes three things at once; the path takes them one by one. Output:
+  `results/audit_to_comparison_r1.json`.
 - `comparison_intervals.cjs` - intervals for the method comparison (2,000 bootstrap replicates over whole lines
   within each site, each method against DP on the same lines) and Wilson intervals for the toolchain audit (D27).
   Output: `results/comparison_intervals_r1.json`.

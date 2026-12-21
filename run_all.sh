@@ -518,7 +518,7 @@ else
   echo "  3DEP sample: crops not present, skipped"
 fi
 
-echo "== 16/23 polyline-cluster bootstrap (reconstructed driver; Fig 7 intervals) =="
+echo "== 16/23 polyline-cluster bootstrap (reconstructed driver; Figure 5 intervals) =="
 node bootstrap/reconstruct_polyline_bootstrap.cjs | grep -q '"allFrozenRoundedIntervalsMatch": true' || fail "bootstrap"
 echo "  bootstrap: frozen intervals reproduced"
 
@@ -579,7 +579,7 @@ else
   echo "  toolchain audit: skipped (needs the gdal CLI >= 3.11; other chains optional); core checks are independent of it"
 fi
 
-echo "== 22/23 second set of additional tests (rules D16-D30; ~9 min) =="
+echo "== 22/23 second set of additional tests (rules D16-D31; ~10 min) =="
 node ablation/rule_ablation.cjs >/dev/null || fail "rule ablation (D16: the full contract must show no violation)"
 node js-study/fixture_sweep.cjs >/dev/null || fail "fixture sweep (D19)"
 python3 ablation/ecdp_ecwrap_agreement.py >/dev/null || fail "EC-DP / EC-wrap agreement (D20)"
@@ -588,9 +588,11 @@ node ablation/footprint.cjs >/dev/null || fail "footprint (D22)"
 node ablation/audit_to_comparison.cjs >/dev/null || fail "audit to comparison (D26)"
 node ablation/comparison_intervals.cjs >/dev/null || fail "comparison intervals (D27)"
 python3 ablation/learned_selector.py >/dev/null || fail "learned vertex selector (D28)"
+python3 ablation/learned_generator.py >/dev/null || fail "learned model that generates coordinates (D31)"
+echo "4930079c840195f018ee6a8955b68229d01d3a6c168f3abdd2d7df532a71dcc5  results/learned_generator_lines_r1.json" | shasum -a 256 -c - >/dev/null || fail "fitted coordinates differ (D31)"
 node ablation/footprint_only.cjs >/dev/null || fail "record from the cells under the line (D29)"
 node prevalence/zero_length.cjs >/dev/null || fail "segments of zero length (D30)"
-python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D30 values)"
+python3 - <<'PYCHK' || fail "second set (D16, D19-D22, D26-D31 values)"
 import json,sys
 L=lambda n: json.load(open("results/%s_r1.json"%n)); bad=[]
 def want(name,got,exp):
@@ -625,14 +627,21 @@ want("D22 extension",[ext(d["sets"][n]["pooled"]) for n in ("fourCrops","fourCro
 if "sample" in d["sets"]:
     want("D22 extension, sample",[ext(d["sets"][n]["pooled"]) for n in ("sample","sampleChain")]+[d["sets"]["sample"]["pooled"]["extended"]["operators"]["S'"]["retainedVertices"]],[(1035,850,0,0,5680,359),(299,931,0,0,5933,366),36057])
 d=L("audit_to_comparison"); want("D26 checks",all(d["checks"].values()),True)
-want("D26 paths",[[p["promotedPct"] for p in s["path"]] for s in d["sites"]],[[13.2,19.7,19.7,24.6,24.4],[2.0,7.3,7.3,7.9,6.4],[3.9,19.7,19.9,18.6,22.2],[5.1,8.6,8.6,8.6,4.3]])
+want("D26 paths",[[p["promotedPct"] for p in s["path"]] for s in d["sites"]],[[13.2,19.7,19.7,24.6,23.1,22.7,24.4],[2.0,7.3,7.3,7.9,5.2,5.2,6.4],[3.9,19.7,19.9,18.6,16.3,16.3,22.2],[5.1,8.6,8.6,8.6,5.1,5.1,4.3]])
 d=L("comparison_intervals"); R={r["method"]:r for r in d["pooled"]}
 want("D27 checks",all(d["checks"].values()),True)
 want("D27 values",(R["DP"]["promotionPct"],R["DP"]["promotion95"],R["BOUNDARY"]["promotionMinusDp95"],R["SPLIT-T"]["promotion95"],R["DP-MEAN"]["promotionPct"],all(r.get("promotionDiffersFromDp",True) for r in d["pooled"]),len(d["toolchainAudit"] or [])),(10.32,[7.74,13.15],[-6.06,-2.76],[0.43,2],63.36,True,24))
 d=L("learned_selector"); P=d["rows"][-1]
 want("D28 checks",all(d["checks"].values()),True)
 want("D28 pooled",(P["retainedVertices"],P["segments"],P["endpointPromotion"],P["endpointProvenanceLoss"],P["ecwrapPromotion"],P["ecwrapProvenanceLoss"],P["largestDistanceCells"],P["sameDecisionAsDp"],P["interiorVertices"]),(731,494,51,13,0,0,11.9,2774,2978))
+want("D28 beside no vertex kept",(P["interiorKeptByBoth"],P["interiorKeptByDp"],P["sameDecisionIfNoneKeptPct"]),(155,257,91.4))
 want("D28 sites",[r["endpointPromotionPct"] for r in d["rows"][:-1]],[19.5,7.0,24.1,5.4])
+d=L("learned_generator"); G=[r for r in d["rows"] if r["site"]=="pooled"]; q=lambda r,k:(r["records"][k]["supportPromotion"],r["records"][k]["provenanceLoss"],r["records"][k]["query"]["66"]["falseAcceptPerKm"],r["records"][k]["query"]["66"]["retentionPct"],r["records"][k]["query"]["33"]["retentionPct"])
+want("D31 checks",(all(d["checks"].values()),d["input"]["linesFitted"],d["input"]["linesLeftOutUnder15Vertices"]),(True,47,190))
+want("D31 geometry",[(r["seed"],r["sourceVertices"],r["outputVertices"],r["segments"],r["largestDistanceCells"],r["meanDistanceCells"],r["meanOutputToSourceCells"],r["linesAttributed"],r["interiorOnASourceVertex"]) for r in G],
+     [(None,2496,720,673,0.895,0.0504,0.0,47,626),(20261222,2496,720,673,2.45,0.2338,0.1747,0,0),(20261223,2496,720,673,2.122,0.2413,0.1895,0,0),(20261224,2496,720,673,3.06,0.2677,0.206,0,0)])
+want("D31 records, Douglas-Peucker",(q(G[0],"endpoint"),q(G[0],"completeSource")),((17,7,7.32,43.38,90.22),(0,0,0.0,6.48,89.85)))
+want("D31 records, model",[(q(r,"wholeLine"),q(r,"blockMap"),q(r,"blockMapEndpoint")) for r in G[1:]],[((0,0,0.0,0.0,84.11),(0,0,0.0,0.0,88.48),(44,7,1.44,6.67,88.48))]*3)
 d=L("footprint_only"); K=("segments","segmentsCompared","crossingNoBlockInterior","crossingUnsupportedBlock","footprintLacksSourceBlock","identical","supportPromotion","provenanceLoss","lowerSupport","addedTypeOrChannel","meetWithCompleteSourceDiffers")
 want("D29 checks",all(d["checks"].values()),True)
 want("D29 four crops",tuple(d["sets"]["fourCrops"]["pooled"][k] for k in K),(494,368,126,0,190,336,19,6,4,4,8))
@@ -664,6 +673,7 @@ echo "  fixtures: EC-DP zero in 150 weak-run and 60 gap settings; EC-DP and EC-w
 echo "  real chain: conforming smoothing + simplification equals the direct meet on every record; a shortcut at either step is located by the per-step audit"
 echo "  footprint: no chord crosses an unsupported block; the footprint-closed record differs on 8 of 494 and 359 of 14,058 segments"
 echo "  learned selector: at Douglas-Peucker's vertex count endpoint records promote support on 10.3 % of segments, EC-wrap records on none"
+echo "  learned generator: with as many vertices its coordinates lie 4.6-5.3 times as far from the source as Douglas-Peucker's on average; EC-wrap attributes none of its 47 lines; with the pooling blocks as source map endpoint records promote on 44 of 673 segments, complete-source records on none"
 echo "  cells under the line: a record built without the source map promotes support against the sources on 19 of 368 and 696 of 12,173 segments compared"
 echo "  grid lines and points: every cell under a chord along a grid line or a zero-length segment is a source cell; with them the cells-under-the-line record promotes on 42 of 494 and 1,319 of 14,058"
 echo "  zero-length segments: without them the sample median stays at 20.6 %; the whole-line audit of Table 2 gives 0.7-11.5 % instead of 2.0-13.2 %"
@@ -762,7 +772,7 @@ SYNTHETIC BENCHMARK: PASS
 REAL-CONTOUR BENCHMARK: PASS
 FIGURES: PASS
 SHA256: PASS
-RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR, CELLS UNDER THE LINE, ZERO-LENGTH SEGMENTS (D16, D19-D22, D26-D30): PASS
+RULE ABLATION, FIXTURE SWEEP, AGREEMENT, REAL CHAIN, FOOTPRINT, INTERVALS, LEARNED SELECTOR, LEARNED GENERATOR, CELLS UNDER THE LINE, ZERO-LENGTH SEGMENTS (D16, D19-D22, D26-D31): PASS
 PARAMETER SENSITIVITY AND SCREENING RULES (D17, D18, D24): ${SECOND_SAMPLE_STATUS}
 CONFORMING RASTER RULE AND SIMPLIFIER TABLE (D23, D25): ${SECOND_TOOLS_STATUS}
 GDAL THIRD-PARTY AUDIT: ${GDAL_STATUS}

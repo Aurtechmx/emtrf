@@ -1,8 +1,8 @@
-"""Restyle EMTRF figures 1-7 (+ supplementary S1) in the matplotlib-skill aesthetic.
+"""Restyle EMTRF Figures 1, 2, 4, 5 and 7 and Figures S1-S3 in one journal style.
 
-Figure 8 (StREAM map) is intentionally left untouched (its data file is not in the
-package). All numeric values are copied verbatim from make_figures_nextlevel.py so the
-restyle changes only presentation, never reported results.
+Figure 6 (StREAM map) is drawn by make_figures_nextlevel.py only. All numeric values are copied
+verbatim from make_figures_nextlevel.py so the restyle changes only presentation, never reported
+results.
 """
 import numpy as np
 import matplotlib as mpl
@@ -132,7 +132,7 @@ ax2.set_ylabel("Support"); ax2.set_xlabel("Source-arc vertex"); ax2.set_xticks(x
 for a_ in (ax,ax2): dimticks(a_)
 finish(fig,"fig1_source_arc.pdf")
 
-# ============ Figure 3 (file fig2): stress ============
+# ============ Figure 4 (file fig2): stress ============
 xt=np.array([.02,.05,.10,.20,.40]); y=np.array([55.2,75.6,81.1,85.2,100])
 fig,ax=plt.subplots(figsize=(7.1,3.6))
 ax.plot(xt,y,"o-",lw=1.8,ms=5.5,label="Endpoint-only inheritance",color=VERM)
@@ -151,7 +151,7 @@ ax.text(0,-.20,"10,000 deterministic polylines with deliberately weak interior s
         transform=ax.transAxes,fontsize=7.6,color=GREY,va="top")
 dimticks(ax); finish(fig,"fig2_stress.pdf")
 
-# ============ Figure 4: grade-provenance schematic ============
+# ============ Figure S3: grade-provenance schematic ============
 # Vertical baseline bands: title (0.86) | annotation (0.70) | box row (0.34-0.62) | caption (0.10)
 fig,ax=plt.subplots(figsize=(7.2,2.8)); ax.set_xlim(0,1); ax.set_ylim(0,1); ax.axis("off")
 BY0, BH = .30, .34                       # box row band (taller for comfortable 3-line padding)
@@ -176,7 +176,7 @@ ax.annotate("semantic relabeling\n(the defect)",xy=(gaps[2],ATOP+.005),xytext=(g
 ax.text(.5,.10,"EMTRF preserves provenance = measured-derived; display grade may remain dashed.",ha="center",fontsize=8.2,color=GREY)
 finish(fig,"fig4_grade_provenance_counterexample.pdf",despine=False)
 
-# ============ Figure 5: ancestry composition ============
+# ============ Figure S2: ancestry composition ============
 sites=["White Sands","StREAM","Estonia Tava","Marsh Island"]
 M=np.array([79.7,36.7,47.1,1.9]); I=np.array([18.0,4.2,1.0,96.1]); X=np.array([2.3,59.1,51.9,2.0]); ns=[956,766,1315,1980]
 fig,ax=plt.subplots(figsize=(7.0,4.0)); xx=np.arange(4); w=.58
@@ -199,7 +199,7 @@ ax.set_title("Ancestry composition of field-derived contour segments",fontweight
 ax.legend(loc="upper center",bbox_to_anchor=(.5,-.14),ncol=3,**LEG); dimticks(ax)
 finish(fig,"fig5_real_ancestry.pdf")
 
-# ============ Figure 6: one-cell promotion + intervals ============
+# ============ Figure 5: one-cell promotion + intervals ============
 sites6=["White Sands","Marsh Island","StREAM","Estonia Tava"]
 vals=np.array([13.2,5.1,3.9,2.0]); lo=np.array([6.2,2.4,.8,.7]); hi=np.array([20.2,8.8,8.5,3.8]); yy=np.arange(4)[::-1]
 fig,ax=plt.subplots(figsize=(7.0,3.45))
@@ -239,7 +239,7 @@ fig.legend(handles=handles,loc="lower center",ncol=2,bbox_to_anchor=(.5,-.02),**
 fig.subplots_adjust(bottom=.28,wspace=.12,top=.78)
 finish(fig,"fig7_ablation.pdf",despine=False)
 
-# ============ Supplementary S1: descriptive scatter ============
+# ============ Figure S1: descriptive scatter ============
 red=np.array(_ABL_RED); prom=np.array(_ABL_PROM)
 names=["White Sands","Estonia Tava","StREAM","Marsh Island"]; markers=["o","s","^","D"]
 fig,ax=plt.subplots(figsize=(5.3,3.6))

@@ -296,6 +296,24 @@
      "vertexReductionPct": 79.6
     },
     {
+     "step": "closed rings start where the line builder starts them",
+     "combination": "ccca, rings as built",
+     "lines": 18,
+     "segments": 65,
+     "promoted": 15,
+     "promotedPct": 23.1,
+     "vertexReductionPct": 79.6
+    },
+    {
+     "step": "two-vertex lines kept",
+     "combination": "ccca, rings as built, two-vertex lines kept",
+     "lines": 19,
+     "segments": 66,
+     "promoted": 15,
+     "promotedPct": 22.7,
+     "vertexReductionPct": 79.2
+    },
+    {
      "step": "unit: split at display-grade changes",
      "combination": "cccc",
      "lines": 43,
@@ -571,6 +589,24 @@
      "promoted": 12,
      "promotedPct": 7.9,
      "vertexReductionPct": 67.7
+    },
+    {
+     "step": "closed rings start where the line builder starts them",
+     "combination": "ccca, rings as built",
+     "lines": 68,
+     "segments": 154,
+     "promoted": 8,
+     "promotedPct": 5.2,
+     "vertexReductionPct": 67.3
+    },
+    {
+     "step": "two-vertex lines kept",
+     "combination": "ccca, rings as built, two-vertex lines kept",
+     "lines": 68,
+     "segments": 154,
+     "promoted": 8,
+     "promotedPct": 5.2,
+     "vertexReductionPct": 67.3
     },
     {
      "step": "unit: split at display-grade changes",
@@ -850,6 +886,24 @@
      "vertexReductionPct": 76.4
     },
     {
+     "step": "closed rings start where the line builder starts them",
+     "combination": "ccca, rings as built",
+     "lines": 16,
+     "segments": 43,
+     "promoted": 7,
+     "promotedPct": 16.3,
+     "vertexReductionPct": 76.4
+    },
+    {
+     "step": "two-vertex lines kept",
+     "combination": "ccca, rings as built, two-vertex lines kept",
+     "lines": 16,
+     "segments": 43,
+     "promoted": 7,
+     "promotedPct": 16.3,
+     "vertexReductionPct": 76.4
+    },
+    {
      "step": "unit: split at display-grade changes",
      "combination": "cccc",
      "lines": 33,
@@ -1124,6 +1178,24 @@
      "segments": 175,
      "promoted": 15,
      "promotedPct": 8.6,
+     "vertexReductionPct": 88.8
+    },
+    {
+     "step": "closed rings start where the line builder starts them",
+     "combination": "ccca, rings as built",
+     "lines": 52,
+     "segments": 176,
+     "promoted": 9,
+     "promotedPct": 5.1,
+     "vertexReductionPct": 88.8
+    },
+    {
+     "step": "two-vertex lines kept",
+     "combination": "ccca, rings as built, two-vertex lines kept",
+     "lines": 52,
+     "segments": 176,
+     "promoted": 9,
+     "promotedPct": 5.1,
      "vertexReductionPct": 88.8
     },
     {

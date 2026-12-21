@@ -4,7 +4,7 @@
 This is an independently written reference implementation of the typed-evidence
 operations (provenance union, same-channel meet, unsupported absorption) used to
 cross-check the JavaScript study. It asserts 14 properties reported in the paper
-(Section 4.1): eight provenance/support algebra checks and six applicability, scope,
+(Section 4.2): eight provenance/support algebra checks and six applicability, scope,
 and lineage contract checks. It exits non-zero if any fails.
 
 No third-party dependencies. Run: python3 semantic_oracle.py

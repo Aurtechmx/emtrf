@@ -5,7 +5,9 @@
  * (rules: docs/RULES_ADDITIONAL_TESTS.md, D26).
  * Usage: node ablation/audit_to_comparison.cjs
  * The whole-line audit of the four crops and the DP row of the alternative-method comparison differ in
- * four settings. All sixteen combinations are run, and the path that changes one setting at a time.
+ * four settings. All sixteen combinations are run, and the path that changes one setting at a time. The
+ * last setting changes three things at once (where a closed ring starts, whether two-vertex lines are
+ * kept, and the split at display-grade changes); by the amendment to D26 the path takes them one by one.
  * Output: results/audit_to_comparison_r1.json
  */
 const fs=require('node:fs');
@@ -36,13 +38,13 @@ function openAtSmallest(run){
   return {...run,vertices,edges:run.edges.slice(k).concat(run.edges.slice(0,k))};
 }
 const built=new Map(); // one build per crop, interval and line unit
-function score(spec,c){ // c: {scoring, distance, interval, unit}, each 'audit' or 'comparison'
+function score(spec,c){ // c: {scoring, distance, interval, unit}, each 'audit' or 'comparison'; ringsAsBuilt and keepShort only with whole joined lines
   const whole=c.unit==='audit',key=`${spec.id}|${c.interval}|${c.unit}`;
   if(!built.has(key))built.set(key,S.buildRuns(spec,{intervalM:c.interval==='audit'?0.5:undefined,whole}));
   const R=built.get(key);
   const o={lines:0,sourceVertices:0,retainedVertices:0,segments:0,promoted:0};
   for(let run of R.runs){
-    if(whole){run=openAtSmallest(run);if(run.vertices.length<=2)continue;}
+    if(whole){if(!c.ringsAsBuilt)run=openAtSmallest(run);if(!c.keepShort&&run.vertices.length<=2)continue;}
     const keep=(c.distance==='audit'?dpSegment:A.dpIndices)(run.vertices,R.tol);
     o.lines++;o.sourceVertices+=run.vertices.length;o.retainedVertices+=keep.length;
     for(let j=0;j<keep.length-1;j++){
@@ -59,16 +61,19 @@ for(let m=0;m<16;m++){const c={};SETTINGS.forEach((s,i)=>{c[s.key]=(m>>i)&1?'com
 const label=c=>SETTINGS.map(s=>c[s.key]==='audit'?'a':'c').join('');
 const sites=A.DATASETS.map(spec=>{
   const rows=combos.map(c=>({combination:label(c),...c,...score(spec,c)}));
-  const by=Object.fromEntries(rows.map(r=>[r.combination,r]));
-  return {site:spec.label,cellSizeM:built.get(`${spec.id}|audit|audit`).tol,rows,path:['aaaa','caaa','ccaa','ccca','cccc'].map((k,i)=>({step:i===0?'the audit':`${SETTINGS[i-1].key}: ${SETTINGS[i-1].comparison}`,combination:k,
-    lines:by[k].lines,segments:by[k].segments,promoted:by[k].promoted,promotedPct:by[k].promotedPct,vertexReductionPct:by[k].vertexReductionPct}))};
+  const by=Object.fromEntries(rows.map(r=>[r.combination,r])),step=(name,k,r)=>({step:name,combination:k,
+    lines:r.lines,segments:r.segments,promoted:r.promoted,promotedPct:r.promotedPct,vertexReductionPct:r.vertexReductionPct});
+  const named=i=>`${SETTINGS[i].key}: ${SETTINGS[i].comparison}`,late={scoring:'comparison',distance:'comparison',interval:'comparison',unit:'audit',ringsAsBuilt:true};
+  return {site:spec.label,cellSizeM:built.get(`${spec.id}|audit|audit`).tol,rows,path:[step('the audit','aaaa',by.aaaa),step(named(0),'caaa',by.caaa),step(named(1),'ccaa',by.ccaa),step(named(2),'ccca',by.ccca),
+    step('closed rings start where the line builder starts them','ccca, rings as built',score(spec,late)),
+    step('two-vertex lines kept','ccca, rings as built, two-vertex lines kept',score(spec,{...late,keepShort:true})),step(named(3),'cccc',by.cccc)]};
 });
 const AUDIT=[[20,152],[7,344],[6,152],[9,175]],COMPARISON=[[20,82],[11,172],[12,54],[8,186]];
 const checks={firstReproducesAudit:sites.every((s,i)=>s.rows[0].promoted===AUDIT[i][0]&&s.rows[0].segments===AUDIT[i][1]),
   lastReproducesComparison:sites.every((s,i)=>s.rows[15].promoted===COMPARISON[i][0]&&s.rows[15].segments===COMPARISON[i][1])};
 fs.writeFileSync(path.join(S.ROOT,'results','audit_to_comparison_r1.json'),JSON.stringify({driver:'from the whole-line audit to the alternative-method comparison',rules:'docs/RULES_ADDITIONAL_TESTS.md, D26',
   settings:SETTINGS,combinationLabel:'one letter per setting in the order scoring, distance, interval, unit: a = as the audit, c = as the comparison',checks,sites},null,1)+'\n');
-for(const s of sites){console.log(s.site);for(const p of s.path)console.log(`  ${p.combination} ${p.step.padEnd(44)} lines ${String(p.lines).padStart(3)} promoted ${String(p.promoted).padStart(2)}/${String(p.segments).padStart(3)} = ${p.promotedPct}%  reduction ${p.vertexReductionPct}%`);
+for(const s of sites){console.log(s.site);for(const p of s.path)console.log(`  ${p.step.padEnd(54)} lines ${String(p.lines).padStart(3)} promoted ${String(p.promoted).padStart(2)}/${String(p.segments).padStart(3)} = ${p.promotedPct}%  reduction ${p.vertexReductionPct}%`);
   console.log('  all sixteen: '+s.rows.map(r=>`${r.combination} ${r.promoted}/${r.segments}`).join('; '));}
 console.log(JSON.stringify(checks));
 if(!Object.values(checks).every(Boolean))process.exitCode=1;

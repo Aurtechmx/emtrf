@@ -1,5 +1,5 @@
 /**
- * Unsupported-gap regression (Section 3.5 / 4.2).
+ * Unsupported-gap regression (Sections 4.3 and 5.2).
  *
  * The bridge count alone is not sufficient evidence that the operator behaves as specified:
  * an implementation that refuses to simplify anything adjacent to a gap also emits zero

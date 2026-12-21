@@ -98,7 +98,7 @@ save(fig,'fig3_emtrf_pipeline.pdf')
 
 # Figure 2 is drawn by make_figures_restyle.py only.
 
-# Figure 3: stress
+# Figure 4: stress
 xt=np.array([.02,.05,.10,.20,.40]); y=np.array([55.2,75.6,81.1,85.2,100])
 fig,ax=plt.subplots(figsize=(7.1,3.6)); ax.plot(xt,y,'o-',lw=1.8,ms=5.5,label='Endpoint-only inheritance',color=VERM); ax.plot(xt,np.zeros_like(xt),'s-',lw=1.6,ms=4.8,label='EC-DP (complete source arc)',color=BLUE)
 for xi,yi in zip(xt,y): ax.text(xi,yi+3.2,f'{yi:.1f}',ha='center',fontsize=7.8,color=GRAY)
@@ -108,7 +108,7 @@ ax.set_title('Endpoint-only inheritance promotes support; EC-DP never does',font
 ax.text(0,-.22,'10,000 deterministic polylines with deliberately weak interior support.\nRates characterize this stress family, not real-world prevalence.',transform=ax.transAxes,fontsize=7.6,color=GRAY,va='top')
 save(fig,'fig2_stress.pdf')
 
-# Figure 4: grade-provenance schematic
+# Figure S3: grade-provenance schematic
 fig,ax=plt.subplots(figsize=(7.4,2.6)); ax.set_xlim(0,1); ax.set_ylim(0,1); ax.axis('off')
 _lbl=['Measured-derived\nterrain cell','Reference support\n$n=6,\\;n_t=10,\\;h=3$\n$C_M=0.40$',"Visual grade\n'dashed'\n($33\\leq c<66$)","Frozen OpenLiDARViewer\nexport label\n'interpolatedBacked'"]
 _BFS4=8.2
@@ -133,7 +133,7 @@ ax.text((_xs[3]+_ws[3]/2),.845,'semantic relabeling\n(the defect)',ha='center',v
 ax.text(.5,.23,'EMTRF preserves provenance = measured-derived; display grade may remain dashed.',ha='center',fontsize=8.2,color=GRAY)
 save(fig,'fig4_grade_provenance_counterexample.pdf')
 
-# Figure 5: ancestry
+# Figure S2: ancestry
 sites=['White Sands','StREAM','Estonia Tava','Marsh Island']; M=np.array([79.7,36.7,47.1,1.9]); I=np.array([18.0,4.2,1.0,96.1]); X=np.array([2.3,59.1,51.9,2.0]); ns=[956,766,1315,1980]
 fig,ax=plt.subplots(figsize=(7.0,4.0)); xx=np.arange(4); w=.58
 b1=ax.bar(xx,M,w,label='Measured-derived (M)',color=BLUE,edgecolor='white'); b2=ax.bar(xx,I,w,bottom=M,label='Interpolated-derived (I)',color=ORANGE,edgecolor='white',hatch='....'); b3=ax.bar(xx,X,w,bottom=M+I,label='Mixed-derived (X)',color=GREEN,edgecolor='white',hatch='////')
@@ -145,7 +145,7 @@ ax.text(1.5,108,'Mixed ancestry exceeds 50% at StREAM and Estonia Tava',ha='cent
 ax.set_xticks(xx); ax.set_xticklabels([f'{s}\nn={n:,}' for s,n in zip(sites,ns)]); ax.set_ylim(0,114); ax.set_ylabel('Contour segments (%)'); ax.set_title('Ancestry composition of field-derived contour segments',fontweight='bold'); ax.grid(axis='y',alpha=.15); ax.legend(loc='upper center',bbox_to_anchor=(.5,-.15),ncol=3,frameon=False)
 save(fig,'fig5_real_ancestry.pdf')
 
-# Figure 6: one-cell promotion + intervals
+# Figure 5: one-cell promotion + intervals
 sites6=['White Sands','Marsh Island','StREAM','Estonia Tava']; vals=np.array([13.2,5.1,3.9,2.0]); lo=np.array([6.2,2.4,.8,.7]); hi=np.array([20.2,8.8,8.5,3.8]); yy=np.arange(4)[::-1]
 fig,ax=plt.subplots(figsize=(7.0,3.45)); ax.errorbar(vals,yy,xerr=np.vstack([vals-lo,hi-vals]),fmt='o',ms=5.2,lw=1.5,capsize=0,color=VERM,label='Endpoint-only inheritance')
 ax.plot(np.zeros(4),yy,'D',ms=4.5,color=BLUE,label='EC-DP (zero discrepancies)'); ax.axvline(0,ls='--',lw=1,color=BLUE)
@@ -179,7 +179,7 @@ handles=[Patch(facecolor=VERM,label='Support promotion'),Patch(facecolor=BLUE,ha
 fig.subplots_adjust(bottom=.28,wspace=.20,top=.76)
 save(fig,'fig7_ablation.pdf')
 
-# Figure 8: StREAM real cartographic map with DTM ancestry background and same simplified contours
+# Figure 6: StREAM real cartographic map with DTM ancestry background and same simplified contours
 # StREAM DTM coverage grid; regenerate from the redistributed crop with data/make_stream_features.cjs
 j=json.load(open(ROOT / 'data' / 'stream_features.json'))
 d=j['dtm']; cov=np.array(d['coverage']).reshape(d['rows'],d['cols']); ox=d['originH1']; oy=d['originH2']; cs=d['cellSizeM']

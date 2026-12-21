@@ -5,9 +5,10 @@ Usage: python ablation/learned_selector.py [results/feature_runs.json] [--timing
 A small network (nine features, one hidden layer of eight rectified-linear units) is trained on
 three sites to reproduce the keep/drop decision of production Douglas-Peucker at one cell, and
 selects vertices on the fourth site at Douglas-Peucker's vertex count. Its output is scored like
-the simplifiers of D25. The model stands in for learned simplifiers that keep a subset of the
-input vertices; it reimplements no published network. Standard library only; floating-point sums
-are explicit left-to-right loops so that the result does not depend on the Python version.
+the simplifiers of D25. The model is of the type that keeps a subset of the input vertices; it
+reimplements no published network and says nothing of how one performs. Standard library only;
+floating-point sums are explicit left-to-right loops so that the result does not depend on the
+Python version.
 Output: results/learned_selector_r1.json; with --timing also results/learned_selector_timing_r1.json
 (machine-dependent, not a checked result).
 """
@@ -239,7 +240,7 @@ def select(site, prep, model, mean, std):
         keep[li].append(i)
     outputs = [[r["vertices"][i] for i in sorted(set(idx))] for r, idx in zip(site["runs"], keep)]
     same = sum((q in chosen) == (prep["T"][q] > 0) for q in range(len(Xs)))
-    return outputs, same
+    return outputs, same, sum(prep["T"][q] > 0 for q in chosen)
 
 
 def main():
@@ -253,7 +254,7 @@ def main():
         Ttr = [t for g, p in enumerate(preps) if g != f for t in p["T"]]
         mean, std = standardiser(Xtr)
         model, first, last, skipped = train(standardise(Xtr, mean, std), Ttr, SEED + f + 1)
-        outputs, same = select(site, preps[f], model, mean, std)
+        outputs, same, both = select(site, preps[f], model, mean, std)
         runs = [(r["vertices"], r["edges"]) for r in site["runs"]]
         cell = site["cellSizeM"]
         worst, total, n = deviation(runs, outputs, cell)
@@ -269,12 +270,14 @@ def main():
                      "segments": s["spans"], "endpointPromotion": s["endpointPromotion"], "endpointPromotionPct": s["endpointPromotionPct"],
                      "endpointProvenanceLoss": s["endpointProvenanceLoss"], "endpointProvenanceLossPct": s["endpointProvenanceLossPct"],
                      "ecwrapPromotion": s["ecwrapPromotion"], "ecwrapProvenanceLoss": s["ecwrapProvenanceLoss"],
-                     "interiorVertices": interior, "sameDecisionAsDp": same, "sameDecisionAsDpPct": round(100 * same / interior, 1)})
+                     "interiorVertices": interior, "sameDecisionAsDp": same, "sameDecisionAsDpPct": round(100 * same / interior, 1),
+                     "interiorKeptByDp": sum(t > 0 for t in preps[f]["T"]), "interiorKeptByBoth": both,
+                     "sameDecisionIfNoneKeptPct": round(100 * sum(t < 0 for t in preps[f]["T"]) / interior, 1)})
         if timing:
             reps = []
             for _ in range(5):
                 t0 = time.perf_counter()
-                p2 = prepare(site); outs, _ = select(site, p2, model, mean, std)
+                p2 = prepare(site); outs = select(site, p2, model, mean, std)[0]
                 t1 = time.perf_counter()
                 for (V, E), o in zip(runs, outs):
                     try: wrap(V, E, o)
@@ -294,14 +297,16 @@ def main():
               "segments": t("segments"), "endpointPromotion": t("endpointPromotion"), "endpointPromotionPct": pct(t("endpointPromotion"), t("segments")),
               "endpointProvenanceLoss": t("endpointProvenanceLoss"), "endpointProvenanceLossPct": pct(t("endpointProvenanceLoss"), t("segments")),
               "ecwrapPromotion": t("ecwrapPromotion"), "ecwrapProvenanceLoss": t("ecwrapProvenanceLoss"),
-              "interiorVertices": t("interiorVertices"), "sameDecisionAsDp": t("sameDecisionAsDp"), "sameDecisionAsDpPct": pct(t("sameDecisionAsDp"), t("interiorVertices"))}
+              "interiorVertices": t("interiorVertices"), "sameDecisionAsDp": t("sameDecisionAsDp"), "sameDecisionAsDpPct": pct(t("sameDecisionAsDp"), t("interiorVertices")),
+              "interiorKeptByDp": t("interiorKeptByDp"), "interiorKeptByBoth": t("interiorKeptByBoth"),
+              "sameDecisionIfNoneKeptPct": pct(t("interiorVertices") - t("interiorKeptByDp"), t("interiorVertices"))}
     for r in rows:
         r.pop("_dist")
     checks = {"retainedCountEqualsDp": all(r["retainedVerticesAll"] == r["budgetTarget"] for r in rows),
               "everyOutputIsAVertexSubsequence": all(r["linesNotSubsequence"] == 0 for r in rows),
               "ecwrapRecordsShowNoPromotionOrLoss": all(r["ecwrapPromotion"] == 0 and r["ecwrapProvenanceLoss"] == 0 for r in rows)}
     result = {"driver": "learned vertex selector on identical input", "rules": "docs/RULES_ADDITIONAL_TESTS.md, D28",
-              "scope": "a small stand-in for learned simplifiers that keep a subset of the input vertices; no published network is reimplemented",
+              "scope": "a small model of the type that keeps a subset of the input vertices; no published network is reimplemented",
               "model": {"features": N_FEATURES, "windows": list(WINDOWS), "hiddenUnits": HIDDEN, "steps": STEPS, "step": STEP, "halvings": HALVINGS,
                         "loss": "mean squared hinge", "label": "retained by production Douglas-Peucker at one cell", "folds": "leave one site out"},
               "folds": folds, "checks": checks, "rows": rows + [pooled]}
@@ -313,7 +318,7 @@ def main():
     for r in rows + [pooled]:
         print(f"{r['site']:13s} lines {r['linesAttributed']:3d}/{r['linesIn']} ret {r['retainedVertices']:4d} (target {r['budgetTarget']}) "
               f"dist max {r['largestDistanceCells']:7.3f} mean {r['meanDistanceCells']:.4f} seg {r['segments']:4d} prom {r['endpointPromotionPct']:5.1f}% "
-              f"loss {r['endpointProvenanceLossPct']:4.1f}% wrap {r['ecwrapPromotion']}/{r['ecwrapProvenanceLoss']} same as DP {r['sameDecisionAsDpPct']}%")
+              f"loss {r['endpointProvenanceLossPct']:4.1f}% wrap {r['ecwrapPromotion']}/{r['ecwrapProvenanceLoss']} same as DP {r['sameDecisionAsDpPct']}% (none kept {r['sameDecisionIfNoneKeptPct']}%) shared {r['interiorKeptByBoth']}/{r['interiorKeptByDp']}")
     for f in folds:
         print(f"fold {f['heldOut']:13s} train {f['trainingVertices']} loss {f['lossFirst']} -> {f['lossFinal']} skipped {f['stepsSkipped']}")
     print(json.dumps(checks))

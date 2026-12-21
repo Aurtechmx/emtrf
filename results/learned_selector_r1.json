@@ -1,7 +1,7 @@
 {
  "driver": "learned vertex selector on identical input",
  "rules": "docs/RULES_ADDITIONAL_TESTS.md, D28",
- "scope": "a small stand-in for learned simplifiers that keep a subset of the input vertices; no published network is reimplemented",
+ "scope": "a small model of the type that keeps a subset of the input vertices; no published network is reimplemented",
  "model": {
   "features": 9,
   "windows": [
@@ -86,7 +86,10 @@
    "ecwrapProvenanceLoss": 0,
    "interiorVertices": 347,
    "sameDecisionAsDp": 317,
-   "sameDecisionAsDpPct": 91.4
+   "sameDecisionAsDpPct": 91.4,
+   "interiorKeptByDp": 39,
+   "interiorKeptByBoth": 24,
+   "sameDecisionIfNoneKeptPct": 88.8
   },
   {
    "simplifier": "learned vertex selector",
@@ -112,7 +115,10 @@
    "ecwrapProvenanceLoss": 0,
    "interiorVertices": 522,
    "sameDecisionAsDp": 464,
-   "sameDecisionAsDpPct": 88.9
+   "sameDecisionAsDpPct": 88.9,
+   "interiorKeptByDp": 83,
+   "interiorKeptByBoth": 54,
+   "sameDecisionIfNoneKeptPct": 84.1
   },
   {
    "simplifier": "learned vertex selector",
@@ -138,7 +144,10 @@
    "ecwrapProvenanceLoss": 0,
    "interiorVertices": 201,
    "sameDecisionAsDp": 181,
-   "sameDecisionAsDpPct": 90.0
+   "sameDecisionAsDpPct": 90.0,
+   "interiorKeptByDp": 21,
+   "interiorKeptByBoth": 11,
+   "sameDecisionIfNoneKeptPct": 89.6
   },
   {
    "simplifier": "learned vertex selector",
@@ -164,7 +173,10 @@
    "ecwrapProvenanceLoss": 0,
    "interiorVertices": 1908,
    "sameDecisionAsDp": 1812,
-   "sameDecisionAsDpPct": 95.0
+   "sameDecisionAsDpPct": 95.0,
+   "interiorKeptByDp": 114,
+   "interiorKeptByBoth": 66,
+   "sameDecisionIfNoneKeptPct": 94.0
   },
   {
    "simplifier": "learned vertex selector",
@@ -190,7 +202,10 @@
    "ecwrapProvenanceLoss": 0,
    "interiorVertices": 2978,
    "sameDecisionAsDp": 2774,
-   "sameDecisionAsDpPct": 93.1
+   "sameDecisionAsDpPct": 93.1,
+   "interiorKeptByDp": 257,
+   "interiorKeptByBoth": 155,
+   "sameDecisionIfNoneKeptPct": 91.4
   }
  ]
 }

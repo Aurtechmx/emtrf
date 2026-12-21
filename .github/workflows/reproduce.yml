@@ -6,7 +6,7 @@ on:
     inputs:
       ref:
         description: "Tag or commit to check"
-        default: "v1.3.0"
+        default: "v1.3.1"
   push:
     branches: [main]
 jobs:

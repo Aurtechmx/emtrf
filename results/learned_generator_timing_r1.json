@@ -1,0 +1,43 @@
+{
+ "note": "milliseconds summed over the fitted lines of a site; fits in one thread, Douglas-Peucker as the median of five runs per line; depends on the machine and is not a checked result",
+ "machine": "macOS-27.2.1-arm64-arm-64bit",
+ "python": "3.11.15",
+ "rows": [
+  {
+   "site": "White Sands",
+   "fitMsPerSeed": [
+    5367,
+    5307,
+    5297
+   ],
+   "douglasPeuckerMs": 0.447
+  },
+  {
+   "site": "Estonia Tava",
+   "fitMsPerSeed": [
+    4320,
+    4301,
+    4238
+   ],
+   "douglasPeuckerMs": 0.534
+  },
+  {
+   "site": "StREAM",
+   "fitMsPerSeed": [
+    2683,
+    2678,
+    2721
+   ],
+   "douglasPeuckerMs": 0.187
+  },
+  {
+   "site": "Marsh Island",
+   "fitMsPerSeed": [
+    29639,
+    29711,
+    30236
+   ],
+   "douglasPeuckerMs": 3.482
+  }
+ ]
+}

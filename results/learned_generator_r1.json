@@ -1,0 +1,1622 @@
+{
+ "driver": "a learned model that generates coordinates, beside Douglas-Peucker at the same vertex count",
+ "rules": "docs/RULES_ADDITIONAL_TESTS.md, D31",
+ "scope": "independent implementation of a graph autoencoder of the type of Yan and Yang (2024); not the published software and not its results",
+ "input": {
+  "linesFitted": 47,
+  "openLines": 41,
+  "linesLeftOutUnder15Vertices": 190
+ },
+ "records": {
+  "wholeLine": "every output segment has the whole source line as its source set",
+  "blockMap": "source segments from the first vertex of the block behind the segment's first vertex to the last vertex of the block behind its second",
+  "blockMapEndpoint": "first and last source segment of that set",
+  "completeSource": "the arc a Douglas-Peucker segment replaces",
+  "endpoint": "first and last source segment of that arc"
+ },
+ "checks": {
+  "gradientAgreesWithCentralDifferences": true,
+  "everyCoordinateIsFinite": true,
+  "sameVertexCountOnEveryLine": true,
+  "everySourceSegmentInTheBlockMap": true,
+  "dpOutputsAreAttributedOrAmbiguous": true,
+  "completeSourceRecordsShowNoFailure": true
+ },
+ "rows": [
+  {
+   "method": "Douglas-Peucker, same vertex count",
+   "seed": null,
+   "site": "White Sands",
+   "lines": 9,
+   "sourceVertices": 283,
+   "outputVertices": 98,
+   "segments": 89,
+   "interiorOutputVertices": 80,
+   "interiorOnASourceVertex": 80,
+   "linesAttributed": 9,
+   "linesNotSubsequence": 0,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 65.4,
+   "largestDistanceCells": 0.695,
+   "meanDistanceCells": 0.1059,
+   "largestOutputToSourceCells": 0.0,
+   "meanOutputToSourceCells": 0.0,
+   "records": {
+    "completeSource": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 5.35
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.61
+      }
+     }
+    },
+    "endpoint": {
+     "supportPromotion": 9,
+     "supportPromotionPct": 10.1,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 8.78,
+       "falseAcceptPerKm": 41.15,
+       "retentionPct": 43.57
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.61
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "Douglas-Peucker, same vertex count",
+   "seed": null,
+   "site": "Estonia Tava",
+   "lines": 5,
+   "sourceVertices": 253,
+   "outputVertices": 77,
+   "segments": 72,
+   "interiorOutputVertices": 67,
+   "interiorOnASourceVertex": 67,
+   "linesAttributed": 5,
+   "linesNotSubsequence": 0,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 69.6,
+   "largestDistanceCells": 0.895,
+   "meanDistanceCells": 0.1915,
+   "largestOutputToSourceCells": 0.0,
+   "meanOutputToSourceCells": 0.0,
+   "records": {
+    "completeSource": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 9.2
+      }
+     }
+    },
+    "endpoint": {
+     "supportPromotion": 2,
+     "supportPromotionPct": 2.8,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 9.7,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 9.2
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "Douglas-Peucker, same vertex count",
+   "seed": null,
+   "site": "StREAM",
+   "lines": 6,
+   "sourceVertices": 129,
+   "outputVertices": 58,
+   "segments": 52,
+   "interiorOutputVertices": 46,
+   "interiorOnASourceVertex": 46,
+   "linesAttributed": 6,
+   "linesNotSubsequence": 0,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 55.0,
+   "largestDistanceCells": 0.513,
+   "meanDistanceCells": 0.0748,
+   "largestOutputToSourceCells": 0.0,
+   "meanOutputToSourceCells": 0.0,
+   "records": {
+    "completeSource": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "endpoint": {
+     "supportPromotion": 2,
+     "supportPromotionPct": 3.8,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "Douglas-Peucker, same vertex count",
+   "seed": null,
+   "site": "Marsh Island",
+   "lines": 27,
+   "sourceVertices": 1831,
+   "outputVertices": 487,
+   "segments": 460,
+   "interiorOutputVertices": 433,
+   "interiorOnASourceVertex": 433,
+   "linesAttributed": 27,
+   "linesNotSubsequence": 0,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 73.4,
+   "largestDistanceCells": 0.483,
+   "meanDistanceCells": 0.0206,
+   "largestOutputToSourceCells": 0.0,
+   "meanOutputToSourceCells": 0.0,
+   "records": {
+    "completeSource": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 38.25
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 28.99
+      }
+     }
+    },
+    "endpoint": {
+     "supportPromotion": 4,
+     "supportPromotionPct": 0.9,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 38.25
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.27,
+       "falseAcceptPerKm": 0.4,
+       "retentionPct": 72.5
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "Douglas-Peucker, same vertex count",
+   "seed": null,
+   "site": "pooled",
+   "lines": 47,
+   "sourceVertices": 2496,
+   "outputVertices": 720,
+   "segments": 673,
+   "interiorOutputVertices": 626,
+   "interiorOnASourceVertex": 626,
+   "linesAttributed": 47,
+   "linesNotSubsequence": 0,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 71.2,
+   "largestDistanceCells": 0.895,
+   "meanDistanceCells": 0.0504,
+   "largestOutputToSourceCells": 0.0,
+   "meanOutputToSourceCells": 0.0,
+   "records": {
+    "completeSource": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 6.48
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 89.85
+      }
+     }
+    },
+    "endpoint": {
+     "supportPromotion": 17,
+     "supportPromotionPct": 2.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 1.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 8.78,
+       "falseAcceptPerKm": 7.32,
+       "retentionPct": 43.38
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.27,
+       "falseAcceptPerKm": 0.23,
+       "retentionPct": 90.22
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261222,
+   "site": "White Sands",
+   "lines": 9,
+   "sourceVertices": 283,
+   "outputVertices": 98,
+   "segments": 89,
+   "interiorOutputVertices": 80,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 75,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 9,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 65.4,
+   "largestDistanceCells": 1.481,
+   "meanDistanceCells": 0.228,
+   "largestOutputToSourceCells": 0.955,
+   "meanOutputToSourceCells": 0.1679,
+   "nearestSourceVertexInOwnBlockPct": 93.8,
+   "meanOutputToOwnBlockCells": 0.2576,
+   "lossFirst": 491.3,
+   "lossFinal": 257.6,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 93.2
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.04
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 19,
+     "supportPromotionPct": 21.3,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 1.73,
+       "falseAcceptPerKm": 8.11,
+       "retentionPct": 6.91
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.04
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261222,
+   "site": "Estonia Tava",
+   "lines": 5,
+   "sourceVertices": 253,
+   "outputVertices": 77,
+   "segments": 72,
+   "interiorOutputVertices": 67,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 59,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 5,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 69.6,
+   "largestDistanceCells": 2.45,
+   "meanDistanceCells": 0.479,
+   "largestOutputToSourceCells": 0.92,
+   "meanOutputToSourceCells": 0.2351,
+   "nearestSourceVertexInOwnBlockPct": 88.1,
+   "meanOutputToOwnBlockCells": 0.3409,
+   "lossFirst": 418.6,
+   "lossFinal": 258.1,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 9,
+     "supportPromotionPct": 12.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 9.7,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261222,
+   "site": "StREAM",
+   "lines": 6,
+   "sourceVertices": 129,
+   "outputVertices": 58,
+   "segments": 52,
+   "interiorOutputVertices": 46,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 41,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 6,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 55.0,
+   "largestDistanceCells": 0.808,
+   "meanDistanceCells": 0.1808,
+   "largestOutputToSourceCells": 0.458,
+   "meanOutputToSourceCells": 0.101,
+   "nearestSourceVertexInOwnBlockPct": 89.1,
+   "meanOutputToOwnBlockCells": 0.2068,
+   "lossFirst": 234.2,
+   "lossFinal": 123.5,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 6,
+     "supportPromotionPct": 11.5,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261222,
+   "site": "Marsh Island",
+   "lines": 27,
+   "sourceVertices": 1831,
+   "outputVertices": 487,
+   "segments": 460,
+   "interiorOutputVertices": 433,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 393,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 27,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 73.4,
+   "largestDistanceCells": 2.168,
+   "meanDistanceCells": 0.2045,
+   "largestOutputToSourceCells": 1.216,
+   "meanOutputToSourceCells": 0.1752,
+   "nearestSourceVertexInOwnBlockPct": 90.8,
+   "meanOutputToOwnBlockCells": 0.2664,
+   "lossFirst": 3057.6,
+   "lossFinal": 1696.7,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 10,
+     "supportPromotionPct": 2.2,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261222,
+   "site": "pooled",
+   "lines": 47,
+   "sourceVertices": 2496,
+   "outputVertices": 720,
+   "segments": 673,
+   "interiorOutputVertices": 626,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 568,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 47,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 71.2,
+   "largestDistanceCells": 2.45,
+   "meanDistanceCells": 0.2338,
+   "largestOutputToSourceCells": 1.216,
+   "meanOutputToSourceCells": 0.1747,
+   "nearestSourceVertexInOwnBlockPct": 90.7,
+   "meanOutputToOwnBlockCells": 0.2689,
+   "lossFirst": 4201.7,
+   "lossFinal": 2335.9,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 84.11
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 88.48
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 44,
+     "supportPromotionPct": 6.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 1.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 1.73,
+       "falseAcceptPerKm": 1.44,
+       "retentionPct": 6.67
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 88.48
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261223,
+   "site": "White Sands",
+   "lines": 9,
+   "sourceVertices": 283,
+   "outputVertices": 98,
+   "segments": 89,
+   "interiorOutputVertices": 80,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 75,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 9,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 65.4,
+   "largestDistanceCells": 1.521,
+   "meanDistanceCells": 0.2274,
+   "largestOutputToSourceCells": 0.929,
+   "meanOutputToSourceCells": 0.1718,
+   "nearestSourceVertexInOwnBlockPct": 93.8,
+   "meanOutputToOwnBlockCells": 0.2827,
+   "lossFirst": 579.6,
+   "lossFinal": 257.6,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 93.2
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.04
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 19,
+     "supportPromotionPct": 21.3,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 1.73,
+       "falseAcceptPerKm": 8.11,
+       "retentionPct": 6.91
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.04
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261223,
+   "site": "Estonia Tava",
+   "lines": 5,
+   "sourceVertices": 253,
+   "outputVertices": 77,
+   "segments": 72,
+   "interiorOutputVertices": 67,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 56,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 5,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 69.6,
+   "largestDistanceCells": 2.1,
+   "meanDistanceCells": 0.52,
+   "largestOutputToSourceCells": 1.448,
+   "meanOutputToSourceCells": 0.2876,
+   "nearestSourceVertexInOwnBlockPct": 83.6,
+   "meanOutputToOwnBlockCells": 0.4195,
+   "lossFirst": 497.7,
+   "lossFinal": 258.2,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 9,
+     "supportPromotionPct": 12.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 9.7,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261223,
+   "site": "StREAM",
+   "lines": 6,
+   "sourceVertices": 129,
+   "outputVertices": 58,
+   "segments": 52,
+   "interiorOutputVertices": 46,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 42,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 6,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 55.0,
+   "largestDistanceCells": 0.822,
+   "meanDistanceCells": 0.1799,
+   "largestOutputToSourceCells": 0.45,
+   "meanOutputToSourceCells": 0.0936,
+   "nearestSourceVertexInOwnBlockPct": 91.3,
+   "meanOutputToOwnBlockCells": 0.1992,
+   "lossFirst": 277.4,
+   "lossFinal": 123.4,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 6,
+     "supportPromotionPct": 11.5,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261223,
+   "site": "Marsh Island",
+   "lines": 27,
+   "sourceVertices": 1831,
+   "outputVertices": 487,
+   "segments": 460,
+   "interiorOutputVertices": 433,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 395,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 27,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 73.4,
+   "largestDistanceCells": 2.122,
+   "meanDistanceCells": 0.2093,
+   "largestOutputToSourceCells": 1.459,
+   "meanOutputToSourceCells": 0.189,
+   "nearestSourceVertexInOwnBlockPct": 91.2,
+   "meanOutputToOwnBlockCells": 0.274,
+   "lossFirst": 3737.6,
+   "lossFinal": 1696.6,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 10,
+     "supportPromotionPct": 2.2,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261223,
+   "site": "pooled",
+   "lines": 47,
+   "sourceVertices": 2496,
+   "outputVertices": 720,
+   "segments": 673,
+   "interiorOutputVertices": 626,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 568,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 47,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 71.2,
+   "largestDistanceCells": 2.122,
+   "meanDistanceCells": 0.2413,
+   "largestOutputToSourceCells": 1.459,
+   "meanOutputToSourceCells": 0.1895,
+   "nearestSourceVertexInOwnBlockPct": 90.7,
+   "meanOutputToOwnBlockCells": 0.2852,
+   "lossFirst": 5092.3,
+   "lossFinal": 2335.8,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 84.11
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 88.48
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 44,
+     "supportPromotionPct": 6.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 1.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 1.73,
+       "falseAcceptPerKm": 1.44,
+       "retentionPct": 6.67
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 88.48
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261224,
+   "site": "White Sands",
+   "lines": 9,
+   "sourceVertices": 283,
+   "outputVertices": 98,
+   "segments": 89,
+   "interiorOutputVertices": 80,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 75,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 9,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 65.4,
+   "largestDistanceCells": 1.502,
+   "meanDistanceCells": 0.2285,
+   "largestOutputToSourceCells": 0.916,
+   "meanOutputToSourceCells": 0.1687,
+   "nearestSourceVertexInOwnBlockPct": 93.8,
+   "meanOutputToOwnBlockCells": 0.2734,
+   "lossFirst": 581.9,
+   "lossFinal": 257.6,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 93.2
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.04
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 19,
+     "supportPromotionPct": 21.3,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 38.82,
+       "falseAcceptM": 1.73,
+       "falseAcceptPerKm": 8.11,
+       "retentionPct": 6.91
+      },
+      "33": {
+       "qualifyingM": 189.83,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 98.04
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261224,
+   "site": "Estonia Tava",
+   "lines": 5,
+   "sourceVertices": 253,
+   "outputVertices": 77,
+   "segments": 72,
+   "interiorOutputVertices": 67,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 58,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 5,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 69.6,
+   "largestDistanceCells": 3.06,
+   "meanDistanceCells": 0.5136,
+   "largestOutputToSourceCells": 1.404,
+   "meanOutputToSourceCells": 0.2751,
+   "nearestSourceVertexInOwnBlockPct": 86.6,
+   "meanOutputToOwnBlockCells": 0.4126,
+   "lossFirst": 510.6,
+   "lossFinal": 258.2,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 9,
+     "supportPromotionPct": 12.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 9.7,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 13.74,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261224,
+   "site": "StREAM",
+   "lines": 6,
+   "sourceVertices": 129,
+   "outputVertices": 58,
+   "segments": 52,
+   "interiorOutputVertices": 46,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 42,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 6,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 55.0,
+   "largestDistanceCells": 0.831,
+   "meanDistanceCells": 0.1889,
+   "largestOutputToSourceCells": 0.468,
+   "meanOutputToSourceCells": 0.1063,
+   "nearestSourceVertexInOwnBlockPct": 91.3,
+   "meanOutputToOwnBlockCells": 0.2048,
+   "lossFirst": 269.5,
+   "lossFinal": 123.6,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 6,
+     "supportPromotionPct": 11.5,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 0.0,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": null
+      },
+      "33": {
+       "qualifyingM": 4.96,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261224,
+   "site": "Marsh Island",
+   "lines": 27,
+   "sourceVertices": 1831,
+   "outputVertices": 487,
+   "segments": 460,
+   "interiorOutputVertices": 433,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 385,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 27,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 73.4,
+   "largestDistanceCells": 2.831,
+   "meanDistanceCells": 0.2454,
+   "largestOutputToSourceCells": 1.581,
+   "meanOutputToSourceCells": 0.2145,
+   "nearestSourceVertexInOwnBlockPct": 88.9,
+   "meanOutputToOwnBlockCells": 0.321,
+   "lossFirst": 3607.7,
+   "lossFinal": 1697.0,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 10,
+     "supportPromotionPct": 2.2,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 1.38,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 1.82,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "method": "coordinate-generating model",
+   "seed": 20261224,
+   "site": "pooled",
+   "lines": 47,
+   "sourceVertices": 2496,
+   "outputVertices": 720,
+   "segments": 673,
+   "interiorOutputVertices": 626,
+   "interiorOnASourceVertex": 0,
+   "nearestSourceVertexInOwnBlock": 560,
+   "linesAttributed": 0,
+   "linesNotSubsequence": 47,
+   "linesAmbiguousMatch": 0,
+   "vertexReductionPct": 71.2,
+   "largestDistanceCells": 3.06,
+   "meanDistanceCells": 0.2677,
+   "largestOutputToSourceCells": 1.581,
+   "meanOutputToSourceCells": 0.206,
+   "nearestSourceVertexInOwnBlockPct": 89.5,
+   "meanOutputToOwnBlockCells": 0.3161,
+   "lossFirst": 4969.8,
+   "lossFinal": 2336.3,
+   "records": {
+    "wholeLine": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 84.11
+      }
+     }
+    },
+    "blockMap": {
+     "supportPromotion": 0,
+     "supportPromotionPct": 0.0,
+     "provenanceLoss": 0,
+     "provenanceLossPct": 0.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 0.0
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 88.48
+      }
+     }
+    },
+    "blockMapEndpoint": {
+     "supportPromotion": 44,
+     "supportPromotionPct": 6.5,
+     "provenanceLoss": 7,
+     "provenanceLossPct": 1.0,
+     "query": {
+      "66": {
+       "qualifyingM": 40.2,
+       "falseAcceptM": 1.73,
+       "falseAcceptPerKm": 1.44,
+       "retentionPct": 6.67
+      },
+      "33": {
+       "qualifyingM": 210.34,
+       "falseAcceptM": 0.0,
+       "falseAcceptPerKm": 0.0,
+       "retentionPct": 88.48
+      }
+     }
+    }
+   }
+  }
+ ]
+}
