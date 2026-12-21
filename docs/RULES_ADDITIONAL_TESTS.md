@@ -394,6 +394,18 @@ whatever it is. Unless a check is named, no direction or size is required of any
 rule below proves unworkable, the change is recorded as a dated amendment and the original text
 stays.
 
+Note of 21 December 2026 on earlier calculations. "Nothing below had been computed" holds for this
+repository, not for all of the author's files. Exploratory calculations with separate scripts, kept
+outside this repository, were run on the same data on 20 December 2026 between 21:42 and 22:25
+(UTC-7); this text was pushed at 22:26. They had produced values that answer, in full or in part,
+the questions of D16 (constructed examples), D17 (other settings, mostly on the four crops), D18,
+D19, D20 (four crops), D21 (a different smoothing pass), D22 (a different definition of the cells
+under a chord), D23, D24, D25 (two simplifiers at another vertex budget) and D26, and the counts of
+zero-length segments in D30. D27, D28 and D29 had no such counterpart. The text of D16-D27 was
+drafted without those calculations, but the author had access to them, so these tests are not
+claimed to be blind to earlier results. The rules fix what was computed and reported here, and
+every result they name is reported.
+
 Shared definitions. "Four crops": the strict feature runs of White Sands, Estonia Tava, StREAM and
 Marsh Island (contours at a one-cell interval, joined, split at display-grade changes; 237 lines,
 3,215 edges), the input of the alternative-method comparison. "Sample": the 60 valid crops of D4,
@@ -721,6 +733,16 @@ Checks, in the order White Sands, Estonia Tava, StREAM, Marsh Island: the first 
 reproduce the audit (20 of 152, 7 of 344, 6 of 152 and 9 of 175 promoted) and the last the DP row
 of the comparison (20 of 82, 11 of 172, 12 of 54 and 8 of 186). The run fails otherwise.
 
+Amendment to D26 (21 December 2026, after its first run and before any code for this amendment was
+written or run; the text above is unchanged). The last step of the path changes three things at
+once: closed rings start where the line builder starts them and not at their smallest vertex,
+two-vertex lines are kept, and lines are split at display-grade changes. The path is extended to
+change them one at a time in that order, with two combinations added between the fourth and the
+fifth. The sixteen combinations and the checks stay. Known: a scratch calculation made the same day
+gave, as promoted over all output segments along these four combinations, White Sands 16/65, 15/65,
+15/66, 20/82; Estonia Tava 12/151, 8/154, 8/154, 11/172; StREAM 8/43, 7/43, 7/43, 12/54; Marsh
+Island 15/175, 9/176, 9/176, 8/186.
+
 ## D27. Intervals for the method comparison and the toolchain audit (`ablation/comparison_intervals.cjs`)
 
 Question: the rates of the alternative-method comparison and of the toolchain audit rest on 29 to
@@ -785,6 +807,12 @@ request (`--timing`), depends on the machine, and is not a checked result.
 Checks: the retained count equals DP's at every site; every output is a vertex subsequence of its
 source; EC-wrap records show no promotion and no provenance loss. The run fails otherwise. The
 endpoint rates are reported whatever they are, zero included.
+
+Addition to D28 (21 December 2026, after its first run). Two figures are added because the share of
+equal decisions alone flatters the selector: the number of interior vertices kept by both the
+selector and DP, and the share of decisions that would equal DP's if no interior vertex were kept.
+Both follow from counts already published (2,978 interior vertices, 257 kept by each, 2,774 equal
+decisions) and are therefore known: 155 of 257, and 91.4 %.
 
 ## D29. A record taken from the cells under the output line (`ablation/footprint_only.cjs`)
 
@@ -947,3 +975,93 @@ length, spans of zero length): spans, promoted spans and their share.
 Checks: with all spans the counts must equal the totals the audit wrote in the same file (retained
 spans and promotions) at both tolerances, and the counts of the two subsets must add up to them.
 The run fails otherwise. No direction or size is required of any new value.
+
+## D31. A learned model that generates coordinates (`ablation/learned_generator.py`, `ablation/learned_generator_fit.cjs`)
+
+Written on 21 December 2026, after D16-D30 were run and before any code for this test was written
+or run in this repository.
+
+Known before this text. An exploratory run with separate code, made by the author outside this
+repository on 20 December 2026, fitted a model of the same layout to the 41 open lines of this
+input with three seeds. At the same vertex count on every line (655 in all, 71.7 % fewer than the
+source) the median over lines of the symmetric distance between output and source was 0.60-0.70
+cells, against 0.096 for DP; fitting took 27 s in all, against 0.016 s for DP; and EC-wrap could
+attribute no output. That run gave no record and no query result for the model's output. The
+geometric, timing and attribution results below are therefore expected in direction; the record
+results are not known. The number of lines given under "Input" was counted before this was written.
+
+Question: when a learned simplifier decodes new coordinates, how do its geometry and run time
+compare with DP at the same vertex count, and what can conforming records say about its output,
+(a) with no source map and (b) with the source map that its pooling layout implies?
+
+Scope. The model is of the type of the graph autoencoder of Yan and Yang (2024,
+doi:10.1080/15230406.2023.2218106). Layer widths, pooling, loss and training length follow the
+line configuration in the authors' public repository (github.com/xiongfengyan/simp, commit
+a38a429943, read on 21 December 2026). That repository carries no licence: no code was copied, and
+the authors' software was not run. The results describe this implementation on these lines, not the
+published method. Nothing is tuned on these lines.
+
+Input: the strict feature runs of the four crops (`results/feature_runs.json`), lines of at least
+15 vertices, the shortest that the pooling rule below shortens: 47 of the 237 lines (41 open, 6
+closed), 2,496 of the 3,452 vertices. The other 190 lines are left out and counted. Each line is
+fitted on its own. Each axis is scaled to [0, 1] by its minimum and maximum over the line.
+
+Model. The n vertices of a line are the nodes of a path graph with adjacency matrix A and degree
+matrix D; X = -D^(-1/2) A D^(-1/2), the normalised Laplacian of a path rescaled to [-1, 1]. A graph
+convolution maps node features H to s(T_0(X) H W_0 + ... + T_3(X) H W_3 + b), where T_k are the
+Chebyshev polynomials and s is the logistic function. The layers are: convolution 2 to 14; pooling;
+convolution 14 to 15; pooling; convolution 15 to 16; convolution 16 to 2. Pooling averages
+consecutive pairs of nodes (an odd last node stands alone) and is applied only when at least 8
+nodes remain after it. The m rows of the last layer are the output vertices in scaled coordinates.
+
+Loss, the sum of three terms: (1) the absolute difference between input and output in the sum over
+i of x_i y_(i+1) - x_(i+1) y_i with cyclic indices (twice the signed area); (2) the binary
+cross-entropy between the input coordinates and the output resized to n vertices by linear
+interpolation at positions (i + 0.5) m / n - 0.5, limited to [0, m - 1], summed over vertices and
+axes; (3) the sum over interior output vertices of max(0, c), where c is the cosine of the angle
+between the two edges that leave the vertex, with 0.0001 added to each squared edge length.
+
+Training: weights uniform in [-0.5, 0.5] and biases zero, drawn from mulberry32 with seed
+20261221 + s for s = 1, 2, 3, restarted for every line, in the order of the layers and within a
+layer W_0 to W_3 row by row; Adam with step 0.01, decay rates 0.9 and 0.999 and 1e-8 in the
+denominator; 3,000 steps in double precision. The output is scaled back, and its first and last
+vertices are replaced by the ends of the source line. The logistic function uses an exponential
+built from the four basic operations, so that the coordinates do not depend on the platform's
+mathematical library. The fitted coordinates are written to `results/learned_generator_lines_r1.json`
+in metres to six decimals (the two ends as in the source) and scored from that file.
+
+Comparison: DP at the same vertex count on every line. The interval with the largest deviation
+(production distance rule) is split at its farthest vertex until the line has m vertices; ties go
+to the lowest source index.
+
+Source maps for the model's output. Let B_j be the block of consecutive source vertices pooled into
+output vertex j.
+- No map: every output segment has the whole source line as its source set (whole-line record).
+- Block map: the output segment from vertex j to vertex j + 1 has as its source set the source
+  segments from the first vertex of B_j to the last vertex of B_(j+1). Sets of neighbouring output
+  segments overlap. The model does not output this map; the test declares it. What the network saw
+  beyond the two blocks informed where a vertex was placed, as DP's scan of the whole line informs
+  which vertex it keeps; it is not what the output segment stands for.
+Records: the complete-source record (provenance union, per-channel minimum) under each map, and the
+endpoint record under the block map (first and last source segment of the set). For DP: endpoint
+and complete-source records of the replaced arcs.
+
+Reported per seed, per site and pooled: lines; source and output vertices; the largest and the mean
+distance from source vertices to the output line, in cells, as in D25; the largest and the mean
+distance from output vertices to the source line; interior output vertices that coincide with a
+source vertex of the line (nine decimals); lines EC-wrap attributes; the share of interior output
+vertices whose nearest source vertex lies in their own block, and their mean distance to the part
+of the source line inside that block; support promotion and provenance loss as counts and shares of
+output segments for every record; and the attribute query at 66 and 33 (measured only, measured
+support at least t): false acceptance in metres per kilometre of source line and the share of
+qualifying source length kept. A source segment that belongs to several source sets has its length
+divided equally among them. Also the first and the final loss, summed over lines. Times are measured
+on request (`--timing`), depend on the machine and are not checked results.
+
+Checks: the gradient of the loss agrees with central differences to a relative 1e-5 in eighteen
+random directions (lines of 15, 29 and 48 vertices, six directions each); every fitted coordinate is
+finite; both methods have the same vertex count on every line; every source segment belongs to at
+least one set of the block map; the three complete-source records show no promotion, no provenance
+loss and no false acceptance; DP's outputs are attributed by EC-wrap on every line unless the match
+is ambiguous. The run fails otherwise. No direction or size is required of any other result, and
+all three seeds are reported.
